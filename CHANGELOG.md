@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.9 — Unified and extensible Bitcoin address architecture
+
+- Added three synchronized research documents describing different addresses sharing a common network prefix and versioned encoding, with distinct committed authorization policies; no assigned mainnet witness version or new mainnet prefix.
+- Grounded the design in BIP 141, BIP 173 and BIP 350; distinguished format validity, hidden-policy eligibility, actual signature validation and consensus deployment. Address and mining mechanisms remain separate.
+- Added a C++17 non-Bitcoin address demo using Bech32m checksum arithmetic, SHA-256 via OpenSSL libcrypto and the existing lifecycle model. Demo HRP is bcdemo; the fixture addresses are not real Bitcoin destinations.
+- Six new address test groups and the nine existing lifecycle groups passed GCC Release and warnings-as-errors/UBSan builds; lifecycle-only configuration also passed. Added optional CMake target and documented the dependency.
+- Updated main proposal, agility, engineering and research documentation, retained prior philosophy and unchanged lifecycle source. No Python files, actual cryptographic signature verifier, Core patch or deployment.
+
 ## v0.8 — Manifesto for decentralized money and long-term defense
 
 - Added three synchronized manifesto editions stating the author's conviction that decentralized cryptography must be defended and modern civilization should preserve a decentralized monetary option.

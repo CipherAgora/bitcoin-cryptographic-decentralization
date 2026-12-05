@@ -1,6 +1,6 @@
 # Cryptographic Agility and Extensible Consensus Architecture
 
-**CipherAgora · v0.8 · Independent research specification sketch (non-normative)**
+**CipherAgora · v0.9 · Independent research specification sketch (non-normative)**
 
 [English](agility.md) · [简体中文](agility.zh-CN.md) · [繁體中文](agility.zh-TW.md) · [Main proposal](../README.md) · [Engineering study](engineering.md)
 
@@ -63,6 +63,10 @@ The desired result is not merely support for one new post-quantum scheme: it is 
 6. Distinguish deprecation (wallet defaults, education, relay policy) from consensus restrictions on new outputs or spends. Retirement preserves the original rules for validating history. No silent substitution of a retired signature with a weaker one.
 
 The first practical prototype should target a dedicated new output/leaf format with a bounded verifier and a single PQ scheme; then add an independently reviewed second family and a combined authorization experiment. The existing 520-byte stack-item bound, witness weight and resource budget are engineering constraints; see [engineering.md](engineering.md). A format or activation is not selected here.
+
+### Common address encoding, independent authorization
+
+The [address architecture study](address-architecture.md) separates the network prefix and format version from scheme identifiers and the committed authorization policy. Multiple active schemes may share a visible address format while different policies have distinct commitments. No parser change alone authorizes a new scheme. An activated format must fail closed on unknown identifiers; use separately reviewed deployment mechanisms for extensions. A syntactically valid commitment is not a proof that its hidden policy is active or safe. Wallets need a supported descriptor or authenticated policy information before making such assertions.
 
 ## 6. PoW track: extensibility requires a new security model
 

@@ -1,6 +1,6 @@
 # Engineering study: Bitcoin Core and cryptographic pluralism
 
-**CipherAgora · v0.8 · Research, not a consensus specification**  
+**CipherAgora · v0.9 · Research, not a consensus specification**  
 [Main proposal](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
 
 ## 1. Evidence, scope and baseline
@@ -81,6 +81,12 @@ With ordinary witness weighting (one weight unit per witness byte), the two ML-D
 | Unit, functional and fuzz tests | Add standard vectors, invalid witness boundaries, malformed serialization, signature context, activation and reorg, resource budgets, wallet round-trip. |
 
 The listed exact source hooks were inspected in the pinned code; wallet and testing modules are integration targets, not audited implementations. A new consensus verifier and witness format require public review, reproducible builds and compatibility testing across versions and architectures before any mainnet proposal.
+
+### S4. Common address format and independent authorization policies
+
+See the [address architecture study](address-architecture.md). Prefer investigating the existing `bc1` network convention and BIP 173/350 checksums with a consensus-defined versioned output commitment. Separate visible network/format markers from internal scheme identity and policy. Compare the wallet-facing consequences of a common policy envelope with independent output versions. Investigate `src/key_io.cpp`, `src/bech32.cpp`, `src/script/solver.cpp`, descriptors and wallet/PSBT integration as candidate locations (not changes made by this release). Encoding changes alone do not establish consensus validity. Unknown schemes must fail closed, and a hidden commitment does not tell the sender whether a policy is active; research authenticated metadata and compatibility before any deployment.
+
+The standalone [C++17 address experiment](../research/cpp/address.cpp) uses a non-Bitcoin `bcdemo` HRP, Bech32m arithmetic and SHA-256 via OpenSSL libcrypto. It creates different commitments for different scheme/key fixtures within one format. Six address test groups and nine existing lifecycle groups passed local Release and UBSan builds. This is not a Core patch, actual address generation for Bitcoin, or real signature validation. No assigned witness version or mainnet prefix is proposed.
 
 ## 3. Track M: migration, sunset and recovery
 

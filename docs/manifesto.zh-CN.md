@@ -1,6 +1,6 @@
 # 去中心化货币宣言
 
-**CipherAgora · v0.8 · 作者的哲学宣言与研究使命**
+**CipherAgora · v0.9 · 作者的哲学宣言与研究使命**
 
 [English](manifesto.md) · [简体中文](manifesto.zh-CN.md) · [繁體中文](manifesto.zh-TW.md) · [主提案](../README.zh-CN.md)
 

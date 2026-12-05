@@ -1,6 +1,6 @@
 # Manifesto for Decentralized Money
 
-**CipherAgora · v0.8 · Author's philosophical statement and research mission**
+**CipherAgora · v0.9 · Author's philosophical statement and research mission**
 
 [English](manifesto.md) · [简体中文](manifesto.zh-CN.md) · [繁體中文](manifesto.zh-TW.md) · [Main proposal](../README.md)
 

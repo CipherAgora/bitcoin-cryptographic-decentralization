@@ -3,7 +3,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  
-**Version:** v0.8 — Independent research draft  
+**Version:** v0.9 — Independent research draft  
 **Status:** Independent concept proposal for public review; not an official BIP, implementation, or deployment plan. English is the authoritative edition; Chinese editions are maintained in parallel.
 
 > Bitcoin should outlive any individual cryptographic algorithm.
@@ -108,6 +108,12 @@ An output could require valid signatures under more than one scheme, using indep
 ### 4.3 Engineering requirements
 
 Evaluate canonical encoding, algorithm and parameter identifiers, replay and downgrade protection, sighash commitments, deterministic validation, test vectors, denial-of-service limits, block weight and fee effects, hardware wallet support, and key recovery. Only consensus-approved algorithms may authorize spending; nodes cannot accept arbitrary user-supplied verification logic under an undefined policy.
+
+### 4.4 Unified and extensible Bitcoin address architecture
+
+**Different addresses, one shared format.** Multiple signature families should use a common network prefix and versioned address encoding where feasible, without requiring identical addresses or an algorithm-specific visible prefix. Prefer investigating reuse of Bitcoin's existing `bc1` mainnet convention (Bech32/Bech32m as appropriate) over creating a new prefix. A consensus-defined output type can commit to a canonical authorization policy containing scheme and parameter identifiers and public keys. Different policies ordinarily produce different commitments. Adding approved schemes need not require a new visible address format, but it still requires compatible consensus deployment; retiring a scheme does not change existing address strings or automatically prove that a payment is safe.
+
+See the [address architecture study](docs/address-architecture.md) and [C++17 address codec experiment](research/cpp/address.cpp). The experiment uses non-Bitcoin `bcdemo1p` strings and abstract keys, not real payment addresses. No witness version is assigned.
 
 ## 5. Proof of work: multi-algorithm mining
 
