@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.12 — Four core principles of cryptographic decentralization
+
+- Elevated the four concise principles (nodes, users and miners, market, protocol) near the top of the English, Simplified Chinese and Traditional Chinese main proposals.
+- Synchronized the same principles and shared-ledger mission in all three algorithm-choice studies and manifestos.
+- Clarified independent validation of all activated mechanisms, freedom of choice within consensus, open competition as discovery, and continuous introduction, rapid interoperability, on-demand replacement, coexistence and optional retirement.
+- Documentation-only update; no change to source code, prior experimental results or deployment status.
+
 ## v0.11 — Optional algorithm retirement and enduring coexistence
 
 - Clarified throughout all three language editions that replaceability is essential but actual retirement is optional. Adding a new signature or mining mechanism does not automatically disable a previously approved one.

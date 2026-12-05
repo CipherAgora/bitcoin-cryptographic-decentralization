@@ -1,6 +1,6 @@
 # Freedom of Algorithm Choice, Market Competition and Rapid Interoperability
 
-**CipherAgora · v0.11 · Independent research sketch, not a BIP**
+**CipherAgora · v0.12 · Independent research sketch, not a BIP**
 
 [English](algorithm-choice.md) · [简体中文](algorithm-choice.zh-CN.md) · [繁體中文](algorithm-choice.zh-TW.md) · [Main proposal](../README.md)
 
@@ -9,6 +9,17 @@
 The project's philosophical premise is that decentralized money should outlive any particular cryptographic construction. A network may be decentralized in its nodes and issuance yet retain a common mathematical failure point. Post-quantum security is a reason to begin, not the final destination. Study distinct signature, proof-of-work and commitment dependencies; diversity is meaningful only when common failure modes, resource limits and security margins are independently evaluated.
 
 ## 2. Free choice within one interoperable consensus
+
+**Core Principles**
+
+- **Nodes:** Support all activated cryptographic algorithms and independently validate transactions and blocks under common consensus rules.
+- **Users:** Freely choose or combine signature algorithms; miners freely choose mining algorithms.
+- **Market:** Discover more secure and efficient cryptographic mechanisms through open competition.
+- **Protocol:** Enable long-term coexistence, continuous introduction, rapid interoperability, on-demand replacement, and optional retirement.
+
+**One Bitcoin network. One shared ledger. Multiple cryptographic algorithms. No irreplaceable algorithm dependency.**
+
+These are research objectives. Choice is among independently reviewed, consensus-approved active mechanisms; new activation, restrictions and retirement require adopted rules. User and miner preferences do not override consensus validity. Rapid switching requires prepared alternatives and, for existing outputs, legitimate authorization. Retirement is optional.
 
 | Participant | Freedom and responsibilities |
 |---|---|

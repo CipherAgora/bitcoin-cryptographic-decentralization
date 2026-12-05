@@ -1,6 +1,6 @@
 # Manifesto for Decentralized Money
 
-**CipherAgora · v0.11 · Author's philosophical statement and research mission**
+**CipherAgora · v0.12 · Author's philosophical statement and research mission**
 
 [English](manifesto.md) · [简体中文](manifesto.zh-CN.md) · [繁體中文](manifesto.zh-TW.md) · [Main proposal](../README.md)
 
@@ -25,6 +25,17 @@ Distributing nodes does not by itself distribute the mathematical assumptions on
 **Freedom to choose protection.** Decentralization must extend beyond the ledger to the mechanisms that secure it. Users should be able to choose active, independently reviewed authorization policies; miners should be able to choose approved proof mechanisms; open markets and research can compete to discover more robust alternatives. Maintain interoperable alternatives before crises so no individual algorithm becomes an irreplaceable dependency. Free choice is bounded by independently verified common rules and the rights of other owners, not by a central vendor or market majority.
 
 **The freedom to retain an algorithm matters as much as the freedom to replace it.** Decentralization calls for coexistence and optional change, not compulsory obsolescence. Safe, approved signature and mining mechanisms may continue indefinitely. New alternatives should expand choice; no mandatory sunset, forced migration or deflation follows from their addition. Any restrictive consensus change needs independent evidence, legitimate ownership safeguards and adoption.
+
+**Core Principles**
+
+- **Nodes:** Support all activated cryptographic algorithms and independently validate transactions and blocks under common consensus rules.
+- **Users:** Freely choose or combine signature algorithms; miners freely choose mining algorithms.
+- **Market:** Discover more secure and efficient cryptographic mechanisms through open competition.
+- **Protocol:** Enable long-term coexistence, continuous introduction, rapid interoperability, on-demand replacement, and optional retirement.
+
+**One Bitcoin network. One shared ledger. Multiple cryptographic algorithms. No irreplaceable algorithm dependency.**
+
+These are research objectives. Choice is among independently reviewed, consensus-approved active mechanisms; new activation, restrictions and retirement require adopted rules. User and miner preferences do not override consensus validity. Rapid switching requires prepared alternatives and, for existing outputs, legitimate authorization. Retirement is optional.
 
 ## 3. The means must preserve the ends
 

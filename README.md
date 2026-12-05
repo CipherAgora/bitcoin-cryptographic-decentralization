@@ -3,7 +3,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  
-**Version:** v0.11 — Independent research draft  
+**Version:** v0.12 — Independent research draft  
 **Status:** Independent concept proposal for public review; not an official BIP, implementation, or deployment plan. English is the authoritative edition; Chinese editions are maintained in parallel.
 
 > Bitcoin should outlive any individual cryptographic algorithm.
@@ -12,6 +12,17 @@
 > **Modern human civilization must have decentralized money.**
 
 These are the author's guiding convictions, not claims of inevitable victory or a demand that everyone adopt Bitcoin. The defense is peaceful: open research, responsible disclosure, independent verification, engineering and voluntary consensus. Our purpose is to preserve a meaningful decentralized monetary option for present and future generations, not to coerce users or protect an asset price. See the [Manifesto for Decentralized Money](docs/manifesto.md) ([简体中文](docs/manifesto.zh-CN.md), [繁體中文](docs/manifesto.zh-TW.md)).
+
+**Core Principles**
+
+- **Nodes:** Support all activated cryptographic algorithms and independently validate transactions and blocks under common consensus rules.
+- **Users:** Freely choose or combine signature algorithms; miners freely choose mining algorithms.
+- **Market:** Discover more secure and efficient cryptographic mechanisms through open competition.
+- **Protocol:** Enable long-term coexistence, continuous introduction, rapid interoperability, on-demand replacement, and optional retirement.
+
+**One Bitcoin network. One shared ledger. Multiple cryptographic algorithms. No irreplaceable algorithm dependency.**
+
+These are research objectives. Choice is among independently reviewed, consensus-approved active mechanisms; new activation, restrictions and retirement require adopted rules. User and miner preferences do not override consensus validity. Rapid switching requires prepared alternatives and, for existing outputs, legitimate authorization. Retirement is optional.
 
 **Decentralization is a philosophy, not merely a network topology.** A monetary system intended to outlive any single authority should also aspire to outlive any single cryptographic assumption. Cryptography serves Bitcoin; Bitcoin should not serve a fixed cryptographic algorithm. Neither signatures nor mining should have an irreplaceable mathematical foundation. This is a design aspiration, not a proof that all shared dependencies can be removed.
 
