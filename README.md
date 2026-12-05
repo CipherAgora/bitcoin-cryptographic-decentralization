@@ -3,7 +3,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  
-**Version:** v0.2 — Independent research draft  
+**Version:** v0.3 — Independent research draft  
 **Status:** Independent concept proposal for public review; not an official BIP, implementation, or deployment plan. English is the authoritative edition; Chinese editions are maintained in parallel.
 
 > Bitcoin should outlive any individual cryptographic algorithm.
@@ -117,6 +117,12 @@ Source inspection is pinned to Bitcoin Core **v30.0**, not claimed to be the lat
 **C. Independent, longer-term priority — multi-PoW.** `CBlockHeader::GetHash`, `CheckBlockHeader`, `GetNextWorkRequired`, `GetBlockProof`, block-index accumulation and header synchronization all assume a shared work model. Merely adding an algorithm ID and a second hash function is unsafe. Test additional independent proof requirements under the existing SHA-256d rule (potentially restrictive soft fork, not a replacement), separately from true alternative-work acceptance (generally a hard fork). Define proof commitments, per-algorithm target adjustment, chain-selection arithmetic, header sync, miner incentives, and liveness under a failed lane; no real-time exchange price or external oracle in consensus. Compare against SHA-256d-only security and no change. See the [illustrative calculations](research/model.py); they are not a security proof or Bitcoin implementation.
 
 **Acceptance gates:** reproducible vectors and cross-platform determinism; invalid encodings and downgrade attempts rejected; reorg/activation consistency; bounded CPU, memory, weight and propagation; wallet restoration and signing interoperability; economic simulations with rented hardware, concentration and outage; independent audits and documented trade-offs. Preserve historical validity and subsidy schedule. Do not propose mainnet activation or deadlines until the corresponding specifications, code, tests and reviews exist.
+
+### 8.1 Cryptographic agility and extensible consensus architecture
+
+The long-term objective is repeatable introduction, coexistence, migration and retirement of new signature and mining algorithms, not a one-off post-quantum replacement. See the dedicated [cryptographic agility research](docs/agility.md) ([简体中文](docs/agility.zh-CN.md), [繁體中文](docs/agility.zh-TW.md)) for the proposed layered architecture, versioned consensus-defined algorithm manifests, immutable scheme/parameter identities, deterministic deployment boundaries, downgrade prevention, historical replay and research acceptance gates.
+
+Anyone may propose an algorithm; only a reviewed, adopted consensus change may activate one. Reject unknown IDs within active formats; preserve separately reserved upgrade paths for future algorithms. Turning a previously invalid ID into a valid one is not automatically a soft fork. Existing UTXOs must migrate under their authorized policies, and real alternative PoW generally requires a hard fork. Market discovery informs research, never validity. No runtime verifier download, central registry authority, automatic market-triggered fork, or change to issuance is proposed.
 
 ## 9. References
 

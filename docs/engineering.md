@@ -1,6 +1,6 @@
 # Engineering study: Bitcoin Core and cryptographic pluralism
 
-**CipherAgora · v0.2 · Research, not a consensus specification**  
+**CipherAgora · v0.3 · Research, not a consensus specification**  
 [Main proposal](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
 
 ## 1. Evidence, scope and baseline
@@ -113,6 +113,12 @@ W1 is an experimental bridge, not a mechanism to retire SHA-256d. Research proof
 For each candidate lane, model honest and adversarial resource supply, hardware ownership and rental, energy and capital costs, latency, switching friction, reward allocation, and how changed difficulty responds over time. Define a common block interval target (aggregate, not one issuance schedule per lane). Enforce one reward per valid block, the existing subsidy schedule by height, and fees under one ledger. Calculate distribution of confirmation times, reorganization resistance, attack cost, safety/liveness under failed algorithms and infrastructure concentration. Model expected profitability independently of protocol validity. Require comparisons with W0 and attacks across correlated algorithms and hardware. A toy script is provided to show the difference between raw trial counts and economic costs; it is not a mining simulator or a secure chain-selection rule.
 
 Candidate integration targets: `src/primitives/block.*`, `src/pow.*`, `src/consensus/params.h`, `src/chain.*`, `src/node/blockstorage.cpp`, `src/headerssync.cpp`, `src/validation.cpp`, `src/node/miner.cpp`, network serialization, block-template interfaces and mining protocols. Specify database upgrades/reindex, header pre-sync anti-DoS, verification cost, orphan handling, chain-selection tie breaks and historic chain-work boundary. Do not change `GetBlockSubsidy` or introduce independent reward streams merely because there are more algorithms.
+
+## 4A. Track A: extensibility across consensus deployments
+
+See [Cryptographic Agility and Extensible Consensus Architecture](agility.md) ([简体中文](agility.zh-CN.md) · [繁體中文](agility.zh-TW.md)). This track governs the repeatability of S, M and W. Separate consensus deployment state from algorithm dispatch; the active algorithm table is derived from adopted rules and candidate-chain context, never a mutable external registry or plugin. Namespace immutable scheme/parameter/format identifiers and keep historical semantics. In an already active format, unknown identifiers fail closed. Accepting a previously rejected identifier relaxes those old rules; design separate reserved witness/leaf/version upgrade points rather than assuming every new algorithm is a soft fork. Do not fund unactivated reserved forms. BIP 9 version bits are an example of deployment signaling, not authorization by miners alone.
+
+The next specification must define canonical encodings, bounded verifier interfaces, commitment dependencies and historical/activation validity matrices. Compare old/new-node acceptance, reorg state, cache isolation, unknown-ID rejection, policy substitution, wallet migration and PoW proof binding. For PoW, separate proof from block identity and scoring; an extension admitting blocks invalid under current SHA-256d consensus normally requires a hard fork. The architecture retains one issuance schedule and does not select IDs, activation heights, recovery mechanisms or final work weights. The new document includes illustrative pseudocode only; no Bitcoin Core patch or executable agility implementation is delivered here.
 
 ## 5. Research acceptance matrix
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3 — Cryptographic agility research
+
+- Added a dedicated three-language research specification sketch for cryptographic agility and extensible consensus architecture; English remains the primary edition.
+- Added a layered model and versioned consensus-defined algorithm manifests with separate namespaces, immutable identities, explicit resource limits and deployment/retirement rules.
+- Clarified reserved upgrade hooks, fail-closed active formats, downgrade protection, historical replay, UTXO migration and candidate-chain activation/reorganization boundaries.
+- Distinguished repeatable signature upgrades from multi-PoW proof, scoring and compatibility research; true alternative PoW generally requires a hard fork.
+- Linked the new research from the three main READMEs and the engineering study; preserved prior chapters and research arithmetic.
+- No official BIP, executable agility implementation, consensus activation, fixed parameters or license is selected.
+
 ## v0.2 — Public-review draft
 
 - English is the primary edition; complete simplified and traditional Chinese proposal editions remain available.

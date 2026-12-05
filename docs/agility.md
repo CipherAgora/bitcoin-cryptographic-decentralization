@@ -1,0 +1,108 @@
+# Cryptographic Agility and Extensible Consensus Architecture
+
+**CipherAgora · v0.3 · Independent research specification sketch (non-normative)**
+
+[English](agility.md) · [简体中文](agility.zh-CN.md) · [繁體中文](agility.zh-TW.md) · [Main proposal](../README.md) · [Engineering study](engineering.md)
+
+## 1. The enduring design goal
+
+Bitcoin should be able to introduce new signature and proof-of-work (PoW) algorithms throughout its lifetime, allow reviewed alternatives to coexist and compete, and retire unsafe mechanisms without changing its monetary constitution. The goal is not a one-time transition to a post-quantum algorithm. It is the institutional and technical ability to repeat safe transitions as knowledge changes.
+
+Hayek's dispersed-knowledge and discovery-through-competition arguments motivate open research and the freedom to propose alternatives; economically accountable signals (audits, reproducible challenges, adoption and mining investment) can inform that process. They do not establish cryptographic security or enact consensus. As [RFC 7696](https://www.rfc-editor.org/rfc/rfc7696.html) (2015) explains for Internet protocols, algorithm identifiers and modular implementations help transitions. Bitcoin differs: every validating node must independently apply the same historical consensus rules; there is no bilateral negotiation of block validity and no central registry operator.
+
+Agility means *permissionless proposal, reviewable implementation and consensus-defined activation*, not permissionless execution of new consensus code. This is a research agenda, not a claim that existing Bitcoin supports arbitrary runtime algorithms.
+
+## 2. Separation of concerns
+
+| Layer | Responsibility | Invariants |
+|---|---|---|
+| Monetary constitution | Ledger, UTXOs, issuance schedule | Preserve historical block validity, one ledger, one subsidy schedule and existing issuance ceiling |
+| Consensus deployment | Deterministic rule epochs, activation and retirement | No authority, miner vote, market price, mutable external registry or oracle overrides validity |
+| Signature policy | Algorithm-specific verifiers and explicit cross-family composition | Committed policy, fixed parameters, no silent downgrade, bounded deterministic execution |
+| PoW policy | Proof verification, target, retarget, chain selection and liveness | One canonical history; no arbitrary addition of incomparable work or extra subsidy |
+| Wallet/mining applications | Choice among active mechanisms, migration and readiness | Never fund unactivated outputs or mine under unsupported rules |
+
+Implementation modules may be replaceable at build time; the consensus meaning of an already deployed identifier must not be silently changed. A compiler plugin, shared library, remote configuration, or runtime download cannot introduce a new mainnet consensus rule. A full node must enforce all active rules relevant to blocks it validates, not just its wallet's preferred algorithm.
+
+## 3. A versioned, consensus-defined algorithm manifest
+
+Use separate namespaces for signature schemes, PoW proofs, and hash/commitment primitives. An entry is a reviewed specification, not arbitrary executable data. This conceptual schema is not a wire encoding:
+
+- `kind, scheme_id, parameter_set, format_version`: immutable identity within its namespace; no reuse for incompatible algorithms.
+- `security_family, dependencies`: explicit common assumptions, hashes, entropy and implementation dependencies. Family membership is a reviewed property, not a user-declared label.
+- `canonical_encoding, verifier_spec, test_vectors`: exact byte-level behavior, malformed-input rejection, deterministic implementations.
+- `resource_limits`: maximum input/proof sizes, verification work and memory bounds; signature and PoW costs need different models.
+- `activation_rule, creation_rule, spend_rule, retirement_rule`: specified in adopted deployments; PoW instead needs production/validation and chain-scoring rules. No unreviewed automatic dates.
+- `migration_spec, compatibility, recovery_rules`: old-node behavior, historical replay, wallet/miner migration, and legitimate recovery where possible.
+
+A manifest may be documented in a repository, but the effective rule table must follow consensus software/specifications and the candidate chain's activation state. Nodes do not fetch it from GitHub, accept a miner-published identifier, or vote on validity. Version and namespace are committed wherever necessary to prevent substitution and replay. Historical entries remain interpretable after retirement.
+
+## 4. The extensibility trap: how new algorithms actually become valid
+
+A deterministic verifier for an already active format must reject unknown scheme identifiers and malformed proofs. Changing such an existing rejection to acceptance is a relaxation relative to nodes enforcing that format; an algorithm ID alone does **not** make it a soft fork.
+
+Bitcoin's existing upgrade hooks are relevant: [BIP 141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki) provides witness versions; [BIP 342](https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki) includes upgradeable key/leaf/opcode mechanisms (see also BIP 341). Older nodes may treat reserved forms as valid without enforcing the future conditions. New nodes can introduce restrictive rules for a correctly reserved form by soft fork, if the complete change preserves old validity. Reserved forms are not safe authorization before activation; wallet and relay policy must prevent accidental funding. Unknown IDs inside an already activated format remain fail-closed. Reserve future upgrade space at the *outer* format level rather than weakening active validation. Exact version assignments, resource limits and activation proposals require separate review, including interactions with BIP 360 and other proposals.
+
+Two approaches should be compared: (A) independent consensus-defined witness versions or reserved leaf/opcode upgrades for new schemes; (B) a carefully specified extensible envelope with separate future-version slots, activated only by a restrictive deployment. Neither lets a sender install an arbitrary verifier. Version capacity, costs, fallback risks and compatibility must be evaluated before selecting a design.
+
+## 5. Signature track: add, coexist, compose, retire
+
+1. Propose a new scheme with fixed parameters, canonical encoding, reviewed verification and reproducible positive/negative vectors.
+2. Select an unused, safe upgrade route; specify the full sighash, policy commitment, resource bounds and old-node validity. No elliptic-curve bypass for a policy intended to resist curve compromise.
+3. Implement and test in isolated regtest; activate through an independently reviewed consensus change before wallets expose the output type.
+4. Users choose among active policies or explicitly commit an AND / k-of-n cross-family policy. Signatures bind to the transaction intent, input and committed policy/algorithm identities; no trying alternative algorithms after verification failure. Count genuinely distinct families rather than multiple parameters of the same family.
+5. Migrate by spending under the original valid policy into a new output. Existing UTXOs do not automatically gain new authorization methods; an alternative path is usable only if the original commitment and the active rules allow it. An output that needs a compromised key for migration may be unsafe to move; study pre-compromise commitments and objective recovery separately.
+6. Distinguish deprecation (wallet defaults, education, relay policy) from consensus restrictions on new outputs or spends. Retirement preserves the original rules for validating history. No silent substitution of a retired signature with a weaker one.
+
+The first practical prototype should target a dedicated new output/leaf format with a bounded verifier and a single PQ scheme; then add an independently reviewed second family and a combined authorization experiment. The existing 520-byte stack-item bound, witness weight and resource budget are engineering constraints; see [engineering.md](engineering.md). A format or activation is not selected here.
+
+## 6. PoW track: extensibility requires a new security model
+
+A new PoW algorithm requires more than a hash function and an identifier. Its proof must be canonically encoded, bound to the block template and parent without circular dependencies, verified with fixed bounds, and connected to a deterministic chain-selection rule. Define independent or coupled target adjustment, aggregate block interval, work scoring, reorganization behavior, header sync and liveness under a lane outage. Hash counts, joules and dollar costs are not interchangeable consensus units. Evaluate attack costs, rental capacity, ASIC concentration, switching incentives and relative-cost shocks off chain; consensus scoring cannot depend on live prices.
+
+- Bridge candidate: require existing valid SHA-256d plus an additional independent proof bound to the same block. A restrictive soft fork may be possible if old nodes still accept every new-valid block. This does not remove SHA-256d.
+- Alternative-lane candidate: allow blocks without valid legacy SHA-256d work under a new approved proof rule. This generally requires a hard fork. An eventual multi-PoW framework would still need an explicitly adopted rule for adding/removing lanes and scoring them; initial activation does not grant unlimited future authority.
+- Mixed-work candidate: require a reviewed combination or distribution of work over a window. Assess failed-lane liveness, cheap-lane domination and downgrade/fallback; do not assume equal block share implies equal security.
+
+Separate block identity, Merkle/transaction commitments and PoW verification. Changing SHA-256d as a mining proof is not automatically a migration of every other hash dependency. Keep old IDs and historical interpretation where secure; a compromised commitment hash requires independent analysis. One accepted block earns the existing height-based subsidy and fees; new algorithms must not create additional issuance streams.
+
+## 7. Deterministic lifecycle and activation boundaries
+
+| Phase | Meaning |
+|---|---|
+| Proposed / Reviewed | Off-chain work and reproducible evidence; no authority to produce or spend under a new rule |
+| Scheduled / Activated | A particular consensus deployment specifies when rules apply; activation is computed from the candidate chain |
+| Coexisting | Active alternatives coexist; wallet/miner choice does not change node validity |
+| Deprecated | Policy-level migration incentives and warnings; any consensus creation restriction requires an adopted rule |
+| Retired | Explicitly adopted restriction at a deterministic boundary; historical verification remains available |
+| Recovery / Locked | Objective authorized recovery only where supported; unresolved outputs may remain locked, never reassigned by discretion |
+
+Activation may use a reviewed height or deployment state (e.g., version-bits mechanisms such as [BIP 9](https://github.com/bitcoin/bips/blob/master/bip-0009.mediawiki)); miner signals are readiness information, not unilateral authority. Define activation relative to the chain being validated, not local wall time or an observer's preferred tip. Reorganizations across activation boundaries must recompute the applicable state and revalidate mempool/wallet/miner views. A retirement rule may separately restrict creation, spending or PoW production; do not apply future rules to old blocks or retroactively destroy the ledger.
+
+Illustrative decision flow (pseudocode only):
+
+```text
+rules = consensus_rules_for(candidate_parent, candidate_height)
+verify_block_using(rules, block)
+for each spent output:
+    resolve its committed policy and applicable rules
+    reject unknown IDs in active formats, bad encodings and disallowed paths
+    verify all explicitly required signatures under bounded verifiers
+apply the existing subsidy schedule
+```
+
+Unactivated reserved forms follow existing consensus semantics, not the above active-format rejection rule; they must not be used for real funds. The pseudocode omits full historical validation, UTXO handling, activation algorithms, cache, PoW and chain selection. It is not consensus code.
+
+## 8. Research deliverables and acceptance gates
+
+| Milestone | Evidence required before advancing |
+|---|---|
+| A0 — Specification | Versioned namespaces and canonical encodings, historical and future-version validity matrix, explicit dependencies and threat model |
+| A1 — Signature prototype | Regtest-only patch; independent vectors; wrong-policy, unknown-ID, downgrade, malformed and resource-exhaustion tests; deterministic verification on multiple architectures |
+| A2 — Lifecycle | Pre-/post-activation, activation reorgs, mempool revalidation, old-output and recovery cases; wallet backup/restore and migration fee/capacity tests |
+| A3 — Multi-PoW | Separate model comparing SHA-256d baseline, additional proof and alternative lanes; independent difficulty/chain score, proof binding, headers, reorg, outage and rental-hash simulations |
+| A4 — Review | Published reproducible results, external audit, compatibility and economic review; independent community discussion before any deployment proposal |
+
+A generic Bitcoin-wide extensible consensus protocol is not yet specified or implemented. In particular, no numeric IDs, block heights, activation threshold, recovery mechanism, mining weights, final wire format, or security proofs are selected here. Existing arithmetic scripts are illustrative, not an agility implementation. This is a proposal for incremental, reviewable research, not a claim of safe mainnet activation.
+
+**Open competition in discovering cryptography; independent consensus in adopting it. Algorithms can evolve. The monetary principles should endure.**
