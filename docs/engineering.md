@@ -1,6 +1,6 @@
 # Engineering study: Bitcoin Core and cryptographic pluralism
 
-**CipherAgora · v0.9 · Research, not a consensus specification**  
+**CipherAgora · v0.10 · Research, not a consensus specification**  
 [Main proposal](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
 
 ## 1. Evidence, scope and baseline
@@ -154,6 +154,20 @@ For the pinned v30.0 baseline, the following are *candidate integration research
 | Monetary accounting and migration | `src/validation.cpp`, wallet and functional-test paths | Preserve height-based subsidy and legitimate authorization, specify UTXO migration and all recovery paths, reject duplicate spends, and distinguish permanent lock from temporary restriction. |
 
 Do not modify Core's real validation behavior until a concrete protocol specification, reproducible vectors, isolated regtest experiments, resource analysis and independent review are available. Signature and PoW tracks remain separate. The C++17 choice keeps the experiment portable and does not assert that the pinned Bitcoin Core build itself uses C++17. No patch against Bitcoin Core has been produced.
+
+### Track A1. User choice, market discovery and interoperability readiness
+
+See [algorithm choice and rapid interoperability](algorithm-choice.md). The following are proposed acceptance gates, not completed tests:
+
+| Gate | Required demonstration |
+|---|---|
+| Choice | A user creates outputs under two or more already active independent policies; a validating node accepts all consensus-valid policies, regardless of local preference. A new verifier is not admitted by wallet configuration. |
+| Compatibility | Independent wallets, watch-only wallets, hardware signers and services round-trip versioned descriptors, commitments and signing data; unsupported versions and metadata fail closed, without silent downgrade. |
+| Signature transition | Simulate a weakness in one of several active schemes. New destinations use unaffected choices, existing outputs migrate only under valid old authorization or an adopted recovery path. Measure time, fee/weight budget, key exposure, coverage and remaining locked assets. |
+| Mining transition | Simulate retirement of an active work mechanism separately. Validate remaining lane capacity, hardware compatibility, difficulty, cumulative work, historical context, reorgs and economic security. A market price or raw hashrate is not a consensus oracle. |
+| Repeatability | Introduce a further scheme through a reviewed deployment after retirement. No mandatory reliance on the retired mechanism; independent validation and height-based monetary rules remain intact. |
+
+The C++ demo sources are unchanged in v0.10. Prior lifecycle and address tests illustrate toy policy eligibility and encoding, not actual interoperability or rapid recovery. This release claims no new test execution, consensus patch or deployment.
 
 ## 5. Research acceptance matrix
 

@@ -1,6 +1,6 @@
 # Unified and Extensible Bitcoin Address Architecture
 
-**CipherAgora · v0.9 · Independent research sketch, not a BIP**
+**CipherAgora · v0.10 · Independent research sketch, not a BIP**
 
 [English](address-architecture.md) · [简体中文](address-architecture.zh-CN.md) · [繁體中文](address-architecture.zh-TW.md) · [Main proposal](../README.md)
 
@@ -29,6 +29,10 @@ A common encoding can cover ECDSA, Schnorr, ML-DSA, SLH-DSA and future schemes o
 At address creation, wallets should select a supported and active scheme or policy, enforce canonical serialization and resource limits, and generate the correct network/version/checksum. At spending, nodes must verify the committed policy preimage and real signatures, bind transaction and policy context, and apply deterministic candidate-chain rules. Separate restrictions on creation, spending and permanent retirement. Existing commitments do not change when the scheme schedule changes. Migration requires a valid existing authorization or an explicitly adopted recovery path.
 
 A checksum detects many accidental encoding errors; it does not authenticate a recipient or validate a hidden spending policy. An address containing only a commitment does not reveal its scheme. A sender cannot infer that a committed algorithm is active from the string alone. For capability or retirement checks, investigate descriptors, authenticated policy metadata, or an explicitly designed consensus-visible type distinction. Reject unsupported output types in wallets; do not silently substitute algorithms. Define relay, funding, receiving, watch-only, PSBT, hardware-wallet and old-node behavior, including reorgs and activation boundaries. A shared prefix must not conceal material safety warnings. Prefixes, policy commitments and mining algorithms are separate layers.
+
+### Choice without fragmented wallet interfaces
+
+The [algorithm-choice study](algorithm-choice.md) proposes a common user-facing address convention, with independent scheme selection and policy commitment underneath. Wallets can expose supported active choices, generate a new destination under the selected policy, and assist authorized migration. Merchants, exchanges, watch-only wallets and hardware signers should interoperate across approved output types through documented capabilities, descriptors and transaction formats. Do not infer hidden-policy eligibility from an address checksum. Uniform presentation does not imply address equality, unchanged addresses after migration, automatic activation, or compatibility with legacy wallets. Never silently downgrade a user's policy.
 
 ## 4. C++17 codec experiment
 

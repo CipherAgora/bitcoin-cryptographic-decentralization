@@ -1,4 +1,4 @@
-# Reproducible research experiments (v0.9)
+# Reproducible research experiments (v0.10)
 
 The repository's executable research implementation is C++17, with a standard-library-only lifecycle target and an optional address target using OpenSSL libcrypto. See the [C++ build and test instructions](cpp/README.md), [lifecycle model](cpp/lifecycle.hpp), and [test/demo program](cpp/lifecycle.cpp).
 
@@ -14,6 +14,8 @@ ctest --test-dir build/lifecycle --output-on-failure
 The model illustrates independently scheduled signature and proof-of-work algorithms, threshold-policy eligibility, authorized migration, conditional permanent locks, and height-based monetary accounting. Nine test groups cover lifecycle transitions and bounded integer arithmetic. A/B/C are hypothetical algorithm identifiers; no actual signatures, mining, fork choice or Bitcoin Core consensus are implemented.
 
 ## Unified address format experiment
+
+The [algorithm-choice research](../docs/algorithm-choice.md) defines future interoperability and rapid-switching acceptance exercises. The current C++ implementation is unchanged in v0.10; actual wallet interoperability, cryptographic verification and mining transitions are not implemented.
 
 See [address.cpp](cpp/address.cpp), [build instructions](cpp/README.md) and the [address architecture study](../docs/address-architecture.md). Run `./build/lifecycle/address_demo` for three distinct example strings sharing the `bcdemo1p` prefix. Never fund these strings; they are not Bitcoin addresses. Run `./build/lifecycle/address_demo --test` for the six address test groups. CTest runs both the original lifecycle and new address targets. Configure with `-DBUILD_ADDRESS_DEMO=OFF` to build only the standard-library lifecycle target without OpenSSL.
 

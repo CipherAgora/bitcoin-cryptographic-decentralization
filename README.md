@@ -3,7 +3,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  
-**Version:** v0.9 — Independent research draft  
+**Version:** v0.10 — Independent research draft  
 **Status:** Independent concept proposal for public review; not an official BIP, implementation, or deployment plan. English is the authoritative edition; Chinese editions are maintained in parallel.
 
 > Bitcoin should outlive any individual cryptographic algorithm.
@@ -14,6 +14,8 @@
 These are the author's guiding convictions, not claims of inevitable victory or a demand that everyone adopt Bitcoin. The defense is peaceful: open research, responsible disclosure, independent verification, engineering and voluntary consensus. Our purpose is to preserve a meaningful decentralized monetary option for present and future generations, not to coerce users or protect an asset price. See the [Manifesto for Decentralized Money](docs/manifesto.md) ([简体中文](docs/manifesto.zh-CN.md), [繁體中文](docs/manifesto.zh-TW.md)).
 
 **Decentralization is a philosophy, not merely a network topology.** A monetary system intended to outlive any single authority should also aspire to outlive any single cryptographic assumption. Cryptography serves Bitcoin; Bitcoin should not serve a fixed cryptographic algorithm. Neither signatures nor mining should have an irreplaceable mathematical foundation. This is a design aspiration, not a proof that all shared dependencies can be removed.
+
+**Freedom of cryptographic choice, open market competition, and rapid interoperability are core principles. A decentralized cryptocurrency must not depend permanently on any single cryptographic algorithm.** Give users the freedom to select independently reviewed, consensus-approved signature policies; give miners meaningful choice among approved work mechanisms; allow developers, researchers and the market to discover better security trade-offs through open competition. Keep safe alternatives usable before a crisis so that participants can move promptly when a weakness emerges, rather than wait for a replacement to be invented. One Bitcoin, one interoperable ledger, a common address convention where feasible, multiple competing security mechanisms. See [Freedom of algorithm choice and rapid interoperability](docs/algorithm-choice.md).
 
 **Two coequal design goals:**
 
@@ -68,6 +70,10 @@ Polymarket is a modern illustration: traders take positions in outcome contracts
 | Optional off-chain forecasts with predeclared, measurable outcomes | Beliefs about observable events such as benchmark or test milestones | Whether a cryptographic assumption is true, or whether a rule should activate |
 
 Publish competing candidate specifications, benchmark suites, cryptanalytic bounties and reproducible adversarial results. Define measurable success criteria before comparing candidates; distinguish reports, adversarial demonstrations, independent reproduction and actual adoption. Never reward an oracle for declaring a security failure in consensus. Funding, forecast volume, hash rate and coin holdings are not votes that override validation. Miners may signal readiness; node operators and the wider ecosystem coordinate rule adoption by choosing software and what they accept economically. No on-chain prediction-market dependency, automatic market-triggered fork, or forced consensus by capital is proposed.
+
+### 2.3.1 Freedom of algorithm choice as a discovery mechanism
+
+User choice must be real, not merely a list of algorithms controlled by one mandatory primitive or privileged vendor. Wallets should offer supported, active policies with understandable security, fee and compatibility information; users can select or compose them. Independent implementations and migration services should compete on verifiable quality. Miners should be able to choose among independently secured active PoW mechanisms, subject to common chain-selection and security rules. Market adoption, costs, audits, and adversarial research can reveal strengths and weaknesses; market popularity cannot certify mathematical security. Consensus admission and retirement remain independent verification and adopted rule changes, never price-triggered or dictated by the largest holders or miners. Track common dependencies and concentration: many names are not many independent security assumptions.
 
 ### 2.4 Constitutional constraints and the costs of complexity
 
@@ -128,6 +134,8 @@ A hash rate measured for one algorithm is not directly comparable to another. Ad
 Research must model attacker cost, rentable and specialized hardware, chain selection, cumulative work, cross-algorithm attack strategies, difficulty adjustment, liveness during loss of an algorithm, reorganization risk, miner incentives, fee and subsidy distribution, and migration of existing mining infrastructure. Retain the current subsidy schedule and total issuance rules; multiple algorithms must not create multiple independent subsidy streams.
 
 ## 6. Cryptographic lifecycle and migration
+
+**Rapid switching through prior compatibility.** Maintain multiple independently reviewed alternatives in active use where safe, plus interoperable wallet descriptors, versioned key and transaction formats, migration tooling and tested deployment paths. A new output may select an already active alternative without another fork; an existing output may migrate only with valid authorization or a previously adopted recovery rule. For mining, switching to an already permitted lane requires compatible equipment/software and an economically secure multi-PoW consensus; the network cannot assume replacement hashrate appears instantly. If a compromised scheme has no safe authorization remaining, a rapid migration is not guaranteed. New verifier activation or retirement of an existing consensus mechanism still requires the appropriate consensus transition. Speed comes from preparation, not from bypassing validation.
 
 New algorithms should be proposable at any time; activation and deactivation are deterministic, adopted consensus transitions, not local toggles. Keep independently verified alternatives and migration tools ready before a crisis. Temporary disablement, deprecation, and permanent retirement are distinct. Do not automatically reactivate a known-compromised mechanism or override a committed spending policy.
 

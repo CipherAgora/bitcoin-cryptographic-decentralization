@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.10 — Freedom of algorithm choice, market competition and rapid interoperability
+
+- Verified the v0.9 main branch and four C++/build source fingerprints before this update.
+- Elevated user and miner choice, open market discovery and the principle that decentralized money must not permanently depend on one algorithm in all three main proposals and manifestos.
+- Added three synchronized algorithm-choice research documents with participant roles, compatibility requirements, crisis switching exercises and separate signature/PoW acceptance objectives.
+- Distinguished rapid selection of already active alternatives from new consensus activation, authorized UTXO migration, hardware constraints and safe retirement. Market signals do not override validation; no instantaneous recovery, automatic fork or silent downgrade is assumed.
+- Updated agility, address architecture, engineering and research documentation. Preserved prior C++ source and build files unchanged; no new execution or Bitcoin Core integration claimed.
+
 ## v0.9 — Unified and extensible Bitcoin address architecture
 
 - Added three synchronized research documents describing different addresses sharing a common network prefix and versioned encoding, with distinct committed authorization policies; no assigned mainnet witness version or new mainnet prefix.

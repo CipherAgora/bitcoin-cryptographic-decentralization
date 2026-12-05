@@ -1,6 +1,6 @@
 # Manifesto for Decentralized Money
 
-**CipherAgora · v0.9 · Author's philosophical statement and research mission**
+**CipherAgora · v0.10 · Author's philosophical statement and research mission**
 
 [English](manifesto.md) · [简体中文](manifesto.zh-CN.md) · [繁體中文](manifesto.zh-TW.md) · [Main proposal](../README.md)
 
@@ -21,6 +21,8 @@ Distributing nodes does not by itself distribute the mathematical assumptions on
 - **Signatures:** study multiple independent cryptographic families, including post-quantum candidates, coexisting under one consensus; users choose approved policies and can migrate securely. New algorithms can be proposed whenever necessary; activation, deactivation and retirement require adopted rules.
 - **Mining:** study several independent proof-of-work mechanisms securing the same ledger; miners choose among approved mechanisms within the rules. Research a repeatable path to introduce or disable algorithms, including replacing mandatory SHA-256d for future blocks if justified by evidence and consensus.
 - **Agility:** prepare alternatives before a crisis; distinguish temporary restrictions from irreversible retirement, preserve historical validation, and measure common dependencies rather than merely count algorithm names.
+
+**Freedom to choose protection.** Decentralization must extend beyond the ledger to the mechanisms that secure it. Users should be able to choose active, independently reviewed authorization policies; miners should be able to choose approved proof mechanisms; open markets and research can compete to discover more robust alternatives. Maintain interoperable alternatives before crises so no individual algorithm becomes an irreplaceable dependency. Free choice is bounded by independently verified common rules and the rights of other owners, not by a central vendor or market majority.
 
 ## 3. The means must preserve the ends
 

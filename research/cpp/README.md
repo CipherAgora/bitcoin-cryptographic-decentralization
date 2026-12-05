@@ -1,4 +1,4 @@
-# C++17 lifecycle and monetary accounting experiment (v0.9)
+# C++17 lifecycle and monetary accounting experiment (v0.10)
 
 The standalone C++17 lifecycle model uses only the standard library; the optional address experiment uses OpenSSL libcrypto. It illustrates cryptographic decentralization: independent signature and mining namespaces, multiple active schemes, repeated admission and retirement, and explicit authorization and supply accounting. It is **not** a Bitcoin Core patch, cryptographic implementation, testnet node, or deployable consensus module. No real signature is checked and no actual mining is performed.
 
@@ -65,3 +65,7 @@ See the [engineering study](../../docs/engineering.md) for the pinned Bitcoin Co
 The demo has six test groups (checksum and SHA-256 reference vectors, common format/different policies, activation/retirement, malformed encoding, key/scheme binding). All six passed alongside the nine lifecycle groups in local GCC 14.2.0 Release and warnings-as-errors/UBSan builds with OpenSSL 3.5.7. CTest has two targets. For lifecycle-only use, configure `cmake -S research/cpp -B build/lifecycle-only -DBUILD_ADDRESS_DEMO=OFF`; that configuration also passed locally. The address target links OpenSSL::Crypto, and does not introduce any additional scripting-language source.
 
 **Never send funds to demo strings.** See [address architecture](../../docs/address-architecture.md) for design assumptions and remaining research.
+
+## Algorithm-choice research (v0.10)
+
+See [freedom of algorithm choice and rapid interoperability](../../docs/algorithm-choice.md). The current demo uses abstract active scheme identifiers and a common non-Bitcoin address format. The previous lifecycle and address test results are retained; this documentation release does not modify code or claim new test runs. Real wallet and miner interoperability, cryptographic verification and deployment remain research goals.

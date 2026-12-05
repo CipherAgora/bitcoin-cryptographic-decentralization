@@ -1,6 +1,6 @@
 # Cryptographic Agility and Extensible Consensus Architecture
 
-**CipherAgora · v0.9 · Independent research specification sketch (non-normative)**
+**CipherAgora · v0.10 · Independent research specification sketch (non-normative)**
 
 [English](agility.md) · [简体中文](agility.zh-CN.md) · [繁體中文](agility.zh-TW.md) · [Main proposal](../README.md) · [Engineering study](engineering.md)
 
@@ -79,6 +79,10 @@ A new PoW algorithm requires more than a hash function and an identifier. Its pr
 - Mixed-work candidate: require a reviewed combination or distribution of work over a window. Assess failed-lane liveness, cheap-lane domination and downgrade/fallback; do not assume equal block share implies equal security.
 
 Separate block identity, Merkle/transaction commitments and PoW verification. Changing SHA-256d as a mining proof is not automatically a migration of every other hash dependency. Keep old IDs and historical interpretation where secure; a compromised commitment hash requires independent analysis. One accepted block earns the existing height-based subsidy and fees; new algorithms must not create additional issuance streams.
+
+### Rapid switching and interoperability requirements
+
+The [algorithm-choice study](algorithm-choice.md) treats freedom among active algorithms as an explicit design objective, separate from changing consensus. Use common interfaces and canonical, versioned, domain-separated encodings; provide capability discovery, explicit user selection, and migration checks in wallets. Alternative verifiers must already be active and independently reviewed for rapid use; never negotiate away a required signature or silently fall back to a weaker scheme. New algorithms must follow reviewed deployment rules; unknown IDs in an active format remain invalid. For mining, require independently validated work rules, compatible equipment, a viable remaining security budget, and deterministic cumulative work. One node must verify all consensus-valid mechanisms, not reject valid transactions or blocks merely because its operator prefers another active algorithm.
 
 ## 7. Deterministic lifecycle and activation boundaries
 
