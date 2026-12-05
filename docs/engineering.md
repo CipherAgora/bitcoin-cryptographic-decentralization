@@ -1,6 +1,6 @@
 # Engineering study: Bitcoin Core and cryptographic pluralism
 
-**CipherAgora · v0.3 · Research, not a consensus specification**  
+**CipherAgora · v0.4 · Research, not a consensus specification**  
 [Main proposal](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
 
 ## 1. Evidence, scope and baseline
@@ -24,6 +24,8 @@ Source inspection is pinned to the Bitcoin Core `v30.0` release tag, rather than
 Related deployed specifications: [BIP-141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki), [BIP-340](https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki), [BIP-341](https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki), [BIP-342](https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki). Existing research proposals: [BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki), [BIP-361](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki); both were listed as drafts when consulted. Coordinate with their authors and other PQ work, rather than claiming a new, competing BIP number.
 
 ## 2. Track S: signature diversity, feasible first step
+
+**Engineering target: signature coexistence and on-demand replaceability.** Prototype support for concurrent independently reviewed signature families, user selection among active formats, and an explicit migration path. The test plan must demonstrate successive additions rather than a single permanent successor; changes to active committed output semantics must not permit unauthorized spending. Replacing protection for existing coins requires a valid spend into a new output or an explicitly authorized recovery path. An approved, active scheme can be chosen now under its rules; an unknown or unactivated scheme cannot.
 
 ### S1. New policy format rather than a global cryptographic switch
 
@@ -91,6 +93,8 @@ Test the height boundaries, reorgs across each boundary, mempool revalidation, o
 
 ## 4. Track W: multi-algorithm proof-of-work
 
+**Engineering target: mining coexistence and on-demand replaceability.** Research concurrent approved work mechanisms securing one ledger, with miner choice bounded by deterministic scoring and production rules and a repeatable deployment path for new and retired algorithms. Full replaceability includes the ability to remove mandatory SHA-256d work for future blocks if security and liveness are demonstrated and a compatible network transition is adopted; an additive proof is not a substitute for that goal. Historical block identification and validity must remain interpretable. No lane may be treated as a safe automatic fallback solely because it is available.
+
 ### W1. Why a one-line hash switch cannot work
 
 Bitcoin's existing header hash also identifies a block. A new PoW function should not accidentally alter historical block IDs, prevhash links, Merkle commitments or transaction IDs. A new proof commitment may be necessary while preserving the old identity function where secure; if the identity hash itself becomes unsafe, that is a separate migration problem. Source inspection shows difficulty, block validity, accumulated work, miner construction, index loading and P2P header synchronization share the current work assumptions. Consensus must define exact proof data and binding to the block template/parent, canonical encodings, new header or commitment semantics, target and retarget rules, chain scoring, and pre-/post-activation boundaries. Proof and commitment construction must not contain a circular hash dependency.
@@ -115,6 +119,8 @@ For each candidate lane, model honest and adversarial resource supply, hardware 
 Candidate integration targets: `src/primitives/block.*`, `src/pow.*`, `src/consensus/params.h`, `src/chain.*`, `src/node/blockstorage.cpp`, `src/headerssync.cpp`, `src/validation.cpp`, `src/node/miner.cpp`, network serialization, block-template interfaces and mining protocols. Specify database upgrades/reindex, header pre-sync anti-DoS, verification cost, orphan handling, chain-selection tie breaks and historic chain-work boundary. Do not change `GetBlockSubsidy` or introduce independent reward streams merely because there are more algorithms.
 
 ## 4A. Track A: extensibility across consensus deployments
+
+**Repeated replacement is a first-class acceptance requirement for both tracks.** Independently exercise A, then A+B, then A+B+C, then B/C after reviewed retirement of A, as described in the [replacement drills](agility.md#replacement-and-coexistence-drills-illustrative-research-requirements). Each transition must specify old/new validity sets, activation context, rollback/reorg behavior, migration prerequisites, resource constraints and independent security evidence. Evaluate compromised-key or failed-lane cases before deployment, including whether the remaining active mechanisms can actually preserve safety and liveness. If requirements are not met, do not activate or retire. On-demand readiness is not a unilateral change or an automatically triggered emergency fork. Actual Bitcoin Core prototypes and security evaluations remain open work.
 
 See [Cryptographic Agility and Extensible Consensus Architecture](agility.md) ([简体中文](agility.zh-CN.md) · [繁體中文](agility.zh-TW.md)). This track governs the repeatability of S, M and W. Separate consensus deployment state from algorithm dispatch; the active algorithm table is derived from adopted rules and candidate-chain context, never a mutable external registry or plugin. Namespace immutable scheme/parameter/format identifiers and keep historical semantics. In an already active format, unknown identifiers fail closed. Accepting a previously rejected identifier relaxes those old rules; design separate reserved witness/leaf/version upgrade points rather than assuming every new algorithm is a soft fork. Do not fund unactivated reserved forms. BIP 9 version bits are an example of deployment signaling, not authorization by miners alone.
 

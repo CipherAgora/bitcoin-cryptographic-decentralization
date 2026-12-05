@@ -1,10 +1,12 @@
 # Cryptographic Agility and Extensible Consensus Architecture
 
-**CipherAgora · v0.3 · Independent research specification sketch (non-normative)**
+**CipherAgora · v0.4 · Independent research specification sketch (non-normative)**
 
 [English](agility.md) · [简体中文](agility.zh-CN.md) · [繁體中文](agility.zh-TW.md) · [Main proposal](../README.md) · [Engineering study](engineering.md)
 
 ## 1. The enduring design goal
+
+**The two independent, coequal objectives are multi-algorithm signatures with on-demand replaceability, and multi-algorithm mining with on-demand replaceability.** Neither a fixed signature family nor a fixed mining algorithm should be an irreplaceable protocol dependency. Keep alternative approved mechanisms active before a crisis where doing so is demonstrably safe. A choice among active mechanisms follows existing rules; introducing a new mechanism or retiring an existing one requires the applicable consensus deployment. "On demand" denotes preparedness and the ability to initiate a transition whenever evidence warrants it, not an instantaneous or unilateral change to rules, a guaranteed recovery, or a mandatory emergency deadline.
 
 Bitcoin should be able to introduce new signature and proof-of-work (PoW) algorithms throughout its lifetime, allow reviewed alternatives to coexist and compete, and retire unsafe mechanisms without changing its monetary constitution. The goal is not a one-time transition to a post-quantum algorithm. It is the institutional and technical ability to repeat safe transitions as knowledge changes.
 
@@ -47,6 +49,8 @@ Two approaches should be compared: (A) independent consensus-defined witness ver
 
 ## 5. Signature track: add, coexist, compose, retire
 
+The desired result is not merely support for one new post-quantum scheme: it is concurrent support for several independent signature families and a repeatable means to replace any family. A wallet can select an active algorithm when creating a new output; replacement for existing funds requires valid authorization and migration (or a committed recovery path) before compromise where possible. An old output's spending policy must never acquire arbitrary new authorization automatically. Keep cryptographic identity immutable and preserve historical verification.
+
 1. Propose a new scheme with fixed parameters, canonical encoding, reviewed verification and reproducible positive/negative vectors.
 2. Select an unused, safe upgrade route; specify the full sighash, policy commitment, resource bounds and old-node validity. No elliptic-curve bypass for a policy intended to resist curve compromise.
 3. Implement and test in isolated regtest; activate through an independently reviewed consensus change before wallets expose the output type.
@@ -57,6 +61,8 @@ Two approaches should be compared: (A) independent consensus-defined witness ver
 The first practical prototype should target a dedicated new output/leaf format with a bounded verifier and a single PQ scheme; then add an independently reviewed second family and a combined authorization experiment. The existing 520-byte stack-item bound, witness weight and resource budget are engineering constraints; see [engineering.md](engineering.md). A format or activation is not selected here.
 
 ## 6. PoW track: extensibility requires a new security model
+
+The desired result is a reusable framework with multiple approved PoW algorithms coexisting on one ledger, bounded miner choice among active mechanisms, and a path to introduce, replace and retire any mining algorithm as necessary. A successful additive SHA-256d-plus-proof experiment would not establish SHA-256d replaceability. Full replacement requires a safe design that can validate new blocks without the retired proof while preserving economic security, deterministic chain selection, liveness, historical validity and issuance. Do not infer that a surviving active lane can secure the entire network merely because its proof is valid.
 
 A new PoW algorithm requires more than a hash function and an identifier. Its proof must be canonically encoded, bound to the block template and parent without circular dependencies, verified with fixed bounds, and connected to a deterministic chain-selection rule. Define independent or coupled target adjustment, aggregate block interval, work scoring, reorganization behavior, header sync and liveness under a lane outage. Hash counts, joules and dollar costs are not interchangeable consensus units. Evaluate attack costs, rental capacity, ASIC concentration, switching incentives and relative-cost shocks off chain; consensus scoring cannot depend on live prices.
 
@@ -92,6 +98,19 @@ apply the existing subsidy schedule
 ```
 
 Unactivated reserved forms follow existing consensus semantics, not the above active-format rejection rule; they must not be used for real funds. The pseudocode omits full historical validation, UTXO handling, activation algorithms, cache, PoW and chain selection. It is not consensus code.
+
+### Replacement and coexistence drills (illustrative research requirements)
+
+Run independent, repeatable transitions for both signature and PoW tracks; A, B and C are placeholders, not selected algorithms or proposed deployment dates.
+
+| Epoch | Signature exercise | Mining exercise |
+|---|---|---|
+| E0 | Establish a baseline active family A and valid historical outputs | Establish a baseline proof A and historical block validation |
+| E1 | Introduce B by an adopted upgrade; A and B coexist; test user choice and hybrid policies | Introduce B under a specified consensus architecture; A and B coexist; test aggregate timing, scoring and miner choice |
+| E2 | Introduce C through another reviewed upgrade; migrate eligible A outputs to active B/C policies | Introduce C through another reviewed upgrade; test miner transition, relative-cost shocks and failure of each lane |
+| E3 | Restrict/retire A only after validated migration and an adopted rule; preserve old-block verification | Retire A for new blocks only after independent security and liveness evidence and an adopted rule; preserve historical validation and issuance |
+
+Show exact old/new-node validity and fork compatibility at each boundary; test reorgs in both directions, mixed-version nodes and wallets, failed activation, malformed or unknown IDs, compromised keys, unavailable signing families, failed or economically weak mining lanes, and the absence of an unauthorized fallback. Evaluate urgent transitions separately, including attack evidence, readiness of alternatives, time to migrate, and chain-split risk. If required evidence is missing, the transition is not approved; the drills are not an automatic emergency switch. Demonstrating two additions and one retirement per track is a research milestone, not proof of indefinite future extensibility.
 
 ## 8. Research deliverables and acceptance gates
 

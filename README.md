@@ -3,10 +3,17 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  
-**Version:** v0.3 — Independent research draft  
+**Version:** v0.4 — Independent research draft  
 **Status:** Independent concept proposal for public review; not an official BIP, implementation, or deployment plan. English is the authoritative edition; Chinese editions are maintained in parallel.
 
 > Bitcoin should outlive any individual cryptographic algorithm.
+
+**Two coequal design goals:**
+
+- **Signature algorithms: coexistence and replacement on demand.** Multiple independently reviewed signature families should be usable concurrently. Users should be able to choose or combine active algorithms, migrate to another active policy when needed, and repeatedly introduce and retire algorithms through consensus upgrades. No signature algorithm should be permanently mandatory.
+- **Mining algorithms: coexistence and replacement on demand.** Multiple independently reviewed proof-of-work algorithms should be able to secure one Bitcoin ledger under a common consensus framework. Miners should be able to choose among active mechanisms within its rules, with a repeatable path to add, replace and retire algorithms, including SHA-256d itself if a secure alternative architecture is adopted.
+
+"On demand" means permanent architectural readiness to evolve, including during a security crisis, not arbitrary or instantaneous changes to consensus. Choice among already active alternatives is different from activation of a new algorithm. Existing coins must follow their committed authorization and valid migration paths; changing the work rules requires a compatible deployment or a coordinated hard fork. No single cryptographic algorithm should be an irreplaceable foundation of Bitcoin.
 
 ## 1. Abstract
 
@@ -57,6 +64,8 @@ We prioritize monetary continuity (one UTXO ledger, unchanged subsidy and issuan
 
 ## 4. Asset authorization: multiple cryptographic families
 
+**Design target: multiple signature algorithms coexisting, with the ability to replace any one as needed.** The network should support a continually evolving set of consensus-approved signature mechanisms rather than a single fixed post-quantum successor. A user should be able to select a different active algorithm for a new output, or combine distinct families in a committed authorization policy. To change the protection of an existing output, spend it under its valid original policy into a new output, or use an explicitly authorized and activated recovery path. There is no automatic rewriting of UTXOs, no signature substitution after verification failure, and no guarantee of recovery after compromise. The protocol-level mechanism for adding new algorithms should be reusable across successive generations.
+
 ### 4.1 Algorithm choice at output creation
 
 A future consensus-approved output type could identify one or more permitted signature schemes and their public-key commitments. Different users may select different families, subject to standardized consensus rules. Candidate research families include elliptic-curve signatures, lattice-based signatures (e.g. ML-DSA), and hash-based signatures (e.g. SLH-DSA). These are examples for evaluation, not selected parameters or a recommendation to replace Bitcoin's current rules immediately.
@@ -80,6 +89,8 @@ An output could require valid signatures under more than one scheme, using indep
 Evaluate canonical encoding, algorithm and parameter identifiers, replay and downgrade protection, sighash commitments, deterministic validation, test vectors, denial-of-service limits, block weight and fee effects, hardware wallet support, and key recovery. Only consensus-approved algorithms may authorize spending; nodes cannot accept arbitrary user-supplied verification logic under an undefined policy.
 
 ## 5. Proof of work: multi-algorithm mining
+
+**Design target: multiple mining algorithms coexisting, with the ability to replace any one as needed.** Research a common PoW framework that permits approved alternatives to participate concurrently in one chain, lets miners select supported work mechanisms within the adopted rules, and allows further algorithms to be introduced and vulnerable ones retired through successive reviewed deployments. The long-term target includes the ability to stop requiring SHA-256d for new blocks if an independently validated alternative preserves economic security and liveness. An additive proof that still requires SHA-256d is only a transitional candidate, not full replaceability. This is a research goal, not a finding that any multi-PoW design is already secure.
 
 Investigate whether multiple approved PoW algorithms could secure the same ledger and issuance schedule. Possible research directions include independent difficulty adjustment, protocol-defined weighting, bounded influence of each algorithm, and requirements for work from multiple families across a confirmation window. Keep the present SHA-256d chain as the reference baseline; no replacement algorithms or weights are selected.
 
@@ -119,6 +130,8 @@ Source inspection is pinned to Bitcoin Core **v30.0**, not claimed to be the lat
 **Acceptance gates:** reproducible vectors and cross-platform determinism; invalid encodings and downgrade attempts rejected; reorg/activation consistency; bounded CPU, memory, weight and propagation; wallet restoration and signing interoperability; economic simulations with rented hardware, concentration and outage; independent audits and documented trade-offs. Preserve historical validity and subsidy schedule. Do not propose mainnet activation or deadlines until the corresponding specifications, code, tests and reviews exist.
 
 ### 8.1 Cryptographic agility and extensible consensus architecture
+
+The extensibility requirement applies independently and equally to signatures and proof of work. Research must demonstrate more than a one-time A-to-B transition: introduce B alongside A, subsequently introduce C, and retire A where the relevant migration, security and liveness conditions permit. The same framework should be reusable for later generations without changing the monetary constitution. This is an acceptance objective, not a promise of emergency activation at an arbitrary time.
 
 The long-term objective is repeatable introduction, coexistence, migration and retirement of new signature and mining algorithms, not a one-off post-quantum replacement. See the dedicated [cryptographic agility research](docs/agility.md) ([简体中文](docs/agility.zh-CN.md), [繁體中文](docs/agility.zh-TW.md)) for the proposed layered architecture, versioned consensus-defined algorithm manifests, immutable scheme/parameter identities, deterministic deployment boundaries, downgrade prevention, historical replay and research acceptance gates.
 

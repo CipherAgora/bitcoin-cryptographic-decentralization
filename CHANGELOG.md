@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4 — Coexistence and replaceability of signatures and mining
+
+- Elevated two coequal objectives in all three main proposal editions: concurrent signature algorithms with on-demand replaceability, and concurrent mining algorithms with on-demand replaceability.
+- Clarified user/miner choice among active alternatives, repeatable introduction and retirement, existing-output authorization, and the distinction between additive work and truly replacing SHA-256d.
+- Added matching three-language lifecycle drills for two successive introductions followed by conditional retirement on each track; strengthened engineering acceptance criteria, historical validity, migration and failure handling.
+- Kept market discovery separate from consensus, the existing issuance schedule unchanged, and soft-fork/hard-fork compatibility explicit. On-demand replaceability describes architectural readiness, not instantaneous or unauthorized activation.
+- Documentation and engineering research only; no implemented consensus patch, selected algorithm IDs, deployment dates, PoW weights, or completed security tests.
+
 ## v0.3 — Cryptographic agility research
 
 - Added a dedicated three-language research specification sketch for cryptographic agility and extensible consensus architecture; English remains the primary edition.
