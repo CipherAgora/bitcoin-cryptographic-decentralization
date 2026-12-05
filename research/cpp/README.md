@@ -1,4 +1,4 @@
-# C++17 lifecycle and monetary accounting experiment (v0.10)
+# C++17 lifecycle and monetary accounting experiment (v0.11)
 
 The standalone C++17 lifecycle model uses only the standard library; the optional address experiment uses OpenSSL libcrypto. It illustrates cryptographic decentralization: independent signature and mining namespaces, multiple active schemes, repeated admission and retirement, and explicit authorization and supply accounting. It is **not** a Bitcoin Core patch, cryptographic implementation, testnet node, or deployable consensus module. No real signature is checked and no actual mining is performed.
 
@@ -25,6 +25,8 @@ c++ -std=c++17 -Wall -Wextra -Wpedantic research/cpp/lifecycle.cpp -o lifecycle
 On multi-configuration generators, select Release with `cmake --build build/lifecycle --config Release` and `ctest --test-dir build/lifecycle -C Release`; the executable may be in a configuration-specific subdirectory.
 
 ## Files and experimental behavior
+
+**Optional retirement.** The existing demo's A-to-B/C retirement is one deliberately restricted scenario, not a prescribed protocol lifecycle. The existing C++ `Algorithm` constructor also supports an absent retirement boundary (the default `std::nullopt`); A can remain active alongside later B/C without an expiry. Compare both branches in future interoperability research. No executable source or tests changed in v0.11; no new test run is claimed.
 
 - [lifecycle.hpp](lifecycle.hpp): immutable, height-indexed algorithm schedules, separate namespaces, threshold policies, original-policy migration checks, output classification, bounded integer-satoshi accounting, and height-based subsidy arithmetic.
 - [lifecycle.cpp](lifecycle.cpp): deterministic demo and nine test groups, including invalid input and bounded arithmetic checks.
@@ -66,6 +68,6 @@ The demo has six test groups (checksum and SHA-256 reference vectors, common for
 
 **Never send funds to demo strings.** See [address architecture](../../docs/address-architecture.md) for design assumptions and remaining research.
 
-## Algorithm-choice research (v0.10)
+## Algorithm-choice research (v0.11)
 
 See [freedom of algorithm choice and rapid interoperability](../../docs/algorithm-choice.md). The current demo uses abstract active scheme identifiers and a common non-Bitcoin address format. The previous lifecycle and address test results are retained; this documentation release does not modify code or claim new test runs. Real wallet and miner interoperability, cryptographic verification and deployment remain research goals.

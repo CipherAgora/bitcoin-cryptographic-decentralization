@@ -1,6 +1,6 @@
 # Unified and Extensible Bitcoin Address Architecture
 
-**CipherAgora · v0.10 · Independent research sketch, not a BIP**
+**CipherAgora · v0.11 · Independent research sketch, not a BIP**
 
 [English](address-architecture.md) · [简体中文](address-architecture.zh-CN.md) · [繁體中文](address-architecture.zh-TW.md) · [Main proposal](../README.md)
 
@@ -25,6 +25,8 @@ A candidate output type could use a 32-byte domain-separated commitment to a can
 A common encoding can cover ECDSA, Schnorr, ML-DSA, SLH-DSA and future schemes only if the selected output type and verifiers are actually deployed. Those names are candidate families, not assigned slots. Compare a new witness-version policy envelope and script-only commitment approaches, including P2MR research. A reserved format is not secure before activation. Do not relax an active format's unknown-ID rejection merely to add a new scheme: determine the complete soft-fork/hard-fork compatibility of each extension.
 
 ## 3. Lifecycle and wallet safety
+
+An additional scheme does not invalidate existing address formats or policies. Retaining an old scheme under the existing rules is a valid design choice; voluntary migration may proceed without consensus retirement. Warnings, wallet preferences, and consensus invalidity are distinct. A retired scheme affects policy eligibility only under an explicitly adopted rule, not the address prefix or checksum.
 
 At address creation, wallets should select a supported and active scheme or policy, enforce canonical serialization and resource limits, and generate the correct network/version/checksum. At spending, nodes must verify the committed policy preimage and real signatures, bind transaction and policy context, and apply deterministic candidate-chain rules. Separate restrictions on creation, spending and permanent retirement. Existing commitments do not change when the scheme schedule changes. Migration requires a valid existing authorization or an explicitly adopted recovery path.
 

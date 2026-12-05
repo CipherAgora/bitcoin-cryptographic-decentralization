@@ -3,7 +3,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  
-**Version:** v0.10 — Independent research draft  
+**Version:** v0.11 — Independent research draft  
 **Status:** Independent concept proposal for public review; not an official BIP, implementation, or deployment plan. English is the authoritative edition; Chinese editions are maintained in parallel.
 
 > Bitcoin should outlive any individual cryptographic algorithm.
@@ -16,6 +16,8 @@ These are the author's guiding convictions, not claims of inevitable victory or 
 **Decentralization is a philosophy, not merely a network topology.** A monetary system intended to outlive any single authority should also aspire to outlive any single cryptographic assumption. Cryptography serves Bitcoin; Bitcoin should not serve a fixed cryptographic algorithm. Neither signatures nor mining should have an irreplaceable mathematical foundation. This is a design aspiration, not a proof that all shared dependencies can be removed.
 
 **Freedom of cryptographic choice, open market competition, and rapid interoperability are core principles. A decentralized cryptocurrency must not depend permanently on any single cryptographic algorithm.** Give users the freedom to select independently reviewed, consensus-approved signature policies; give miners meaningful choice among approved work mechanisms; allow developers, researchers and the market to discover better security trade-offs through open competition. Keep safe alternatives usable before a crisis so that participants can move promptly when a weakness emerges, rather than wait for a replacement to be invented. One Bitcoin, one interoperable ledger, a common address convention where feasible, multiple competing security mechanisms. See [Freedom of algorithm choice and rapid interoperability](docs/algorithm-choice.md).
+
+**Algorithm retirement is optional, not mandatory.** The essential requirement is replaceability, not compulsory replacement. Adding a new signature or mining algorithm must not automatically retire an existing one. Previously approved algorithms may remain active and coexist indefinitely while the adopted rules and security evidence permit. Users and miners may voluntarily migrate to other active mechanisms without requiring a network-wide sunset. No algorithm expiration date, mandatory migration deadline, forced loss of assets or automatic deflation is a design goal. Restriction, temporary disablement or permanent retirement is a separate, conditional consensus decision when warranted; it is not an inevitable stage.
 
 **Two coequal design goals:**
 
@@ -135,6 +137,10 @@ Research must model attacker cost, rentable and specialized hardware, chain sele
 
 ## 6. Cryptographic lifecycle and migration
 
+### Optional retirement and continued coexistence
+
+Separate voluntary selection/migration from a consensus-level restriction. Consider continued unrestricted use, voluntary deprecation without changing validity, restrictions on new outputs or work mechanisms, temporary disablement, and permanent retirement as distinct alternatives. Evaluate concrete threat evidence, ownership, remaining security, economic externalities and liveness before choosing. A new scheme's introduction, age, declining popularity or reduced market share alone is not a retirement trigger. Leaving A active while B, C and later D are introduced is a valid outcome. This does not assert that keeping a demonstrably compromised scheme active is safe; evaluate the risks of both action and inaction. No forced sunset is presumed.
+
 **Rapid switching through prior compatibility.** Maintain multiple independently reviewed alternatives in active use where safe, plus interoperable wallet descriptors, versioned key and transaction formats, migration tooling and tested deployment paths. A new output may select an already active alternative without another fork; an existing output may migrate only with valid authorization or a previously adopted recovery rule. For mining, switching to an already permitted lane requires compatible equipment/software and an economically secure multi-PoW consensus; the network cannot assume replacement hashrate appears instantly. If a compromised scheme has no safe authorization remaining, a rapid migration is not guaranteed. New verifier activation or retirement of an existing consensus mechanism still requires the appropriate consensus transition. Speed comes from preparation, not from bypassing validation.
 
 New algorithms should be proposable at any time; activation and deactivation are deterministic, adopted consensus transitions, not local toggles. Keep independently verified alternatives and migration tools ready before a crisis. Temporary disablement, deprecation, and permanent retirement are distinct. Do not automatically reactivate a known-compromised mechanism or override a committed spending policy.
@@ -151,6 +157,8 @@ New algorithms should be proposable at any time; activation and deactivation are
 No central committee should be able to change consensus rules or declare algorithms retired unilaterally. An activation height must be defined by a specific, independently reviewed and adopted upgrade, not by a calendar announcement alone. Emergency scenarios require separate threat evidence and careful consideration of chain-split risks. A safe migration mechanism should be available well before restrictive changes activate; no universal deadline is proposed here.
 
 ## 7. Unmigrated BTC and effective supply contraction
+
+**Conditional scenario only.** If no restrictive or retirement rule is adopted, adding algorithms or voluntarily migrating does not by itself permanently lock existing assets or reduce issuance. The contraction scenarios below apply only when their specific assumptions hold; deflation is neither a required milestone nor a reason to retire an otherwise safe algorithm.
 
 A legacy-output retirement policy could cause coins that were not migrated in time and cannot be securely recovered to become permanently unspendable. This may produce substantial contraction in effective spendable supply (the proposed "hyper-deflation" scenario), without changing Bitcoin's issuance ceiling. It does not guarantee a price increase: reduced confidence and demand may outweigh scarcity.
 

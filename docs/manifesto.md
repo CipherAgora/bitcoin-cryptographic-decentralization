@@ -1,6 +1,6 @@
 # Manifesto for Decentralized Money
 
-**CipherAgora · v0.10 · Author's philosophical statement and research mission**
+**CipherAgora · v0.11 · Author's philosophical statement and research mission**
 
 [English](manifesto.md) · [简体中文](manifesto.zh-CN.md) · [繁體中文](manifesto.zh-TW.md) · [Main proposal](../README.md)
 
@@ -23,6 +23,8 @@ Distributing nodes does not by itself distribute the mathematical assumptions on
 - **Agility:** prepare alternatives before a crisis; distinguish temporary restrictions from irreversible retirement, preserve historical validation, and measure common dependencies rather than merely count algorithm names.
 
 **Freedom to choose protection.** Decentralization must extend beyond the ledger to the mechanisms that secure it. Users should be able to choose active, independently reviewed authorization policies; miners should be able to choose approved proof mechanisms; open markets and research can compete to discover more robust alternatives. Maintain interoperable alternatives before crises so no individual algorithm becomes an irreplaceable dependency. Free choice is bounded by independently verified common rules and the rights of other owners, not by a central vendor or market majority.
+
+**The freedom to retain an algorithm matters as much as the freedom to replace it.** Decentralization calls for coexistence and optional change, not compulsory obsolescence. Safe, approved signature and mining mechanisms may continue indefinitely. New alternatives should expand choice; no mandatory sunset, forced migration or deflation follows from their addition. Any restrictive consensus change needs independent evidence, legitimate ownership safeguards and adoption.
 
 ## 3. The means must preserve the ends
 

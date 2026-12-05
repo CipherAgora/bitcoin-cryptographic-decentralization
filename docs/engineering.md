@@ -1,6 +1,6 @@
 # Engineering study: Bitcoin Core and cryptographic pluralism
 
-**CipherAgora · v0.10 · Research, not a consensus specification**  
+**CipherAgora · v0.11 · Research, not a consensus specification**  
 [Main proposal](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
 
 ## 1. Evidence, scope and baseline
@@ -90,6 +90,8 @@ The standalone [C++17 address experiment](../research/cpp/address.cpp) uses a no
 
 ## 3. Track M: migration, sunset and recovery
 
+**Optional retirement and no-sunset baseline.** The ability to retire a mechanism is a research requirement; actually retiring any mechanism is not. New algorithms may be introduced without imposing expiry, migration deadlines or any restriction on existing valid outputs or work. Compare indefinite coexistence, voluntary deprecation under unchanged validity rules, and separately adopted restrictions, temporary disablement or permanent retirement. Model the consequences of both keeping a weak algorithm and restricting it, including ownership, liveness and common-mode failures. No mandatory deflation or migration is proposed. The illustrative H_no_new_legacy and H_sunset phases below apply only if explicitly included in an adopted restrictive transition.
+
 Do not make signature deployment contingent on changing mining. First publish a secure destination format, activate it through a reviewed rule, and give wallet developers, exchanges, custodians, self-custody users and dormant holders a viable path. Estimate the UTXO migration backlog by output type and size, not by balance alone. Block space is scarce; worst-case migration demand competes with ordinary payments, and a rush could increase fees and leave small outputs uneconomic to move.
 
 A research state machine can define `H_enable`, `H_no_new_legacy` and `H_sunset` in a specific activated upgrade (no concrete heights proposed). Each phase has separate semantics:
@@ -134,7 +136,7 @@ The [C++ lifecycle experiment](../research/cpp/lifecycle.hpp) and [tests](../res
 
 Measure the retirement effects independently: signature-side stock contraction from new permanent locks, and PoW-side change in issuance flow per wall-time window from changed accepted block count. No automatic reduction in existing BTC due to retiring a PoW lane. A permanent subsidy cut by height or retrospective restriction based on mining provenance would alter monetary or ownership rules; neither is proposed. Test recoverability, double counting of lost coins, candidate-chain boundary semantics and failures of remaining active mechanisms before any deployment. A price increase is not guaranteed.
 
-**Repeated replacement is a first-class acceptance requirement for both tracks.** Independently exercise A, then A+B, then A+B+C, then B/C after reviewed retirement of A, as described in the [replacement drills](agility.md#replacement-and-coexistence-drills-illustrative-research-requirements). Each transition must specify old/new validity sets, activation context, rollback/reorg behavior, migration prerequisites, resource constraints and independent security evidence. Evaluate compromised-key or failed-lane cases before deployment, including whether the remaining active mechanisms can actually preserve safety and liveness. If requirements are not met, do not activate or retire. On-demand readiness is not a unilateral change or an automatically triggered emergency fork. Actual Bitcoin Core prototypes and security evaluations remain open work.
+**Repeated replaceability is a first-class acceptance requirement for both tracks, not a mandate to retire.** Independently exercise A, then A+B, then A+B+C, then compare continued A+B+C with B/C after a hypothetical reviewed retirement of A, as described in the [replacement drills](agility.md#replacement-and-coexistence-drills-illustrative-research-requirements). Each transition must specify old/new validity sets, activation context, rollback/reorg behavior, migration prerequisites, resource constraints and independent security evidence. Evaluate compromised-key or failed-lane cases before deployment, including whether the remaining active mechanisms can actually preserve safety and liveness. If requirements are not met, do not activate or retire. On-demand readiness is not a unilateral change or an automatically triggered emergency fork. Actual Bitcoin Core prototypes and security evaluations remain open work.
 
 See [Cryptographic Agility and Extensible Consensus Architecture](agility.md) ([简体中文](agility.zh-CN.md) · [繁體中文](agility.zh-TW.md)). This track governs the repeatability of S, M and W. Separate consensus deployment state from algorithm dispatch; the active algorithm table is derived from adopted rules and candidate-chain context, never a mutable external registry or plugin. Namespace immutable scheme/parameter/format identifiers and keep historical semantics. In an already active format, unknown identifiers fail closed. Accepting a previously rejected identifier relaxes those old rules; design separate reserved witness/leaf/version upgrade points rather than assuming every new algorithm is a soft fork. Do not fund unactivated reserved forms. BIP 9 version bits are an example of deployment signaling, not authorization by miners alone.
 
@@ -165,9 +167,9 @@ See [algorithm choice and rapid interoperability](algorithm-choice.md). The foll
 | Compatibility | Independent wallets, watch-only wallets, hardware signers and services round-trip versioned descriptors, commitments and signing data; unsupported versions and metadata fail closed, without silent downgrade. |
 | Signature transition | Simulate a weakness in one of several active schemes. New destinations use unaffected choices, existing outputs migrate only under valid old authorization or an adopted recovery path. Measure time, fee/weight budget, key exposure, coverage and remaining locked assets. |
 | Mining transition | Simulate retirement of an active work mechanism separately. Validate remaining lane capacity, hardware compatibility, difficulty, cumulative work, historical context, reorgs and economic security. A market price or raw hashrate is not a consensus oracle. |
-| Repeatability | Introduce a further scheme through a reviewed deployment after retirement. No mandatory reliance on the retired mechanism; independent validation and height-based monetary rules remain intact. |
+| Repeatability | Introduce a further scheme through reviewed deployment, both with existing mechanisms retained and after a separately justified optional retirement. Independent validation and height-based monetary rules remain intact. No compulsory retirement. |
 
-The C++ demo sources are unchanged in v0.10. Prior lifecycle and address tests illustrate toy policy eligibility and encoding, not actual interoperability or rapid recovery. This release claims no new test execution, consensus patch or deployment.
+The C++ demo sources are unchanged in v0.11. Prior lifecycle and address tests illustrate toy policy eligibility and encoding, not actual interoperability or rapid recovery. This release claims no new test execution, consensus patch or deployment.
 
 ## 5. Research acceptance matrix
 

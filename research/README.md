@@ -1,4 +1,4 @@
-# Reproducible research experiments (v0.10)
+# Reproducible research experiments (v0.11)
 
 The repository's executable research implementation is C++17, with a standard-library-only lifecycle target and an optional address target using OpenSSL libcrypto. See the [C++ build and test instructions](cpp/README.md), [lifecycle model](cpp/lifecycle.hpp), and [test/demo program](cpp/lifecycle.cpp).
 
@@ -15,7 +15,9 @@ The model illustrates independently scheduled signature and proof-of-work algori
 
 ## Unified address format experiment
 
-The [algorithm-choice research](../docs/algorithm-choice.md) defines future interoperability and rapid-switching acceptance exercises. The current C++ implementation is unchanged in v0.10; actual wallet interoperability, cryptographic verification and mining transitions are not implemented.
+**Optional retirement.** The existing demo's A-to-B/C retirement is one deliberately restricted scenario, not a prescribed protocol lifecycle. The existing C++ `Algorithm` constructor also supports an absent retirement boundary (the default `std::nullopt`); A can remain active alongside later B/C without an expiry. Compare both branches in future interoperability research. No executable source or tests changed in v0.11; no new test run is claimed.
+
+The [algorithm-choice research](../docs/algorithm-choice.md) defines future interoperability and rapid-switching acceptance exercises. The current C++ implementation is unchanged in v0.11; actual wallet interoperability, cryptographic verification and mining transitions are not implemented.
 
 See [address.cpp](cpp/address.cpp), [build instructions](cpp/README.md) and the [address architecture study](../docs/address-architecture.md). Run `./build/lifecycle/address_demo` for three distinct example strings sharing the `bcdemo1p` prefix. Never fund these strings; they are not Bitcoin addresses. Run `./build/lifecycle/address_demo --test` for the six address test groups. CTest runs both the original lifecycle and new address targets. Configure with `-DBUILD_ADDRESS_DEMO=OFF` to build only the standard-library lifecycle target without OpenSSL.
 

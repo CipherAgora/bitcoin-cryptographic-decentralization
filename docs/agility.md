@@ -1,6 +1,6 @@
 # Cryptographic Agility and Extensible Consensus Architecture
 
-**CipherAgora · v0.10 · Independent research specification sketch (non-normative)**
+**CipherAgora · v0.11 · Independent research specification sketch (non-normative)**
 
 [English](agility.md) · [简体中文](agility.zh-CN.md) · [繁體中文](agility.zh-TW.md) · [Main proposal](../README.md) · [Engineering study](engineering.md)
 
@@ -86,6 +86,8 @@ The [algorithm-choice study](algorithm-choice.md) treats freedom among active al
 
 ## 7. Deterministic lifecycle and activation boundaries
 
+**Optional retirement, not a mandatory lifecycle.** The lifecycle is a set of capabilities, not a prescribed sequence. Continuing A alongside B/C/D is valid while adopted rules and security permit; adding B does not start a countdown to disable A. Voluntary deprecation does not change consensus validity. Only independently reviewed and adopted restrictions can change eligibility. Evaluate a no-retirement branch alongside conditional restriction/retirement, for both signatures and PoW. Never infer mandatory migration, stock contraction or subsidy reduction from algorithm diversity.
+
 Explicitly separate policy deprecation, temporary restriction and permanent retirement. A new algorithm may be proposed at any time; disablement must follow a specified adopted deployment, not an arbitrary runtime flag. Test old and new validation at each boundary. Preserve migration and historical verification.
 
 | Phase | Meaning |
@@ -122,7 +124,8 @@ Run independent, repeatable transitions for both signature and PoW tracks; A, B 
 | E0 | Establish a baseline active family A and valid historical outputs | Establish a baseline proof A and historical block validation |
 | E1 | Introduce B by an adopted upgrade; A and B coexist; test user choice and hybrid policies | Introduce B under a specified consensus architecture; A and B coexist; test aggregate timing, scoring and miner choice |
 | E2 | Introduce C through another reviewed upgrade; migrate eligible A outputs to active B/C policies | Introduce C through another reviewed upgrade; test miner transition, relative-cost shocks and failure of each lane |
-| E3 | Restrict/retire A only after validated migration and an adopted rule; preserve old-block verification | Retire A for new blocks only after independent security and liveness evidence and an adopted rule; preserve historical validation and issuance |
+| E3a (retain A) | A, B and C remain valid; users may voluntarily migrate without forced sunset | A, B and C remain active if the common security and liveness rules permit; miners may choose other lanes |
+| E3b (optional restriction/retirement) | Restrict/retire A only if justified, after validated migration and an adopted rule; preserve historical verification | Retire A for new blocks only if justified by independent security and liveness evidence and an adopted rule; preserve historical validation and issuance |
 
 Show exact old/new-node validity and fork compatibility at each boundary; test reorgs in both directions, mixed-version nodes and wallets, failed activation, malformed or unknown IDs, compromised keys, unavailable signing families, failed or economically weak mining lanes, and the absence of an unauthorized fallback. Evaluate urgent transitions separately, including attack evidence, readiness of alternatives, time to migrate, and chain-split risk. If required evidence is missing, the transition is not approved; the drills are not an automatic emergency switch. Demonstrating two additions and one retirement per track is a research milestone, not proof of indefinite future extensibility.
 

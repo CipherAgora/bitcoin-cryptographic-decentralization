@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.11 — Optional algorithm retirement and enduring coexistence
+
+- Clarified throughout all three language editions that replaceability is essential but actual retirement is optional. Adding a new signature or mining mechanism does not automatically disable a previously approved one.
+- Explicitly allow indefinite coexistence where security and adopted consensus rules permit, voluntary migration without sunset, and separate optional restrictions or retirement where justified.
+- Split the lifecycle and readiness drills into retention and conditional retirement branches; no mandatory expiration, migration, permanent asset lock or deflation.
+- Updated main proposals, manifestos, algorithm-choice, address, agility, engineering and research documentation. Retained the existing C++ sources, build and prior results unchanged; no new test execution or deployment.
+
 ## v0.10 — Freedom of algorithm choice, market competition and rapid interoperability
 
 - Verified the v0.9 main branch and four C++/build source fingerprints before this update.

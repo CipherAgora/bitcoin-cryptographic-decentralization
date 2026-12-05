@@ -1,6 +1,6 @@
 # Freedom of Algorithm Choice, Market Competition and Rapid Interoperability
 
-**CipherAgora · v0.10 · Independent research sketch, not a BIP**
+**CipherAgora · v0.11 · Independent research sketch, not a BIP**
 
 [English](algorithm-choice.md) · [简体中文](algorithm-choice.zh-CN.md) · [繁體中文](algorithm-choice.zh-TW.md) · [Main proposal](../README.md)
 
@@ -28,6 +28,8 @@ For new outputs, choosing a different active policy should not require a new con
 
 ## 4. Illustrative readiness drill
 
+**Retirement is a choice, not a requirement.** The exercise branches after the introduction of alternatives. Participants can choose B or C while A remains valid; A may remain active for the long term. The optional restrictive branch requires separate evidence and adopted consensus rules. A crisis does not automatically trigger retirement, and a safe outcome need not include any retirement. Evaluate risks of retaining a weak mechanism as well as restricting it.
+
 A, B and C are abstract identifiers, not selected cryptographic algorithms or dates. Each signature and mining track is assessed independently.
 
 | Stage | Available options | Required demonstration |
@@ -35,8 +37,9 @@ A, B and C are abstract identifiers, not selected cryptographic algorithms or da
 | Prepare | A, B and C already active under reviewed rules | Independent implementation, common wallet/node interfaces, migration rehearsals and viable PoW capacity |
 | Detect weakness in A | B and C remain available | Publish verifiable evidence and warnings; allow explicit choice of unaffected active alternatives without weakening old authorizations |
 | Transition | B and C used by migrating participants | Verify original authorization, recipient policy, resource and compatibility checks; assess economic and liveness risks separately for PoW |
-| Retire A if adopted | B and C remain valid under the new rules | Deterministic activation, historical replay and reorg tests, no arbitrary seizure or silent fallback |
-| Introduce D later | B, C and D if approved | Repeat admission and compatibility review without mandatory dependence on A |
+| Continue A (optional no-retirement branch) | A, B and C remain available under unchanged rules | Voluntary migration and competition continue; assess ongoing security, resource costs and concentration |
+| Restrict/retire A (optional, if justified and adopted) | B and C remain valid under the new rules | Deterministic activation, historical replay and reorg tests, no arbitrary seizure or silent fallback |
+| Introduce D later | A (if retained), B, C and D if approved | Repeat admission and compatibility review without mandatory dependence on A |
 
 This is an acceptance exercise, not a guarantee of a safe response time. Evaluate elapsed migration time, block/fee capacity, wallet and hardware coverage, unsupported-feature handling, residual security and recovery. If safety gates fail, reassess the transition. No market-triggered deactivation or mandatory timeline is proposed.
 
