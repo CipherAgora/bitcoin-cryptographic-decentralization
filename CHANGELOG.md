@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.13 — Beyond Bitcoin: cryptography must also be decentralized
+
+- Added the author's philosophical reflection in English, Simplified Chinese and Traditional Chinese: Bitcoin may evolve or be surpassed, while decentralized money and freedom of choice remain the enduring principles.
+- Extended cryptographic decentralization beyond any particular currency: independent cryptographic families, open competition, continuous evolution, rapid interoperability and optional retirement within adopted consensus rules.
+- Linked the new reflection from all three main proposals and manifestos. Preserved prior research and executable sources; no new tests, implementation or deployment claimed.
+
 ## v0.12 — Four core principles of cryptographic decentralization
 
 - Elevated the four concise principles (nodes, users and miners, market, protocol) near the top of the English, Simplified Chinese and Traditional Chinese main proposals.

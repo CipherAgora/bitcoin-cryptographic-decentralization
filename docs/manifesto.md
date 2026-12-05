@@ -1,6 +1,6 @@
 # Manifesto for Decentralized Money
 
-**CipherAgora · v0.12 · Author's philosophical statement and research mission**
+**CipherAgora · v0.13 · Author's philosophical statement and research mission**
 
 [English](manifesto.md) · [简体中文](manifesto.zh-CN.md) · [繁體中文](manifesto.zh-TW.md) · [Main proposal](../README.md)
 
@@ -13,6 +13,8 @@
 We believe that a pluralistic civilization should preserve a viable monetary option whose ownership and rules do not depend on a single discretionary authority. People should be free to choose such money, hold it in self-custody, transfer it under publicly verifiable rules, and independently audit its issuance. This is a moral and institutional aspiration, not an assertion that one currency fits every person or must displace all others.
 
 Bitcoin is the focus of this research because its decentralized validation, public ledger and monetary commitments offer a foundation for investigating this aspiration. The objective is not to guarantee its market price or to claim that Bitcoin is already immune to every kind of concentration or failure.
+
+Our commitment to decentralized money extends beyond any single currency. Read [Beyond Bitcoin: Cryptography Must Also Be Decentralized](beyond-bitcoin.md).
 
 ## 2. Decentralize mathematical trust
 

@@ -3,7 +3,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  
-**Version:** v0.12 — Independent research draft  
+**Version:** v0.13 — Independent research draft  
 **Status:** Independent concept proposal for public review; not an official BIP, implementation, or deployment plan. English is the authoritative edition; Chinese editions are maintained in parallel.
 
 > Bitcoin should outlive any individual cryptographic algorithm.
@@ -12,6 +12,8 @@
 > **Modern human civilization must have decentralized money.**
 
 These are the author's guiding convictions, not claims of inevitable victory or a demand that everyone adopt Bitcoin. The defense is peaceful: open research, responsible disclosure, independent verification, engineering and voluntary consensus. Our purpose is to preserve a meaningful decentralized monetary option for present and future generations, not to coerce users or protect an asset price. See the [Manifesto for Decentralized Money](docs/manifesto.md) ([简体中文](docs/manifesto.zh-CN.md), [繁體中文](docs/manifesto.zh-TW.md)).
+
+**Our broader purpose:** Bitcoin is the focus of this research, not the predetermined endpoint of decentralized money. The principles of cryptographic diversity, freedom of choice and continuous evolution extend beyond any individual currency. Read [Beyond Bitcoin: Cryptography Must Also Be Decentralized](docs/beyond-bitcoin.md).
 
 **Core Principles**
 
