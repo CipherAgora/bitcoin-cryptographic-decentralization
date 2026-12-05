@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6 — Standalone C++ lifecycle experiment
+
+- Added a standard-library C++17 counterpart to the Python lifecycle model, with independent signature and PoW schedules, threshold-policy accounting, authorized migration and conditional supply contraction.
+- Added checked integer-satoshi arithmetic, height overflow protection, halving-epoch issuance calculation, a deterministic demo, nine test groups and CMake/CTest build instructions.
+- Locally compiled and ran the Release build and all nine test groups; also passed the nine groups with compiler warnings treated as errors and UndefinedBehaviorSanitizer enabled.
+- Linked the C++ experiment in the three main proposal and agility editions and the engineering study. Added candidate Bitcoin Core integration locations and explicit prerequisites; preserved the existing Python code and philosophical/economic research.
+- Standalone research only: no actual signature or PoW verification, Core patch, deployment, security proof or change to monetary rules.
+
 ## v0.5 — Philosophical decentralization, algorithm deactivation and supply research
 
 - Elevated decentralization of mathematical trust and non-dependence on any single cryptographic assumption in the three main proposal editions.

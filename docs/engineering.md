@@ -1,6 +1,6 @@
 # Engineering study: Bitcoin Core and cryptographic pluralism
 
-**CipherAgora · v0.5 · Research, not a consensus specification**  
+**CipherAgora · v0.6 · Research, not a consensus specification**  
 [Main proposal](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
 
 ## 1. Evidence, scope and baseline
@@ -129,6 +129,21 @@ Measure the retirement effects independently: signature-side stock contraction f
 See [Cryptographic Agility and Extensible Consensus Architecture](agility.md) ([简体中文](agility.zh-CN.md) · [繁體中文](agility.zh-TW.md)). This track governs the repeatability of S, M and W. Separate consensus deployment state from algorithm dispatch; the active algorithm table is derived from adopted rules and candidate-chain context, never a mutable external registry or plugin. Namespace immutable scheme/parameter/format identifiers and keep historical semantics. In an already active format, unknown identifiers fail closed. Accepting a previously rejected identifier relaxes those old rules; design separate reserved witness/leaf/version upgrade points rather than assuming every new algorithm is a soft fork. Do not fund unactivated reserved forms. BIP 9 version bits are an example of deployment signaling, not authorization by miners alone.
 
 The next specification must define canonical encodings, bounded verifier interfaces, commitment dependencies and historical/activation validity matrices. Compare old/new-node acceptance, reorg state, cache isolation, unknown-ID rejection, policy substitution, wallet migration and PoW proof binding. For PoW, separate proof from block identity and scoring; an extension admitting blocks invalid under current SHA-256d consensus normally requires a hard fork. The architecture retains one issuance schedule and does not select IDs, activation heights, recovery mechanisms or final work weights. The new document includes illustrative pseudocode only; no Bitcoin Core patch or executable agility implementation is delivered here.
+
+### Track A0. Standalone C++17 implementation and future Core integration
+
+The [C++ model and build instructions](../research/cpp/README.md) provide a reproducible counterpart to the Python lifecycle model. The experiment uses immutable schedules, separate signature/PoW identifiers, abstract threshold authorization, checked integer-satoshi arithmetic, and height-based subsidies. It was compiled locally and passed nine test groups both in Release and with undefined-behavior checks enabled. These tests establish only the documented toy behavior. Historical queries are not chain reorganization tests; PoW ID acceptance is not proof verification.
+
+For the pinned v30.0 baseline, the following are *candidate integration research locations*, not files modified by this release:
+
+| Research responsibility | Bitcoin Core location | Required work before integration |
+|---|---|---|
+| Signature policy and verifier dispatch | `src/script/interpreter.cpp`, `src/script/sigcache.cpp` | Specify consensus encoding, transaction/policy binding, verifier implementation, cache domains, resource limits and invalid-input vectors. Never substitute a caller-supplied ID for a real verified signature. |
+| Consensus activation and retirement | `src/consensus/params.h`, `src/versionbits.cpp`, `src/validation.cpp` | Specify deployment rules in candidate-chain context, old/new validity sets and reorg behavior. Use deterministic consensus parameters rather than runtime mutation. |
+| Multiple PoW mechanisms | `src/pow.cpp`, `src/primitives/block.h`, `src/chain.cpp`, `src/validation.cpp` | Specify actual header/proof commitments, per-lane targets, economic security, difficulty, cumulative work and fork choice; evaluate compatibility and hard-fork requirements. No proof security is implied by this model. |
+| Monetary accounting and migration | `src/validation.cpp`, wallet and functional-test paths | Preserve height-based subsidy and legitimate authorization, specify UTXO migration and all recovery paths, reject duplicate spends, and distinguish permanent lock from temporary restriction. |
+
+Do not modify Core's real validation behavior until a concrete protocol specification, reproducible vectors, isolated regtest experiments, resource analysis and independent review are available. Signature and PoW tracks remain separate. The C++17 choice keeps the experiment portable and does not assert that the pinned Bitcoin Core build itself uses C++17. No patch against Bitcoin Core has been produced.
 
 ## 5. Research acceptance matrix
 

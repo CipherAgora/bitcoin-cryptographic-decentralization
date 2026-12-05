@@ -3,7 +3,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  
-**Version:** v0.5 — Independent research draft  
+**Version:** v0.6 — Independent research draft  
 **Status:** Independent concept proposal for public review; not an official BIP, implementation, or deployment plan. English is the authoritative edition; Chinese editions are maintained in parallel.
 
 > Bitcoin should outlive any individual cryptographic algorithm.
@@ -158,6 +158,10 @@ The extensibility requirement applies independently and equally to signatures an
 The long-term objective is repeatable introduction, coexistence, migration and retirement of new signature and mining algorithms, not a one-off post-quantum replacement. See the dedicated [cryptographic agility research](docs/agility.md) ([简体中文](docs/agility.zh-CN.md), [繁體中文](docs/agility.zh-TW.md)) for the proposed layered architecture, versioned consensus-defined algorithm manifests, immutable scheme/parameter identities, deterministic deployment boundaries, downgrade prevention, historical replay and research acceptance gates.
 
 Anyone may propose an algorithm; only a reviewed, adopted consensus change may activate one. Reject unknown IDs within active formats; preserve separately reserved upgrade paths for future algorithms. Turning a previously invalid ID into a valid one is not automatically a soft fork. Existing UTXOs must migrate under their authorized policies, and real alternative PoW generally requires a hard fork. Market discovery informs research, never validity. No runtime verifier download, central registry authority, automatic market-triggered fork, or change to issuance is proposed.
+
+### 8.2 C++ research implementation
+
+A standalone [C++17 lifecycle model](research/cpp/README.md) now accompanies the Python experiment. It illustrates independent signature and mining algorithm schedules, coexistence, deactivation, authorized migration, and integer-satoshi supply accounting. The [C++ header](research/cpp/lifecycle.hpp) contains the model, and the [test/demo program](research/cpp/lifecycle.cpp) has nine test groups. The Release build and undefined-behavior checks passed locally. This is not actual signature verification, PoW mining or a Bitcoin Core consensus patch; A/B/C are placeholders, and no fork is activated. See the [engineering study](docs/engineering.md) for integration prerequisites.
 
 ## 9. References
 
