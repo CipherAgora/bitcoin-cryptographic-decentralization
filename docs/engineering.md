@@ -1,6 +1,6 @@
 # Engineering study: Bitcoin Core and cryptographic pluralism
 
-**CipherAgora · v0.4 · Research, not a consensus specification**  
+**CipherAgora · v0.5 · Research, not a consensus specification**  
 [Main proposal](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
 
 ## 1. Evidence, scope and baseline
@@ -119,6 +119,10 @@ For each candidate lane, model honest and adversarial resource supply, hardware 
 Candidate integration targets: `src/primitives/block.*`, `src/pow.*`, `src/consensus/params.h`, `src/chain.*`, `src/node/blockstorage.cpp`, `src/headerssync.cpp`, `src/validation.cpp`, `src/node/miner.cpp`, network serialization, block-template interfaces and mining protocols. Specify database upgrades/reindex, header pre-sync anti-DoS, verification cost, orphan handling, chain-selection tie breaks and historic chain-work boundary. Do not change `GetBlockSubsidy` or introduce independent reward streams merely because there are more algorithms.
 
 ## 4A. Track A: extensibility across consensus deployments
+
+The [Python lifecycle experiment](../research/lifecycle.py) and [tests](../research/test_lifecycle.py) illustrate separate signature and PoW namespaces, height-indexed activation/retirement, abstract threshold eligibility, old-policy-authorized migration, permanent versus temporary restriction, and unchanged height-based subsidies. The model assumes a fixed pre-adopted schedule, successful signature checks represented as IDs, distinct hypothetical outputs and known keys, no fees, no recovery outside its policy, and hypothetical accepted block counts. It does not implement a real signature, proof verification, chain selection, dynamic difficulty, transaction serialization, full UTXO state, activation signaling, or Bitcoin Core integration. Historical-context checks are not a full reorganization simulation.
+
+Measure the retirement effects independently: signature-side stock contraction from new permanent locks, and PoW-side change in issuance flow per wall-time window from changed accepted block count. No automatic reduction in existing BTC due to retiring a PoW lane. A permanent subsidy cut by height or retrospective restriction based on mining provenance would alter monetary or ownership rules; neither is proposed. Test recoverability, double counting of lost coins, candidate-chain boundary semantics and failures of remaining active mechanisms before any deployment. A price increase is not guaranteed.
 
 **Repeated replacement is a first-class acceptance requirement for both tracks.** Independently exercise A, then A+B, then A+B+C, then B/C after reviewed retirement of A, as described in the [replacement drills](agility.md#replacement-and-coexistence-drills-illustrative-research-requirements). Each transition must specify old/new validity sets, activation context, rollback/reorg behavior, migration prerequisites, resource constraints and independent security evidence. Evaluate compromised-key or failed-lane cases before deployment, including whether the remaining active mechanisms can actually preserve safety and liveness. If requirements are not met, do not activate or retire. On-demand readiness is not a unilateral change or an automatically triggered emergency fork. Actual Bitcoin Core prototypes and security evaluations remain open work.
 

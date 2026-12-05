@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5 — Philosophical decentralization, algorithm deactivation and supply research
+
+- Elevated decentralization of mathematical trust and non-dependence on any single cryptographic assumption in the three main proposal editions.
+- Explicitly addressed continuous addition, coexistence, deactivation and retirement of both signature and mining algorithms, including migration, active alternatives and consensus boundaries.
+- Expanded the deflation hypothesis: conditional spendable-stock contraction after permanent signature-path retirement, versus conditional reduction in new issuance flow following PoW retirement. No guaranteed deflation or price appreciation; no automatic destruction of mined BTC or change to height-based issuance.
+- Added a Python lifecycle and monetary accounting experiment and eight unit tests, with matching documentation. Tested locally before submission; no actual signature verification, mining, chain selection, or Bitcoin Core patch.
+- Updated all three agility editions, the engineering study and research README. Retained the existing arithmetic model and prior research.
+
 ## v0.4 — Coexistence and replaceability of signatures and mining
 
 - Elevated two coequal objectives in all three main proposal editions: concurrent signature algorithms with on-demand replaceability, and concurrent mining algorithms with on-demand replaceability.

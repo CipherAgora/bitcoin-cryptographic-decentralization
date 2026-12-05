@@ -1,10 +1,12 @@
 # Cryptographic Agility and Extensible Consensus Architecture
 
-**CipherAgora · v0.4 · Independent research specification sketch (non-normative)**
+**CipherAgora · v0.5 · Independent research specification sketch (non-normative)**
 
 [English](agility.md) · [简体中文](agility.zh-CN.md) · [繁體中文](agility.zh-TW.md) · [Main proposal](../README.md) · [Engineering study](engineering.md)
 
 ## 1. The enduring design goal
+
+**Decentralization of mathematical trust is the philosophical aim.** Neither the signature layer nor the PoW layer should depend permanently on one mathematical assumption. Open proposal and competition are permissionless; adoption remains independently verified consensus. Repeated introduction, coexistence, deactivation and retirement are coequal design requirements, not just a one-time PQ migration.
 
 **The two independent, coequal objectives are multi-algorithm signatures with on-demand replaceability, and multi-algorithm mining with on-demand replaceability.** Neither a fixed signature family nor a fixed mining algorithm should be an irreplaceable protocol dependency. Keep alternative approved mechanisms active before a crisis where doing so is demonstrably safe. A choice among active mechanisms follows existing rules; introducing a new mechanism or retiring an existing one requires the applicable consensus deployment. "On demand" denotes preparedness and the ability to initiate a transition whenever evidence warrants it, not an instantaneous or unilateral change to rules, a guaranteed recovery, or a mandatory emergency deadline.
 
@@ -74,6 +76,8 @@ Separate block identity, Merkle/transaction commitments and PoW verification. Ch
 
 ## 7. Deterministic lifecycle and activation boundaries
 
+Explicitly separate policy deprecation, temporary restriction and permanent retirement. A new algorithm may be proposed at any time; disablement must follow a specified adopted deployment, not an arbitrary runtime flag. Test old and new validation at each boundary. Preserve migration and historical verification.
+
 | Phase | Meaning |
 |---|---|
 | Proposed / Reviewed | Off-chain work and reproducible evidence; no authority to produce or spend under a new rule |
@@ -111,6 +115,10 @@ Run independent, repeatable transitions for both signature and PoW tracks; A, B 
 | E3 | Restrict/retire A only after validated migration and an adopted rule; preserve old-block verification | Retire A for new blocks only after independent security and liveness evidence and an adopted rule; preserve historical validation and issuance |
 
 Show exact old/new-node validity and fork compatibility at each boundary; test reorgs in both directions, mixed-version nodes and wallets, failed activation, malformed or unknown IDs, compromised keys, unavailable signing families, failed or economically weak mining lanes, and the absence of an unauthorized fallback. Evaluate urgent transitions separately, including attack evidence, readiness of alternatives, time to migrate, and chain-split risk. If required evidence is missing, the transition is not approved; the drills are not an automatic emergency switch. Demonstrating two additions and one retirement per track is a research milestone, not proof of indefinite future extensibility.
+
+### Monetary effects of retirement
+
+Signature retirement may contract effective spendable stock when an otherwise eligible output permanently loses all valid authorized paths; migration or a sufficient active hybrid path preserves eligibility. PoW retirement alone never removes already-issued coins. With unchanged subsidy by height, fewer accepted blocks in a fixed time window reduce the flow of issuance in that window, not the existing stock; difficulty adjustment may restore normal pace. Do not target a chain halt. Study net eligible stock and new issuance separately; do not treat price appreciation as a guaranteed effect. A separate monetary-rule change would be required to permanently reduce issuance by height. See the [toy model](../research/lifecycle.py) and [tests](../research/test_lifecycle.py); no actual signatures, PoW, or consensus are implemented.
 
 ## 8. Research deliverables and acceptance gates
 

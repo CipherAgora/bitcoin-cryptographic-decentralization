@@ -3,10 +3,12 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  
-**Version:** v0.4 — Independent research draft  
+**Version:** v0.5 — Independent research draft  
 **Status:** Independent concept proposal for public review; not an official BIP, implementation, or deployment plan. English is the authoritative edition; Chinese editions are maintained in parallel.
 
 > Bitcoin should outlive any individual cryptographic algorithm.
+
+**Decentralization is a philosophy, not merely a network topology.** A monetary system intended to outlive any single authority should also aspire to outlive any single cryptographic assumption. Cryptography serves Bitcoin; Bitcoin should not serve a fixed cryptographic algorithm. Neither signatures nor mining should have an irreplaceable mathematical foundation. This is a design aspiration, not a proof that all shared dependencies can be removed.
 
 **Two coequal design goals:**
 
@@ -22,6 +24,10 @@ Bitcoin is founded on cryptography, economics, and the human pursuit of decentra
 The project treats post-quantum migration and the potential for AI-assisted classical cryptanalysis as motivations for long-term resilience. It does not claim that a practical attack on secp256k1 or SHA-256 has been demonstrated.
 
 ## 2. Philosophical and economic foundations
+
+### 2.0 Decentralizing mathematical trust
+
+Hayek's dispersed-knowledge principle applies to the discovery of cryptographic security: no privileged authority can know the future of mathematics, quantum computing, AI-assisted cryptanalysis or hardware. Open competition, independent verification, public security challenges and economically consequential choices can reveal information that opinions alone cannot. The objective is pluralism at both the authorization and proof-of-work layers, with repeatable admission and retirement of algorithms. All nodes must still validate the same consensus rules. Diversity is valuable only when independence, security and complexity costs are assessed; replacing one monopoly of assumptions with another is not the goal.
 
 ### 2.1 Decentralization is an epistemic principle, not only a network topology
 
@@ -64,6 +70,8 @@ We prioritize monetary continuity (one UTXO ledger, unchanged subsidy and issuan
 
 ## 4. Asset authorization: multiple cryptographic families
 
+**Continuous admission and deactivation.** Study a repeatable mechanism for adding and disabling signature families whenever evidence warrants a consensus transition. Separate creation restrictions, spending restrictions and permanent retirement. Users can switch active policies for new outputs and migrate existing assets only under valid authorization. A disabled sole authorization path may make unmigrated outputs unspendable; independently sufficient active paths or valid recovery may preserve access.
+
 **Design target: multiple signature algorithms coexisting, with the ability to replace any one as needed.** The network should support a continually evolving set of consensus-approved signature mechanisms rather than a single fixed post-quantum successor. A user should be able to select a different active algorithm for a new output, or combine distinct families in a committed authorization policy. To change the protection of an existing output, spend it under its valid original policy into a new output, or use an explicitly authorized and activated recovery path. There is no automatic rewriting of UTXOs, no signature substitution after verification failure, and no guarantee of recovery after compromise. The protocol-level mechanism for adding new algorithms should be reusable across successive generations.
 
 ### 4.1 Algorithm choice at output creation
@@ -90,6 +98,8 @@ Evaluate canonical encoding, algorithm and parameter identifiers, replay and dow
 
 ## 5. Proof of work: multi-algorithm mining
 
+**Continuous admission and deactivation.** Research the same evolutionary principle for mining: several approved PoW algorithms in one ledger, with independent lifecycle rules and the ability to deactivate an unsafe lane when a reviewed transition can preserve security and liveness. A PoW retirement affects future block production, not the authorization of previously mined coins. If fewer blocks are accepted per unit time, issuance may temporarily slow; after difficulty adjustment or replacement, issuance pace may recover. Retiring a mining algorithm cannot by itself permanently remove already-issued BTC.
+
 **Design target: multiple mining algorithms coexisting, with the ability to replace any one as needed.** Research a common PoW framework that permits approved alternatives to participate concurrently in one chain, lets miners select supported work mechanisms within the adopted rules, and allows further algorithms to be introduced and vulnerable ones retired through successive reviewed deployments. The long-term target includes the ability to stop requiring SHA-256d for new blocks if an independently validated alternative preserves economic security and liveness. An additive proof that still requires SHA-256d is only a transitional candidate, not full replaceability. This is a research goal, not a finding that any multi-PoW design is already secure.
 
 Investigate whether multiple approved PoW algorithms could secure the same ledger and issuance schedule. Possible research directions include independent difficulty adjustment, protocol-defined weighting, bounded influence of each algorithm, and requirements for work from multiple families across a confirmation window. Keep the present SHA-256d chain as the reference baseline; no replacement algorithms or weights are selected.
@@ -99,6 +109,8 @@ A hash rate measured for one algorithm is not directly comparable to another. Ad
 Research must model attacker cost, rentable and specialized hardware, chain selection, cumulative work, cross-algorithm attack strategies, difficulty adjustment, liveness during loss of an algorithm, reorganization risk, miner incentives, fee and subsidy distribution, and migration of existing mining infrastructure. Retain the current subsidy schedule and total issuance rules; multiple algorithms must not create multiple independent subsidy streams.
 
 ## 6. Cryptographic lifecycle and migration
+
+New algorithms should be proposable at any time; activation and deactivation are deterministic, adopted consensus transitions, not local toggles. Keep independently verified alternatives and migration tools ready before a crisis. Temporary disablement, deprecation, and permanent retirement are distinct. Do not automatically reactivate a known-compromised mechanism or override a committed spending policy.
 
 | Stage | Proposed principle |
 |---|---|
@@ -115,7 +127,17 @@ No central committee should be able to change consensus rules or declare algorit
 
 A legacy-output retirement policy could cause coins that were not migrated in time and cannot be securely recovered to become permanently unspendable. This may produce substantial contraction in effective spendable supply (the proposed "hyper-deflation" scenario), without changing Bitcoin's issuance ceiling. It does not guarantee a price increase: reduced confidence and demand may outweigh scarcity.
 
-Satoshi's observation about lost coins provides an economic analogy [2], not authority to confiscate coins. Holders may still control their original keys even if a protocol change disables their original spending path. Dormancy alone does not prove loss. No subjective claims process, discretionary allocation, redistribution, or forced transfer to another party is proposed. Research objective recovery proofs (e.g. commitments made before compromise) and distinguish temporary restriction from permanent lock. The safest recovery mechanism and eligibility rules remain open questions; if no robust proof is possible, any permanent lock would require explicit community acceptance of the trade-off. Supply contraction is a possible consequence, not the objective.
+Satoshi's observation about lost coins provides an economic analogy [2], not authority to confiscate coins. Holders may still control their original keys even if a protocol change disables their original spending path. Dormancy alone does not prove loss. No subjective claims process, discretionary allocation, redistribution, or forced transfer to another party is proposed. Research objective recovery proofs (e.g. commitments made before compromise) and distinguish temporary restriction from permanent lock. The safest recovery mechanism and eligibility rules remain open questions; if no robust proof is possible, any permanent lock would require explicit community acceptance of the trade-off. Supply contraction is a potential outcome to investigate explicitly, not a justification for arbitrary confiscation or a guaranteed price increase.
+
+### 7.1 Two distinct monetary channels: stock contraction and issuance slowdown
+
+The deflation hypothesis is a research question, not a guaranteed monetary outcome. Signature retirement can reduce the effective spendable stock if valid migration and every authorized recovery path are exhausted, and the restriction is permanent under the adopted rules. A temporary freeze is not a permanent loss; previously lost coins must not be counted twice. A successful migration changes the authorization, not the amount issued. If newly locked eligible stock exceeds new spendable issuance over the same interval (all other flows held constant), effective spendable supply contracts.
+
+PoW retirement can affect the **flow** of new issuance, not automatically the existing **stock**. With unchanged subsidy-by-height, fewer accepted blocks in a fixed wall-time window mean less new issuance in that window; normal difficulty adjustment or replacement can restore the pace. If the chain halts, no new subsidies are issued, but the halt is a liveness failure, not a desirable monetary policy. No automatic stock contraction follows from disabling PoW; a policy permanently reducing subsidies or invalidating previously mined coins would be a separate monetary/ownership change, outside this proposal. No mining-provenance confiscation.
+
+Under simplified conditions, eligible-stock change = new eligible issuance minus newly permanently locked eligible coins minus newly temporarily restricted coins plus newly eligible recoveries. Study each flow separately, including price and confidence effects; monetary deflation and price deflation are not synonymous.
+
+See the [lifecycle and supply experiment](research/lifecycle.py) and [tests](research/test_lifecycle.py). These use hypothetical amounts and fixed, already-adopted schedules: 1,000 BTC initially eligible, 700 migrated, 100 still eligible through an alternative path, 200 permanently locked (20% conditional stock contraction). Separately, 144 vs 72 accepted blocks with 3.125 BTC subsidy gives 450 vs 225 BTC of new issuance in a hypothetical equal-length window; fewer blocks are an input, not a predicted consequence of retirement. No actual BTC balances or security proofs are claimed.
 
 ## 8. Engineering agenda: a realistic Bitcoin Core path
 
