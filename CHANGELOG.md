@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.14 — Bitcoin Cash cryptographic agility case study
+
+- Added synchronized English, Simplified Chinese and Traditional Chinese case studies of BCH's reported SPHINCS+ mainnet script experiment, CHIP-2026-06 generic signature registry and CHIP-2026-12 commitment-based migration draft, with dated source links and evidence limitations.
+- Distinguished script-level experiments, native consensus activation, hybrid testnet reporting, wallet/audit readiness and conditional migration. Preserved optional retirement and separated signature and mining research.
+- Added Bitcoin-specific applicability and compatibility questions and linked the case study in each main README. Documentation only; no new implementation, audit, transaction replay or deployment.
+
 ## v0.13 — Beyond Bitcoin: cryptography must also be decentralized
 
 - Added the author's philosophical reflection in English, Simplified Chinese and Traditional Chinese: Bitcoin may evolve or be surpassed, while decentralized money and freedom of choice remain the enduring principles.
