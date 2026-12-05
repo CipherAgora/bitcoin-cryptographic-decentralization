@@ -1,4 +1,4 @@
-# Reproducible research experiments (v0.7)
+# Reproducible research experiments (v0.8)
 
 The repository's executable research implementation is C++17, using the standard library only. See the [C++ build and test instructions](cpp/README.md), [lifecycle model](cpp/lifecycle.hpp), and [test/demo program](cpp/lifecycle.cpp).
 

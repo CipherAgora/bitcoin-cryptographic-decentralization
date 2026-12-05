@@ -1,10 +1,12 @@
 # Cryptographic Agility and Extensible Consensus Architecture
 
-**CipherAgora · v0.7 · Independent research specification sketch (non-normative)**
+**CipherAgora · v0.8 · Independent research specification sketch (non-normative)**
 
 [English](agility.md) · [简体中文](agility.zh-CN.md) · [繁體中文](agility.zh-TW.md) · [Main proposal](../README.md) · [Engineering study](engineering.md)
 
 ## 1. The enduring design goal
+
+The [Manifesto for Decentralized Money](manifesto.md) sets out the project's normative purpose: preserve the voluntary option of decentralized money across generations. Agility is a means, not an end. A retirement or activation that undermines ownership, independent verification, network liveness or monetary integrity is not a successful defense. Preparedness must be built and tested before a crisis; evidence and adopted consensus rules remain mandatory.
 
 **Decentralization of mathematical trust is the philosophical aim.** Neither the signature layer nor the PoW layer should depend permanently on one mathematical assumption. Open proposal and competition are permissionless; adoption remains independently verified consensus. Repeated introduction, coexistence, deactivation and retirement are coequal design requirements, not just a one-time PQ migration.
 

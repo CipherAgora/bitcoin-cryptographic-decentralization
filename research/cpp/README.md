@@ -1,4 +1,4 @@
-# C++17 lifecycle and monetary accounting experiment (v0.7)
+# C++17 lifecycle and monetary accounting experiment (v0.8)
 
 This standalone, standard-library-only C++17 model is the repository's research implementation. It illustrates cryptographic decentralization: independent signature and mining namespaces, multiple active schemes, repeated admission and retirement, and explicit authorization and supply accounting. It is **not** a Bitcoin Core patch, cryptographic implementation, testnet node, or deployable consensus module. No real signature is checked and no actual mining is performed.
 

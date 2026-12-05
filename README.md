@@ -3,10 +3,15 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  
-**Version:** v0.7 — Independent research draft  
+**Version:** v0.8 — Independent research draft  
 **Status:** Independent concept proposal for public review; not an official BIP, implementation, or deployment plan. English is the authoritative edition; Chinese editions are maintained in parallel.
 
 > Bitcoin should outlive any individual cryptographic algorithm.
+
+> **The battle to defend decentralized cryptography must be won.**
+> **Modern human civilization must have decentralized money.**
+
+These are the author's guiding convictions, not claims of inevitable victory or a demand that everyone adopt Bitcoin. The defense is peaceful: open research, responsible disclosure, independent verification, engineering and voluntary consensus. Our purpose is to preserve a meaningful decentralized monetary option for present and future generations, not to coerce users or protect an asset price. See the [Manifesto for Decentralized Money](docs/manifesto.md) ([简体中文](docs/manifesto.zh-CN.md), [繁體中文](docs/manifesto.zh-TW.md)).
 
 **Decentralization is a philosophy, not merely a network topology.** A monetary system intended to outlive any single authority should also aspire to outlive any single cryptographic assumption. Cryptography serves Bitcoin; Bitcoin should not serve a fixed cryptographic algorithm. Neither signatures nor mining should have an irreplaceable mathematical foundation. This is a design aspiration, not a proof that all shared dependencies can be removed.
 
@@ -19,11 +24,19 @@
 
 ## 1. Abstract
 
+**Civilizational objective.** Protect the continued availability of money that people can hold, transfer and independently verify without depending on a single discretionary authority. Bitcoin's ledger and monetary principles should endure even as its cryptographic mechanisms evolve. Post-quantum resilience, independent signature families and independent mining mechanisms, with repeatable addition and deactivation through consensus, are engineering paths toward that objective. No security emergency justifies unchecked control, arbitrary asset seizure, or a promise of guaranteed safety.
+
 Bitcoin is founded on cryptography, economics, and the human pursuit of decentralization. Its lasting value proposition should not be tied to the permanent security of any particular mathematical construction. This proposal explores an architecture in which multiple cryptographic families can coexist, compete, and be replaced through openly reviewed consensus changes. The goal is to reduce correlated failure in both asset authorization and proof of work while preserving Bitcoin's ledger continuity, decentralized validation, and existing issuance rules, including its approximately 21 million BTC supply limit.
 
 The project treats post-quantum migration and the potential for AI-assisted classical cryptanalysis as motivations for long-term resilience. It does not claim that a practical attack on secp256k1 or SHA-256 has been demonstrated.
 
 ## 2. Philosophical and economic foundations
+
+### 2.A Monetary freedom and intergenerational responsibility
+
+Our normative premise is that a civilization with diverse institutions should retain a viable decentralized monetary alternative. This is a defense of choice, not a claim that Bitcoin must displace all other currencies. A single point of mathematical failure can undermine independent ownership and verification even in a distributed network. Cryptographic pluralism extends the principle of distributed trust to the mechanisms of authorization and security, while acknowledging shared dependencies and the costs of complexity.
+
+The success criterion is continuity of legitimate ownership, independently verifiable consensus, voluntary participation and monetary integrity through multiple generations of cryptographic change. Emergency preparedness must be reconciled with these values; a network that survives by surrendering them has not achieved the project's purpose.
 
 ### 2.0 Decentralizing mathematical trust
 
@@ -188,3 +201,9 @@ A standalone [C++17 lifecycle model](research/cpp/README.md) is the repository's
 ## 10. Closing principle
 
 **Algorithms can evolve. The monetary principles should endure.** Bitcoin's long-term challenge is not to identify an algorithm that can never fail, but to develop a system capable of surviving the failure of an individual algorithm without surrendering decentralized consensus or the continuity of legitimate ownership.
+
+**The battle to defend decentralized cryptography must be won — through knowledge, peaceful cooperation, reproducible evidence and engineering, not coercion.**
+
+**Modern human civilization must preserve the option of decentralized money.**
+
+Algorithms may change. Decentralized monetary freedom should endure.

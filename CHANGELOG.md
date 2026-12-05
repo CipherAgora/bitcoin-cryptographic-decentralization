@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.8 — Manifesto for decentralized money and long-term defense
+
+- Added three synchronized manifesto editions stating the author's conviction that decentralized cryptography must be defended and modern civilization should preserve a decentralized monetary option.
+- Elevated the peaceful research mission, monetary freedom, pluralism of mathematical assumptions, and intergenerational responsibility in all three main proposals.
+- Connected the mission to concrete acceptance objectives: signature and mining diversity, repeatable admission and deactivation, legitimate ownership, independently verifiable consensus, economic security, network liveness, and unchanged issuance rules.
+- Clarified that successful defense is not measured by confiscation or price appreciation; retained the conditional stock-contraction and issuance-flow distinction.
+- Updated the agility and engineering studies with the crisis-readiness mission and safeguards. Retained all existing C++ sources, tests and build configuration unchanged; no new Bitcoin Core implementation or deployment is claimed.
+
 ## v0.7 — C++-only research implementation
 
 - Removed the four legacy Python source and test files from the current branch.

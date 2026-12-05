@@ -1,9 +1,13 @@
 # Engineering study: Bitcoin Core and cryptographic pluralism
 
-**CipherAgora · v0.7 · Research, not a consensus specification**  
+**CipherAgora · v0.8 · Research, not a consensus specification**  
 [Main proposal](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
 
 ## 1. Evidence, scope and baseline
+
+The [Manifesto for Decentralized Money](manifesto.md) defines the project's normative mission. Engineering success means preserving the voluntary option of decentralized money, legitimate ownership, independent validation, network continuity and monetary integrity across successive cryptographic changes. The mission is not evidence of a practical attack, a guarantee of safety, or justification for lowering security review standards.
+
+For a crisis-readiness program, maintain a public evidence and dependency record; assess separate signature and PoW alternatives before activation; rehearse migration and conditional retirement in isolated networks; evaluate wallet accessibility, resource costs, economic security, reorgs, and recovery; and require independent review of each deployment. Failure to demonstrate a safe transition is a reason to revise it, not to grant emergency discretion. The current C++ model covers only simplified lifecycle and accounting behavior.
 
 Source inspection is pinned to the Bitcoin Core `v30.0` release tag, rather than an unpinned latest branch. Selected files were read through GitHub's repository file API; the blob identifiers below make the observations reproducible. The validation and PoW files were also read at the tagged public raw URLs. This is static source inspection, not a completed Core patch, compiled testnet node, cryptographic audit or full security proof. Proposed file changes, tests and new policy formats are research directions. No witness version, opcode, algorithm suite or activation height is assigned here.
 
