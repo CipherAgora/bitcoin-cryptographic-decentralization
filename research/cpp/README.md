@@ -1,6 +1,6 @@
-# C++17 lifecycle and monetary accounting experiment (v0.6)
+# C++17 lifecycle and monetary accounting experiment (v0.7)
 
-This standalone, standard-library-only model is the C++ counterpart of [the Python experiment](../lifecycle.py). It illustrates cryptographic decentralization: independent signature and mining namespaces, multiple active schemes, repeated admission and retirement, and explicit authorization and supply accounting. It is **not** a Bitcoin Core patch, cryptographic implementation, testnet node, or deployable consensus module. No real signature is checked and no actual mining is performed.
+This standalone, standard-library-only C++17 model is the repository's research implementation. It illustrates cryptographic decentralization: independent signature and mining namespaces, multiple active schemes, repeated admission and retirement, and explicit authorization and supply accounting. It is **not** a Bitcoin Core patch, cryptographic implementation, testnet node, or deployable consensus module. No real signature is checked and no actual mining is performed.
 
 ## Build and run
 
@@ -27,7 +27,7 @@ On multi-configuration generators, select Release with `cmake --build build/life
 ## Files and experimental behavior
 
 - [lifecycle.hpp](lifecycle.hpp): immutable, height-indexed algorithm schedules, separate namespaces, threshold policies, original-policy migration checks, output classification, bounded integer-satoshi accounting, and height-based subsidy arithmetic.
-- [lifecycle.cpp](lifecycle.cpp): deterministic demo and nine test groups (eight corresponding to the Python lifecycle tests, plus invalid input and bounded arithmetic checks).
+- [lifecycle.cpp](lifecycle.cpp): deterministic demo and nine test groups, including invalid input and bounded arithmetic checks.
 - [CMakeLists.txt](CMakeLists.txt): executable and CTest registration.
 
 Expected demo (hypothetical values, not actual block heights or network balances):
@@ -45,7 +45,7 @@ Conditional stock contraction: 20% (hypothetical, not a price prediction).
 
 The model assumes pre-adopted fixed schedules and distinct toy outputs. An ID in the verified list represents a **hypothetical successful signature verification**, not cryptographic proof; never accept such a list as authorization for real funds. PoW ID eligibility is not a hash-target check. Only the toy policy determines whether an output is eligible, restricted or permanently locked. No actual UTXO set, fees, recovery mechanism, transactions, chainwork, difficulty adjustment, fork choice, activation signaling or reorganization simulation is present. Historical queries are not historical block validation. A PoW retirement by itself does not lock existing BTC, and accepted block counts are inputs, not a forecast. No subsidy or ownership change is proposed.
 
-The C++ model additionally uses bounded signed 64-bit amounts and heights, rejects aggregate amounts beyond MAX_MONEY and guards shifts and height overflow. The Python version uses arbitrary-precision integers; the examples agree, but edge-case domains intentionally differ. No shared cross-language test runner is implemented.
+The C++ model uses bounded signed 64-bit amounts and heights, rejects aggregate amounts beyond MAX_MONEY and guards shifts and height overflow.
 
 ## Validation and Bitcoin Core integration research
 

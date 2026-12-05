@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7 — C++-only research implementation
+
+- Removed the four legacy Python source and test files from the current branch.
+- Retained the existing C++17 model, test/demo program, CMake configuration, and prior research conclusions. No C++ source changes in this release.
+- Updated current research documents to use C++ build instructions and links; retained earlier arithmetic examples as explanatory text.
+- Preserved historical changelog entries and commit history. The research remains standalone and is not Bitcoin Core consensus code.
+
 ## v0.6 — Standalone C++ lifecycle experiment
 
 - Added a standard-library C++17 counterpart to the Python lifecycle model, with independent signature and PoW schedules, threshold-policy accounting, authorized migration and conditional supply contraction.

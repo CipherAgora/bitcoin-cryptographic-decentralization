@@ -1,25 +1,24 @@
-# Reproducible research arithmetic
+# Reproducible research experiments (v0.7)
 
-Run from the repository root using Python 3.10 or newer (standard library only):
+The repository's executable research implementation is C++17, using the standard library only. See the [C++ build and test instructions](cpp/README.md), [lifecycle model](cpp/lifecycle.hpp), and [test/demo program](cpp/lifecycle.cpp).
 
-```sh
-python3 research/model.py
-python3 -m unittest discover -s research -p 'test_*.py'
-```
-
-The model illustrates witness serialization overhead using standardized ML-DSA-44 key/signature sizes, the distinction between expected trials and hypothetical cost, and an optimistic migration capacity calculation. No actual Bitcoin UTXO counts, market prices or hardware data are assumed. It does not generate transactions, validate signatures, model reorganizations, or implement mining. Future work must measure real workloads and independently review consensus changes.
-
-## Lifecycle and monetary accounting experiment (v0.5)
+From the repository root (CMake 3.16+ and a C++17 compiler):
 
 ```sh
-python3 research/lifecycle.py
-python3 -m unittest discover -s research -p 'test_*.py' -v
+cmake -S research/cpp -B build/lifecycle -DCMAKE_BUILD_TYPE=Release
+cmake --build build/lifecycle
+ctest --test-dir build/lifecycle --output-on-failure
+./build/lifecycle/lifecycle
 ```
 
-[lifecycle.py](lifecycle.py) exercises separate signature and PoW schedules A -> A+B -> A+B+C -> B+C, abstract authorization and value-preserving migration, temporary restriction versus conditional permanent lock, and issuance by block height. [test_lifecycle.py](test_lifecycle.py) contains eight new unit tests. All amounts and activation heights are hypothetical. In the example, 1,000 BTC of eligible outputs become 800 BTC eligible and 200 BTC permanently locked under the fixed assumed rules; 700 BTC migrated and 100 BTC retained an active alternative. An independent issuance example compares 144 and 72 accepted blocks at 3.125 BTC per block (450 and 225 BTC). Block counts are scenario inputs, not a mining-rate prediction. PoW retirement alone does not lock existing BTC.
+The model illustrates independently scheduled signature and proof-of-work algorithms, threshold-policy eligibility, authorized migration, conditional permanent locks, and height-based monetary accounting. Nine test groups cover lifecycle transitions and bounded integer arithmetic. A/B/C are hypothetical algorithm identifiers; no actual signatures, mining, fork choice or Bitcoin Core consensus are implemented.
 
-The model has no real cryptographic verification, mining, chain selection, recovery protocol or consensus implementation. It does not infer market prices or actual lost BTC. Run only as a research exercise; do not use to protect real funds or activate consensus. The existing arithmetic scripts remain unchanged.
+## Illustrative research calculations
 
-## Standalone C++ counterpart (v0.6)
+The earlier analytical examples remain as documentation, not executable tests in the current implementation:
 
-See [C++17 build and test instructions](cpp/README.md), [model](cpp/lifecycle.hpp), and [test/demo program](cpp/lifecycle.cpp). The standalone model preserves the same illustrative lifecycle and monetary scenarios, adds bounds checks for amounts and heights, and passed nine test groups locally. It has no real cryptography or mining and is not Bitcoin Core integration. The Python experiments remain unchanged.
+- ML-DSA-44 public key and signature sizes: 1,312 and 2,420 bytes. Their sum is 3,732 bytes; a two-item witness vector adds one byte for the item count and two three-byte CompactSize length prefixes, for 3,739 bytes. This excludes transaction overhead and other witness data.
+- Under the independent uniform 256-bit hash assumption, an inclusive target T implies an expected 2^256 / (T + 1) trials. At T = 2^246 - 1, the expectation is 1,024 trials. Different hypothetical per-trial costs of 0.001 and 0.1 units imply expected marginal costs of 1.024 and 102.4 units, not comparable network attack costs.
+- In a simplified migration example, allocating 2,000,000 weight units per block with 1,000 weight units per output allows at most 2,000 such outputs per block. Migrating 1,000,000 outputs requires at least 500 blocks under these assumptions. This is an optimistic bound, not a measured network capacity.
+
+These figures are illustrative, not a security proof, actual UTXO count, hardware benchmark, price prediction or final consensus specification. See the [engineering study](../docs/engineering.md).

@@ -1,6 +1,6 @@
 # Cryptographic Agility and Extensible Consensus Architecture
 
-**CipherAgora · v0.6 · Independent research specification sketch (non-normative)**
+**CipherAgora · v0.7 · Independent research specification sketch (non-normative)**
 
 [English](agility.md) · [简体中文](agility.zh-CN.md) · [繁體中文](agility.zh-TW.md) · [Main proposal](../README.md) · [Engineering study](engineering.md)
 
@@ -118,9 +118,9 @@ Show exact old/new-node validity and fork compatibility at each boundary; test r
 
 ### Monetary effects of retirement
 
-Signature retirement may contract effective spendable stock when an otherwise eligible output permanently loses all valid authorized paths; migration or a sufficient active hybrid path preserves eligibility. PoW retirement alone never removes already-issued coins. With unchanged subsidy by height, fewer accepted blocks in a fixed time window reduce the flow of issuance in that window, not the existing stock; difficulty adjustment may restore normal pace. Do not target a chain halt. Study net eligible stock and new issuance separately; do not treat price appreciation as a guaranteed effect. A separate monetary-rule change would be required to permanently reduce issuance by height. See the [toy model](../research/lifecycle.py) and [tests](../research/test_lifecycle.py); no actual signatures, PoW, or consensus are implemented.
+Signature retirement may contract effective spendable stock when an otherwise eligible output permanently loses all valid authorized paths; migration or a sufficient active hybrid path preserves eligibility. PoW retirement alone never removes already-issued coins. With unchanged subsidy by height, fewer accepted blocks in a fixed time window reduce the flow of issuance in that window, not the existing stock; difficulty adjustment may restore normal pace. Do not target a chain halt. Study net eligible stock and new issuance separately; do not treat price appreciation as a guaranteed effect. A separate monetary-rule change would be required to permanently reduce issuance by height. See the [toy model](../research/cpp/lifecycle.hpp) and [tests](../research/cpp/lifecycle.cpp); no actual signatures, PoW, or consensus are implemented.
 
-The [standalone C++17 model](../research/cpp/README.md) mirrors the Python lifecycle experiment and adds bounded integer arithmetic tests. It exercises only the pre-adopted schedule and abstract policy accounting; actual cryptographic verifiers, work validation, activation, chain selection and recovery remain research gates.
+The [standalone C++17 model](../research/cpp/README.md) implements the lifecycle experiment and includes bounded integer arithmetic tests. It exercises only the pre-adopted schedule and abstract policy accounting; actual cryptographic verifiers, work validation, activation, chain selection and recovery remain research gates.
 
 ## 8. Research deliverables and acceptance gates
 

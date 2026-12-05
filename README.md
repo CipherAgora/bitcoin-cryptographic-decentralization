@@ -3,7 +3,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  
-**Version:** v0.6 — Independent research draft  
+**Version:** v0.7 — Independent research draft  
 **Status:** Independent concept proposal for public review; not an official BIP, implementation, or deployment plan. English is the authoritative edition; Chinese editions are maintained in parallel.
 
 > Bitcoin should outlive any individual cryptographic algorithm.
@@ -137,7 +137,7 @@ PoW retirement can affect the **flow** of new issuance, not automatically the ex
 
 Under simplified conditions, eligible-stock change = new eligible issuance minus newly permanently locked eligible coins minus newly temporarily restricted coins plus newly eligible recoveries. Study each flow separately, including price and confidence effects; monetary deflation and price deflation are not synonymous.
 
-See the [lifecycle and supply experiment](research/lifecycle.py) and [tests](research/test_lifecycle.py). These use hypothetical amounts and fixed, already-adopted schedules: 1,000 BTC initially eligible, 700 migrated, 100 still eligible through an alternative path, 200 permanently locked (20% conditional stock contraction). Separately, 144 vs 72 accepted blocks with 3.125 BTC subsidy gives 450 vs 225 BTC of new issuance in a hypothetical equal-length window; fewer blocks are an input, not a predicted consequence of retirement. No actual BTC balances or security proofs are claimed.
+See the [lifecycle and supply experiment](research/cpp/lifecycle.hpp) and [tests](research/cpp/lifecycle.cpp). These use hypothetical amounts and fixed, already-adopted schedules: 1,000 BTC initially eligible, 700 migrated, 100 still eligible through an alternative path, 200 permanently locked (20% conditional stock contraction). Separately, 144 vs 72 accepted blocks with 3.125 BTC subsidy gives 450 vs 225 BTC of new issuance in a hypothetical equal-length window; fewer blocks are an input, not a predicted consequence of retirement. No actual BTC balances or security proofs are claimed.
 
 ## 8. Engineering agenda: a realistic Bitcoin Core path
 
@@ -147,7 +147,7 @@ Source inspection is pinned to Bitcoin Core **v30.0**, not claimed to be the lat
 
 **B. Second priority — migration and retirement.** Separate activation of new secure outputs from limits on legacy outputs. Study BIP-361, objective recovery proofs established before compromise, and deterministic height-based rules with activation/reorg tests. Distinguish legacy creation, spending and existing UTXO treatment. No assumed universal recovery, no forced redistribution, no unilateral emergency declaration. A restriction can be soft-fork compatible; a new spend that violates old rules cannot be made valid by a soft fork alone.
 
-**C. Independent, longer-term priority — multi-PoW.** `CBlockHeader::GetHash`, `CheckBlockHeader`, `GetNextWorkRequired`, `GetBlockProof`, block-index accumulation and header synchronization all assume a shared work model. Merely adding an algorithm ID and a second hash function is unsafe. Test additional independent proof requirements under the existing SHA-256d rule (potentially restrictive soft fork, not a replacement), separately from true alternative-work acceptance (generally a hard fork). Define proof commitments, per-algorithm target adjustment, chain-selection arithmetic, header sync, miner incentives, and liveness under a failed lane; no real-time exchange price or external oracle in consensus. Compare against SHA-256d-only security and no change. See the [illustrative calculations](research/model.py); they are not a security proof or Bitcoin implementation.
+**C. Independent, longer-term priority — multi-PoW.** `CBlockHeader::GetHash`, `CheckBlockHeader`, `GetNextWorkRequired`, `GetBlockProof`, block-index accumulation and header synchronization all assume a shared work model. Merely adding an algorithm ID and a second hash function is unsafe. Test additional independent proof requirements under the existing SHA-256d rule (potentially restrictive soft fork, not a replacement), separately from true alternative-work acceptance (generally a hard fork). Define proof commitments, per-algorithm target adjustment, chain-selection arithmetic, header sync, miner incentives, and liveness under a failed lane; no real-time exchange price or external oracle in consensus. Compare against SHA-256d-only security and no change. See the [illustrative calculations](research/README.md#illustrative-research-calculations); they are not a security proof or Bitcoin implementation.
 
 **Acceptance gates:** reproducible vectors and cross-platform determinism; invalid encodings and downgrade attempts rejected; reorg/activation consistency; bounded CPU, memory, weight and propagation; wallet restoration and signing interoperability; economic simulations with rented hardware, concentration and outage; independent audits and documented trade-offs. Preserve historical validity and subsidy schedule. Do not propose mainnet activation or deadlines until the corresponding specifications, code, tests and reviews exist.
 
@@ -161,7 +161,7 @@ Anyone may propose an algorithm; only a reviewed, adopted consensus change may a
 
 ### 8.2 C++ research implementation
 
-A standalone [C++17 lifecycle model](research/cpp/README.md) now accompanies the Python experiment. It illustrates independent signature and mining algorithm schedules, coexistence, deactivation, authorized migration, and integer-satoshi supply accounting. The [C++ header](research/cpp/lifecycle.hpp) contains the model, and the [test/demo program](research/cpp/lifecycle.cpp) has nine test groups. The Release build and undefined-behavior checks passed locally. This is not actual signature verification, PoW mining or a Bitcoin Core consensus patch; A/B/C are placeholders, and no fork is activated. See the [engineering study](docs/engineering.md) for integration prerequisites.
+A standalone [C++17 lifecycle model](research/cpp/README.md) is the repository's research implementation. It illustrates independent signature and mining algorithm schedules, coexistence, deactivation, authorized migration, and integer-satoshi supply accounting. The [C++ header](research/cpp/lifecycle.hpp) contains the model, and the [test/demo program](research/cpp/lifecycle.cpp) has nine test groups. The Release build and undefined-behavior checks passed locally. This is not actual signature verification, PoW mining or a Bitcoin Core consensus patch; A/B/C are placeholders, and no fork is activated. See the [engineering study](docs/engineering.md) for integration prerequisites.
 
 ## 9. References
 
