@@ -1,5 +1,7 @@
 # 多算法 MPC：异构门限联合授权
 
+**v0.5 CAH2：** [可选择算法与有界验证](../CAH2_SPEC.zh-CN.md) · [本地测试](../CAH2_VALIDATION.md) · [Python](examples/cah2_demo.py) · [C++](examples/cah2_demo.cpp)。保留 CAH1；资金锁定前承诺两种或三种不同家族。真实双 PQ 签名共享核心的跨语言测试通过，仓库适配器整套运行尚未核实。MPC 会话与 PQ 门限限制详见规范。
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [普通签名研究](../multi-algorithm-signatures/README.zh-CN.md)
 
 **v0.4 独立研究草案，英文为主。** 分散私钥控制权与密码学安全假设。

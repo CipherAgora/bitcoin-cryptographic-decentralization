@@ -1,5 +1,7 @@
 # Multi-Algorithm MPC — Heterogeneous Threshold Authorization
 
+**v0.5 CAH2:** [Algorithm-choice and bounded-verification specification](../CAH2_SPEC.md) · [Local validation](../CAH2_VALIDATION.md) · [Python adapter](examples/cah2_demo.py) · [C++ adapter](examples/cah2_demo.cpp). CAH1 is retained. New profiles commit two or three distinct families before funding, including ordinary all-PQ policies. The shared codec and real two-PQ-family cross-language harness passed local tests; full repository adapter execution remains unverified. MPC-specific session discipline and PQ threshold limitations are documented in the spec.
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Ordinary signatures](../multi-algorithm-signatures/README.md)
 
 **v0.4 — Independent research only; English authoritative. Not a BIP, production wallet or deployed Bitcoin consensus.**

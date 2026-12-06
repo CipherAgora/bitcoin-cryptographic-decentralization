@@ -131,14 +131,15 @@ class ThresholdSchnorr:
         # A distributed protocol must authenticate these via VSS/DKG.
         self.verification_shares={i:mul(s) for i,s in self.shares.items()}
         self.weights={ids:tuple(ids[1-j]*pow((ids[1-j]-i)%N,-1,N)%N for j,i in enumerate(ids)) for ids in ((1,2),(1,3),(2,3))}
-    def sign(self,m,ids=(1,2)):
+    def sign(self,m,ids=(1,2),session_id=b''):
+        if session_id and len(session_id)!=32: raise ValueError('session id length')
         if tuple(ids) not in ((1,2),(1,3),(2,3)):
             raise ValueError('need two distinct ordered participants')
         M=tagged(b'BTC-hybrid-demo/BIP340',m)
         nonces=[(secrets.randbelow(N-1)+1,secrets.randbelow(N-1)+1) for _ in ids]
         commits=[(mul(d),mul(e)) for d,e in nonces]
         def compressed(p): return bytes([2+(p[1]&1)])+b32(p[0])
-        T=enc(b'threshold-demo/v1',self.pub,M)
+        T=enc(b'threshold-demo/v1',self.pub,M) if not session_id else enc(b'threshold-demo/session/v2',self.pub,M,session_id)
         for i,(D,E) in zip(ids,commits):
             T=enc(T,b32(i),compressed(D),compressed(E))
         rho=[int.from_bytes(tagged(b'threshold-demo/rho',enc(T,b32(i))),'big')%N for i in ids]

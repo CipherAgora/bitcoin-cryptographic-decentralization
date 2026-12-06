@@ -1,5 +1,11 @@
 # Changelog
 
+## Signature research v0.5 — CAH2 agile registry and session discipline
+
+- Added version-separated CAH2 shared Python/C++ core with ordered two/three-family choices, all-PQ ordinary policies, strict bounds, early commitment rejection and explicit algorithm IDs. CAH1 preserved.
+- Added real ML-DSA/SLH-DSA dual-language fixture test and separate ordinary/MPC adapters. Local exact shared-source hashes checked: 8 valid fixtures, 64 dual-verifier mutation cases, 16 early rejections, 16 simulated one-family failures. Full repository adapter run remains unverified.
+- Added local MPC one-use approval/session gates, optional session ID in Schnorr nonce binding, and explicit security/operational limitations. Full PQ threshold, real distributed sessions, consensus activation and performance remain research tasks. English/Simplified/Traditional specification and documentation synchronized.
+
 ## Signature research v0.4 — shared compact witness and bounded verification
 
 - Unified ordinary and MPC Python/C++ demo policy/transaction/transcript/witness encoding (CAH1), with compact fixed raw-key slots, SHA-512 transcript digest, exact size checks and external policy commitment. Same parallel verifier irrespective of custody; cascade remains distinct.

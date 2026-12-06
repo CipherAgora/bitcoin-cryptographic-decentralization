@@ -1,5 +1,11 @@
 # Reproducible research experiments (v0.11)
 
+## Signature research v0.5
+
+- [CAH2 agile algorithm registry and bounded verifier](CAH2_SPEC.md) ([简体中文](CAH2_SPEC.zh-CN.md), [繁體中文](CAH2_SPEC.zh-TW.md))
+- [CAH2 local real-PQ validation](CAH2_VALIDATION.md) and [reproduction script](test_cah2.sh)
+- Shared tested [Python](shared/cah2.py) / [C++](shared/cah2.hpp) core. CAH1 remains a separate historical profile.
+
 ## Signature research v0.4
 
 Shared [CAH1 wire profile](HYBRID_WIRE.md) and [cross-language interoperability test](test_hybrid_wire.sh). Both signing architectures retain all-of verification; MPC topology does not change the on-chain format.

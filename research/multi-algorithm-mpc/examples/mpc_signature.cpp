@@ -78,9 +78,10 @@ struct Threshold{
  }
  // Two nonce commitments, session binding, Lagrange weights and share checks.
  // All parties live in one process. No transport/DKG/adversarial-security claim.
- V sign(const V& m,std::vector<unsigned> ids={1,2})const{
+ V sign(const V& m,std::vector<unsigned> ids={1,2},const V& session_id={})const{
+  check(session_id.empty()||session_id.size()==32,"session id length");
   check(ids.size()==2&&ids[0]>=1&&ids[0]<ids[1]&&ids[1]<=3,"need two distinct ordered parties");
-  Curve c;auto M=msg32(m);V transcript=enc({str("threshold-demo/v1"),pk,M});
+  Curve c;auto M=msg32(m);V transcript=session_id.empty()?enc({str("threshold-demo/v1"),pk,M}):enc({str("threshold-demo/session/v2"),pk,M,session_id});
   std::array<B,2> d{c.random(),c.random()},e{c.random(),c.random()};
   std::array<P,2> D{c.gen(d[0].get()),c.gen(d[1].get())},E{c.gen(e[0].get()),c.gen(e[1].get())};
   for(int i=0;i<2;i++)transcript=enc({transcript,bytes(num(ids[i]).get()),c.compressed(D[i].get()),c.compressed(E[i].get())});
@@ -178,6 +179,7 @@ void export_fixture(const std::filesystem::path& p,const V& tx,const V& w,const 
 bool check_fixture(const std::filesystem::path& p){return verify_wire(read_blob(p/"tx.bin",MAX_TX),read_blob(p/"witness.bin",MAX_WITNESS),read_blob(p/"commitment.bin",32));}
 template<class F> double timed(F fn){auto a=std::chrono::steady_clock::now();fn();return std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-a).count();}
 double median(std::vector<double> v){std::sort(v.begin(),v.end());return v[v.size()/2];}
+#ifndef CAH2_BACKEND_ONLY
 int main(int argc,char** argv){try{
  if(argc==3&&std::string(argv[1])=="--verify-dir"){check(check_fixture(argv[2]),"fixture rejected");std::cout<<"CAH1 fixture verification PASS\n";return 0;}
  wire_kat();const std::string export_dir=argc>2?argv[2]:"";
@@ -209,3 +211,5 @@ int main(int argc,char** argv){try{
   size_t size=0;for(const auto& s:sigs)size+=s.size();std::cout<<mode<<" "<<variant<<" sign="<<median(x)<<" ms verify="<<median(y)<<" ms signature_bytes="<<size<<" witness_bytes="<<witness.size()<<" tamper tests PASS\n";
  }}std::cout<<"No network, no threshold ML-DSA/SLH-DSA, no production-security claim.\n";
  }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;} }
+
+#endif // CAH2_BACKEND_ONLY
