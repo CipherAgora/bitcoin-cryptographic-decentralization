@@ -1,5 +1,7 @@
 # 多演算法簽章：平行複合與單次鏈式簽章
 
+**v0.7 — 緊湊簽章與長期金鑰：** [緊湊簽章](COMPACT_SIGNATURES.zh-TW.md) · [一般簽章 nonce 安全](NONCE_SECURITY.zh-TW.md) · [擴容及礦機](../post-quantum-scaling/README.zh-TW.md)。研究設計，未新增簽章演算法或正式 nonce 實作。
+
 **v0.5 CAH2：** [可選擇演算法與有界驗證](../CAH2_SPEC.zh-TW.md) · [本機測試](../CAH2_VALIDATION.md) · [Python](examples/cah2_demo.py) · [C++](examples/cah2_demo.cpp)。保留 CAH1；資金鎖定前承諾兩種或三種不同家族。真實雙 PQ 簽章共用核心的跨語言測試通過，儲存庫轉接程式整套執行尚未核實。MPC 會話與 PQ 門限限制詳見規範。
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [MPC 研究](../multi-algorithm-mpc/README.zh-TW.md)

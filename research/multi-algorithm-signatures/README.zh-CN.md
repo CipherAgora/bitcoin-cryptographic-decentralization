@@ -1,5 +1,7 @@
 # 多算法签名：并行复合与单次链式签名
 
+**v0.7 — 紧凑签名与长期密钥：** [紧凑签名](COMPACT_SIGNATURES.zh-CN.md) · [普通签名 nonce 安全](NONCE_SECURITY.zh-CN.md) · [扩容及矿机](../post-quantum-scaling/README.zh-CN.md)。研究设计，未新增签名算法或生产 nonce 实现。
+
 **v0.5 CAH2：** [可选择算法与有界验证](../CAH2_SPEC.zh-CN.md) · [本地测试](../CAH2_VALIDATION.md) · [Python](examples/cah2_demo.py) · [C++](examples/cah2_demo.cpp)。保留 CAH1；资金锁定前承诺两种或三种不同家族。真实双 PQ 签名共享核心的跨语言测试通过，仓库适配器整套运行尚未核实。MPC 会话与 PQ 门限限制详见规范。
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [MPC 研究](../multi-algorithm-mpc/README.zh-CN.md)

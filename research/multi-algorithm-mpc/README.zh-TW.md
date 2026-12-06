@@ -1,5 +1,7 @@
 # 多演算法 MPC：異構門限聯合授權
 
+**v0.7 — [長期金鑰與鏈上相容性](CUSTODY_AND_COMPATIBILITY.zh-TW.md)：** 異構多簽與每家族 MPC、按風險可選刷新輪換、鏈下相容邊界、一般簽章 nonce 與緊湊擴容。不強制定期刷新，不自動降級。
+
 **新增實測：** Python/C++ 共 30 份刷新後真實 Schnorr 簽章、30 次錯誤訊息拒絕，Python 60 條 nonce 紀錄、8 路競爭各單一成功；兩份獨立三演算法 CAH2 策略憑證驗證通過並拒絕交叉承諾。PQ 仍非門限。[測試紀錄](LONG_TERM_KEY_SECURITY_VALIDATION.md)。
 
 **v0.6 — MPC 長期金鑰安全：** [方案與可行性研究](LONG_TERM_KEY_SECURITY.zh-TW.md) · [本機測試](LONG_TERM_KEY_SECURITY_VALIDATION.md)。獨立金鑰、一次性會話、持久化 nonce、分片刷新及合法金鑰輪換；Python/C++ 刷新數學及 Python 日誌模型本機通過，未完成真正主動安全或分散式抗量子門限。

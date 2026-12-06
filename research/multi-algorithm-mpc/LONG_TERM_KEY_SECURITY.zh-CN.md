@@ -1,5 +1,7 @@
 # 多算法 MPC：长期签名泄露防护与可行性研究
 
+**v0.7 — [长期密钥与链上兼容性](CUSTODY_AND_COMPATIBILITY.zh-CN.md)：** 异构多签与每家族 MPC、按风险可选刷新轮换、链下兼容边界、普通签名 nonce 和紧凑扩容。不强制定期刷新，不自动降级。
+
 [English](LONG_TERM_KEY_SECURITY.md) · [简体中文](LONG_TERM_KEY_SECURITY.zh-CN.md) · [繁體中文](LONG_TERM_KEY_SECURITY.zh-TW.md)
 
 **v0.6，2026-12-06，英文为主。** 本文是独立安全研究及本地模型，不是正式 BIP、已审计钱包或完整主动安全抗量子 MPC。CAH1/CAH2 链上编码不变。

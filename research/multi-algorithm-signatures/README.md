@@ -1,5 +1,7 @@
 # Multi-Algorithm Signatures — Parallel and Single-Pass Cascade
 
+**v0.7 — Compact signatures and stable-key custody:** [Compact signature roadmap](COMPACT_SIGNATURES.md) · [Ordinary nonce security](NONCE_SECURITY.md) · [Scaling and hardware](../post-quantum-scaling/README.md). Design research; no new signature algorithm or production nonce implementation.
+
 **v0.5 CAH2:** [Algorithm-choice and bounded-verification specification](../CAH2_SPEC.md) · [Local validation](../CAH2_VALIDATION.md) · [Python adapter](examples/cah2_demo.py) · [C++ adapter](examples/cah2_demo.cpp). CAH1 is retained. New profiles commit two or three distinct families before funding, including ordinary all-PQ policies. The shared codec and real two-PQ-family cross-language harness passed local tests; full repository adapter execution remains unverified. MPC-specific session discipline and PQ threshold limitations are documented in the spec.
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [MPC research](../multi-algorithm-mpc/README.md)

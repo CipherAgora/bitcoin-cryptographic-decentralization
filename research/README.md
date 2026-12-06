@@ -1,5 +1,11 @@
 # Reproducible research experiments (v0.11)
 
+## Signature, custody and scaling research v0.7
+
+- [Next-generation mining and PQ scaling](post-quantum-scaling/README.md) ([简体中文](post-quantum-scaling/README.zh-CN.md), [繁體中文](post-quantum-scaling/README.zh-TW.md)); [locally tested capacity model](post-quantum-scaling/capacity.py).
+- [Compact signatures](multi-algorithm-signatures/COMPACT_SIGNATURES.md) and [ordinary nonce security](multi-algorithm-signatures/NONCE_SECURITY.md).
+- [Heterogeneous custody, stable keys and compatibility](multi-algorithm-mpc/CUSTODY_AND_COMPATIBILITY.md). Optional risk-triggered refresh and rotation; no new signature implementation or consensus change.
+
 ## MPC security research v0.6
 
 - [Long-term leakage resilience](multi-algorithm-mpc/LONG_TERM_KEY_SECURITY.md) ([简体中文](multi-algorithm-mpc/LONG_TERM_KEY_SECURITY.zh-CN.md), [繁體中文](multi-algorithm-mpc/LONG_TERM_KEY_SECURITY.zh-TW.md))

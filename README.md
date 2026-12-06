@@ -1,5 +1,7 @@
 # Bitcoin Cryptographic Decentralization
 
+**Research v0.7:** [Next-generation mining and post-quantum scaling](research/post-quantum-scaling/README.md), [compact signatures](research/multi-algorithm-signatures/COMPACT_SIGNATURES.md), [ordinary nonce security](research/multi-algorithm-signatures/NONCE_SECURITY.md) and [stable-key MPC custody / Bitcoin compatibility](research/multi-algorithm-mpc/CUSTODY_AND_COMPATIBILITY.md). Tested capacity arithmetic only; candidate algorithms, optional hardware and consensus paths remain research.
+
 **MPC security research v0.6:** [Long-term key security](research/multi-algorithm-mpc/LONG_TERM_KEY_SECURITY.md) extends the MPC design with independent keys, durable one-use state, share-refresh feasibility and authorized rotation. Local models only; not a proactive or PQ MPC implementation.
 
 **Signature research v0.5:** [CAH2](research/CAH2_SPEC.md) extends the separate ordinary-signature and MPC research with a bounded two/three-family registry, including an all-PQ ordinary profile, real cross-language PQ tests and local MPC session discipline. CAH1 is preserved; no automatic downgrade or deployed consensus claim.

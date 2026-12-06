@@ -1,5 +1,7 @@
 # Long-Term Leakage Resilience for Multi-Algorithm MPC
 
+**v0.7 — [Stable-key custody and Bitcoin compatibility](CUSTODY_AND_COMPATIBILITY.md):** Distinguish heterogeneous multisignature from per-family MPC; optional risk-triggered refresh and rotation, off-chain compatibility boundary, ordinary nonce hardening and compact scaling. No forced routine refresh, no automatic downgrade.
+
 [English](LONG_TERM_KEY_SECURITY.md) · [简体中文](LONG_TERM_KEY_SECURITY.zh-CN.md) · [繁體中文](LONG_TERM_KEY_SECURITY.zh-TW.md)
 
 **Security research extension v0.6 — 2026-12-06.** English is authoritative. Proposed custody controls and tested local arithmetic/state models, not a proved leakage-resilient threshold scheme, production wallet, BIP or deployed consensus. CAH1/CAH2 on-chain formats are unchanged.

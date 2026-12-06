@@ -1,5 +1,11 @@
 # Changelog
 
+## Research v0.7 — compact signatures, stable keys and PQ scaling
+
+- Added English/Simplified/Traditional research on distinct participant algorithms vs per-family MPC; standard chain-compatible threshold signing vs native PQ enforcement; optional risk-triggered share refresh and key rotation, static-share cumulative compromise, higher thresholds and ordinary signer nonce safety. No mandatory refresh or silent policy downgrade.
+- Added compact-signature roadmap, explicitly separating candidate profiles and parameter trade-offs, proof soundness dependencies and research targets from implemented CAH2. No registry change or new cryptographic code.
+- Added separate post-quantum-scaling directory: modular optional FPGA/ASIC validation acceleration, ordinary full-node independence, BIP-141/BIP-152 limits, network/storage considerations, soft-fork verification vs consensus weight increase distinction, staged simulations. Capacity model locally executed: 9 assertions passed; 289 small-profile tx at 4M WU, 41.424M WU for 3000 modeled tx, 779 B payload budget. No real Bitcoin block/hardware benchmark.
+
 ## MPC security research v0.6 — long-term leakage resilience
 
 - Executed additional Python/C++ post-refresh BIP-340 tests: 30 real signatures and 30 altered-message rejections, Python 60 nonce records and 8-way duplicate reservation/consumption races, two real old/new three-family CAH2 witnesses with both cross-policy substitutions rejected. Fixed worker-local SQLite connection. Verified seven local source hashes against staged/uploaded content; upstream ML-DSA DNS blocker, no full PQ MPC or real chain migration.
