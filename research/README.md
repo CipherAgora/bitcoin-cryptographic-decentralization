@@ -1,5 +1,10 @@
 # Reproducible research experiments (v0.11)
 
+## Capacity evolution and hardware research v0.8
+
+- [Bitcoin must evolve: AI/PQ capacity thesis](post-quantum-scaling/CAPACITY_EVOLUTION.md) ([简体中文](post-quantum-scaling/CAPACITY_EVOLUTION.zh-CN.md), [繁體中文](post-quantum-scaling/CAPACITY_EVOLUTION.zh-TW.md)).
+- [Seven miner and validator architectures](post-quantum-scaling/MINER_ARCHITECTURES.md), [executed model and validation](post-quantum-scaling/EXPANSION_VALIDATION.md). 13 local scenario assertions passed; no hardware or consensus benchmark.
+
 ## Signature, custody and scaling research v0.7
 
 - [Next-generation mining and PQ scaling](post-quantum-scaling/README.md) ([简体中文](post-quantum-scaling/README.zh-CN.md), [繁體中文](post-quantum-scaling/README.zh-TW.md)); [locally tested capacity model](post-quantum-scaling/capacity.py).

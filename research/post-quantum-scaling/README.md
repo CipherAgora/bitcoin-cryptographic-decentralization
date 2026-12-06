@@ -1,5 +1,7 @@
 # Next-Generation Mining & Post-Quantum Scaling
 
+**v0.8 — [Capacity must evolve](CAPACITY_EVOLUTION.md):** advocates continued, evidence-led on-chain expansion for the AI/PQ era; [seven mining and validation designs](MINER_ARCHITECTURES.md), [executed expansion scenarios](EXPANSION_VALIDATION.md). No activation or hardware benchmark.
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Research v0.7 — 2026-12-06. Exploration, not a BIP, a deployed upgrade, a hardware specification, or a throughput forecast.** The objective is to preserve independent verification and user choice while addressing larger multi-family signatures. No consensus rule or CAH2 encoding is changed by this document.

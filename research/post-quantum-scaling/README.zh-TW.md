@@ -1,5 +1,7 @@
 # 下一代礦機與抗量子擴容
 
+**v0.8 — [Bitcoin 必須持續擴容演化](CAPACITY_EVOLUTION.zh-TW.md)：** AI 與抗量子時代的主動擴容倡議；[七種新型礦機及驗證架構](MINER_ARCHITECTURES.zh-TW.md)、[實測容量模型](EXPANSION_VALIDATION.md)。未啟用共識、未實測硬體。
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **v0.7，2026-12-06，獨立研究，英文為主。** 不改變現有 CAH2 或 Bitcoin 共識，不是礦機產品、BIP 或實際效能預測。

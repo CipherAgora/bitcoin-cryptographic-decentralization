@@ -1,5 +1,7 @@
 # 比特幣密碼學去中心化
 
+**研究 v0.8 — Bitcoin 必須演化：** [AI 與抗量子時代的區塊容量](research/post-quantum-scaling/CAPACITY_EVOLUTION.zh-TW.md) 主張持續推進有意義的鏈上擴容，保持獨立驗證；[七種下一代礦機與驗證架構](research/post-quantum-scaling/MINER_ARCHITECTURES.zh-TW.md)。容量模型已測試，硬體與共識尚未實作。
+
 **研究 v0.7：** [下一代礦機與抗量子擴容](research/post-quantum-scaling/README.zh-TW.md)、[緊湊簽章](research/multi-algorithm-signatures/COMPACT_SIGNATURES.zh-TW.md)、[一般簽章 nonce 安全](research/multi-algorithm-signatures/NONCE_SECURITY.zh-TW.md) 及 [MPC 長期金鑰與鏈上相容](research/multi-algorithm-mpc/CUSTODY_AND_COMPATIBILITY.zh-TW.md)。容量計算已測試；候選演算法、硬體與共識仍為研究。
 
 **MPC 安全研究 v0.6：** [長期簽章洩漏防護](research/multi-algorithm-mpc/LONG_TERM_KEY_SECURITY.zh-TW.md) 補充獨立金鑰、一次性持久化狀態、分片刷新及合法輪換的可行性。已測試本機模型，尚非完整主動安全或抗量子 MPC。

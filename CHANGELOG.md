@@ -1,5 +1,11 @@
 # Changelog
 
+## Research v0.8 — capacity evolution for the AI and post-quantum era
+
+- Added English/Simplified/Traditional evidence-based advocacy for ongoing meaningful base-layer expansion, historical Nakamoto sources, dated modern hardware and network comparisons, PQ settlement and migration risks, decentralization safeguards and staged consensus research (4–128 MWU simulations; no activation).
+- Added locally executed exact-integer mixed-adoption capacity, annual byte ceiling, ideal link, competing-block probability and assumed CPU sensitivity models. All 13 deterministic assertions passed; tested source SHA-256 matched before publication. 48 MWU yields 3475 modeled all-three-family transactions; 41.428 MWU needed for 3000 with illustrative overhead. No real block propagation or hardware results.
+- Added seven modular miner/validator concepts: retrofit, home/community, FPGA, CPU/GPU, verification ASIC/chiplet, distributed gateway and separate multi-PoW lab. Optional AI assistance only, open reference validation, Stratum V2 where supported, legacy hardware reuse; no new firmware, silicon or PoW consensus implementation.
+
 ## Research v0.7 — compact signatures, stable keys and PQ scaling
 
 - Added English/Simplified/Traditional research on distinct participant algorithms vs per-family MPC; standard chain-compatible threshold signing vs native PQ enforcement; optional risk-triggered share refresh and key rotation, static-share cumulative compromise, higher thresholds and ordinary signer nonce safety. No mandatory refresh or silent policy downgrade.
