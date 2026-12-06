@@ -1,6 +1,8 @@
 # Reproducible research experiments (v0.11)
 
-## Signature research v0.3
+## Signature research v0.4
+
+Shared [CAH1 wire profile](HYBRID_WIRE.md) and [cross-language interoperability test](test_hybrid_wire.sh). Both signing architectures retain all-of verification; MPC topology does not change the on-chain format.
 
 - [Ordinary multi-algorithm signatures](multi-algorithm-signatures/README.md)
 - [Multi-algorithm MPC](multi-algorithm-mpc/README.md)

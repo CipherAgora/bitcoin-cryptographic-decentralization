@@ -2,7 +2,15 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [MPC research](../multi-algorithm-mpc/README.md)
 
-**v0.3 — Independent research only; English authoritative. Not a BIP, production wallet or deployed Bitcoin consensus.**
+**v0.4 — Independent research only; English authoritative. Not a BIP, production wallet or deployed Bitcoin consensus.**
+
+## v0.4 optimization — shared on-chain verification
+
+Both independent-key and MPC-generated component signatures now target the same [CAH1 research wire profile](../HYBRID_WIRE.md). Parallel is the reference baseline; cascade uses the same fixed-size SHA-512 transcript update. Each component message is 91 bytes, rather than passing a growing nested transcript. Fixed raw-key slots, strict signature lengths, policy commitment and bounded parsing eliminate ambiguous encodings. Complete demo payloads are 22,483 bytes (fast) or 13,251 bytes (small), excluding Bitcoin framing. The smaller parameter choice reduces payload by about 41.1%; it does not remove any required family. SHA-512 is a shared dependency, not a guarantee of additive strength. Python and C++ now target one format and include known-answer vectors, public fixture export/import and negative tests. [Cross-language test script](../test_hybrid_wire.sh) is supplied; full execution remains unverified. The local primitive/format check confirmed the three PQ signature sizes and digest vector, not new end-to-end performance. Existing v0.3 demo outputs are not compatible with CAH1. See the shared spec for exact bytes, migration and resource limits.
+
+
+**Independent interoperability check:** a separately reconstructed local Python/C++ harness cross-verified 12 real CAH1 fixtures covering parallel, cascade, and local threshold Schnorr with both SLH variants. Six mutations were rejected per fixture. This is independent format/primitive evidence, not a direct run of the four complete repository files. See the [validation record](../CAH1_VALIDATION.md).
+
 
 ## Design
 
@@ -41,7 +49,7 @@ g++ -std=c++17 -O3 -pthread examples/multi_signature.cpp -o /tmp/multi_signature
 /tmp/multi_signature 3
 ```
 
-Both examples sign synthetic contexts and use separate demonstration encodings, not a shared Bitcoin wire format. Revised full examples have not been compiled or executed in this update. Negative test code is included, not a claim of passing new tests. Never use the demo for real funds.
+Both examples sign synthetic contexts using the shared CAH1 research format, not Bitcoin consensus serialization. Revised full examples have not been compiled or executed in this update. Negative test code is included, not a claim of passing new tests. Never use the demo for real funds.
 
 ## References and next steps
 

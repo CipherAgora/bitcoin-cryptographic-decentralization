@@ -1,5 +1,11 @@
 # Changelog
 
+## Signature research v0.4 — shared compact witness and bounded verification
+
+- Unified ordinary and MPC Python/C++ demo policy/transaction/transcript/witness encoding (CAH1), with compact fixed raw-key slots, SHA-512 transcript digest, exact size checks and external policy commitment. Same parallel verifier irrespective of custody; cascade remains distinct.
+- Added structural/hash KAT, public fixture import/export, cross-language verification script, adversarial length/mode/context/commitment checks, and witness-byte/fee model. Local OpenSSL primitive/DER lengths and digest vector checked; independently reconstructed Python/C++ harness cross-verified 12 valid fixtures and rejected mutations. Exact revised repository demos and performance not rerun in this update.
+- Cached public Schnorr verification shares and fixed-subset interpolation weights in local MPC demos. Fresh nonce handling retained; no full PQ threshold MPC, compact cross-family primitive or production claims.
+
 ## Signature research v0.3 — split and validation hardening
 
 - Separate ordinary parallel/cascaded signatures and MPC-assisted authorization into English/Simplified/Traditional Chinese folders, with independent Python and C++ demos.

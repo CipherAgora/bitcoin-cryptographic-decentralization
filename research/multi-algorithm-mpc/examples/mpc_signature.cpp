@@ -12,6 +12,8 @@
 #include <cstdint>
 #include <utility>
 #include <future>
+#include <filesystem>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <memory>
@@ -69,7 +71,11 @@ bool verify_schnorr(const V& pk,const V& m,const V& sig){
 struct Threshold{
  // Trusted dealer transiently knows the key at setup; only shares retained.
  std::array<B,3> shares{bn(),bn(),bn()};V pk;
- Threshold(){Curve c;auto d=c.random(),a=c.random();auto p=c.xy(c.gen(d.get()).get());pk=p.first;if(p.second)d=c.neg(d.get());for(unsigned i=1;i<=3;i++)shares[i-1]=c.add(d.get(),c.mul(a.get(),num(i).get()).get());}
+ std::array<V,3> verification_keys;std::array<std::array<V,2>,3> weights;
+ Threshold(){Curve c;auto d=c.random(),a=c.random();auto p=c.xy(c.gen(d.get()).get());pk=p.first;if(p.second)d=c.neg(d.get());for(unsigned i=1;i<=3;i++){shares[i-1]=c.add(d.get(),c.mul(a.get(),num(i).get()).get());check(!BN_is_zero(shares[i-1].get()),"zero share; retry setup");verification_keys[i-1]=c.compressed(c.gen(shares[i-1].get()).get());}
+  const unsigned subsets[3][2]={{1,2},{1,3},{2,3}};
+  for(unsigned k=0;k<3;k++)for(unsigned i=0;i<2;i++){auto j=num(subsets[k][1-i]),ii=num(subsets[k][i]);auto l=c.mul(j.get(),c.inv(c.sub(j.get(),ii.get()).get()).get());weights[k][i]=bytes(l.get());}
+ }
  // Two nonce commitments, session binding, Lagrange weights and share checks.
  // All parties live in one process. No transport/DKG/adversarial-security claim.
  V sign(const V& m,std::vector<unsigned> ids={1,2})const{
@@ -82,10 +88,10 @@ struct Threshold{
   for(int i=0;i<2;i++){rho[i]=c.reduce(from(tagged("threshold-demo/rho",enc({transcript,bytes(num(ids[i]).get())}))).get());R[i]=c.sum(D[i].get(),c.scale(E[i].get(),rho[i].get()).get());}
   auto aggregate=c.sum(R[0].get(),R[1].get());auto r=c.xy(aggregate.get());auto challenge=c.challenge(r.first,pk,M);auto z=bn();BN_zero(z.get());
   for(int i=0;i<2;i++){
-   auto j=num(ids[1-i]),ii=num(ids[i]);auto l=c.mul(j.get(),c.inv(c.sub(j.get(),ii.get()).get()).get());
+   auto subset=ids[0]==2?2:(ids[1]==3?1:0);auto l=from(weights[subset][i]);
    auto nonce=c.add(d[i].get(),c.mul(rho[i].get(),e[i].get()).get());if(r.second)nonce=c.neg(nonce.get());
    auto factor=c.mul(challenge.get(),l.get());auto zi=c.add(nonce.get(),c.mul(factor.get(),shares[ids[i]-1].get()).get());
-   auto Ri=r.second?c.minus(R[i].get()):std::move(R[i]);auto Xi=c.gen(shares[ids[i]-1].get());
+   auto Ri=r.second?c.minus(R[i].get()):std::move(R[i]);auto Xi=c.point();const auto& xp=verification_keys[ids[i]-1];check(EC_POINT_oct2point(c.g.get(),Xi.get(),xp.data(),xp.size(),c.ctx.get()),"cached public share");
    auto rhs=c.sum(Ri.get(),c.scale(Xi.get(),factor.get()).get());check(c.equal(c.gen(zi.get()).get(),rhs.get()),"partial signature verification");z=c.add(z.get(),zi.get());
   }
   auto sig=join(r.first,bytes(z.get()));check(verify_schnorr(pk,M,sig),"threshold self check");return sig;
@@ -108,22 +114,73 @@ struct PQ{
  static bool verify(const char* alg,const V& pub,const V& m,const V& s){if(!valid_pq_pub(alg,pub)||s.size()!=sig_size(alg))return false;auto p=pub.data();K k(d2i_PUBKEY(nullptr,&p,pub.size()),EVP_PKEY_free);MD c(EVP_MD_CTX_new(),EVP_MD_CTX_free);return k&&EVP_PKEY_is_a(k.get(),alg)&&p==pub.data()+pub.size()&&c&&EVP_DigestVerifyInit_ex(c.get(),nullptr,nullptr,nullptr,nullptr,k.get(),nullptr)&&EVP_DigestVerify(c.get(),s.data(),s.size(),m.data(),m.size())==1;}
 };
 using W=std::vector<V>;
-V policy(const std::string& mode,const std::string& variant,const W& keys){return enc({str("BTC-multi-mpc/v0.3"),str(mode),str("BIP340"),keys[0],str("ML-DSA-65"),keys[1],str(variant),keys[2]});}
-V component(const V& t,unsigned i){return enc({str("hybrid-component/v1"),V{static_cast<unsigned char>(i)},t});}
-V context(const V& tx,const V& pol){return enc({str("SYNTHETIC-NOT-BTC-SIGHASH"),tx,pol});}
+constexpr size_t POLICY_BYTES=2022,MAX_WITNESS=22483,MAX_TX=1048576;
+V prefix(const std::string& a){
+ if(a=="ML-DSA-65")return hex("308207b2300b0609608648016503040312038207a100");
+ if(a=="SLH-DSA-SHA2-128f")return hex("3030300b0609608648016503040315032100");
+ if(a=="SLH-DSA-SHA2-128s")return hex("3030300b0609608648016503040314032100");
+ return {};
+}
+V sha512(const V& v){V h(64);unsigned n=0;check(EVP_Digest(v.data(),v.size(),h.data(),&n,EVP_sha512(),nullptr)&&n==64,"SHA512");return h;}
+bool valid_xonly(const V& pk){
+ if(pk.size()!=32)return false;
+ Curve c;auto q=c.point();auto x=from(pk);
+ return EC_POINT_set_compressed_coordinates(c.g.get(),q.get(),x.get(),0,c.ctx.get())==1&&!c.infinity(q.get())&&c.xy(q.get()).first==pk;
+}
+V policy(const std::string& mode,const std::string& variant,const W& keys){
+ if((mode!="parallel"&&mode!="cascade")||!allowed_slh(variant)||keys.size()!=3||!valid_xonly(keys[0])||!valid_pq_pub("ML-DSA-65",keys[1])||!valid_pq_pub(variant,keys[2]))return {};
+ V p=str("CAH1");p.push_back(mode=="cascade"?1:0);p.push_back(variant=="SLH-DSA-SHA2-128s"?1:0);
+ p.reserve(POLICY_BYTES);p.insert(p.end(),keys[0].begin(),keys[0].end());p.insert(p.end(),keys[1].begin()+prefix("ML-DSA-65").size(),keys[1].end());p.insert(p.end(),keys[2].begin()+prefix(variant).size(),keys[2].end());return p;
+}
+V component(const V& t,unsigned i){return enc({str("CAH1/component"),V{static_cast<unsigned char>(i)},t});}
+V context(const V& tx,const V& pol){check(tx.size()<=MAX_TX&&pol.size()==POLICY_BYTES,"context bounds");return sha512(enc({str("CAH1/context"),pol,tx}));}
+V advance(const V& t,unsigned i,const V& s){return sha512(enc({str("CAH1/step"),t,V{static_cast<unsigned char>(i)},s}));}
+bool sig_lengths(const std::string& variant,const W& sigs){return allowed_slh(variant)&&sigs.size()==3&&sigs[0].size()==64&&sigs[1].size()==3309&&sigs[2].size()==sig_size(variant);}
+V pack_witness(const std::string& mode,const std::string& variant,const W& keys,const W& sigs){
+ auto w=policy(mode,variant,keys);check(w.size()==POLICY_BYTES&&sig_lengths(variant,sigs),"bad witness");
+ w.reserve(POLICY_BYTES+64+3309+sig_size(variant));for(const auto& s:sigs)w.insert(w.end(),s.begin(),s.end());return w;
+}
+struct Parsed{std::string mode,variant;W keys,sigs;};
+bool unpack_witness(const V& w,Parsed& out){
+ if(w.size()<POLICY_BYTES||w.size()>MAX_WITNESS||!std::equal(w.begin(),w.begin()+4,str("CAH1").begin())||w[4]>1||w[5]>1)return false;
+ out.mode=w[4]?"cascade":"parallel";out.variant=w[5]?"SLH-DSA-SHA2-128s":"SLH-DSA-SHA2-128f";
+ if(w.size()!=POLICY_BYTES+64+3309+sig_size(out.variant))return false;
+ out.keys={V(w.begin()+6,w.begin()+38),join(prefix("ML-DSA-65"),V(w.begin()+38,w.begin()+1990)),join(prefix(out.variant),V(w.begin()+1990,w.begin()+2022))};
+ out.sigs={V(w.begin()+2022,w.begin()+2086),V(w.begin()+2086,w.begin()+5395),V(w.begin()+5395,w.end())};return true;
+}
+void wire_kat(){
+ W keys{hex("79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"),join(prefix("ML-DSA-65"),V(1952)),join(prefix("SLH-DSA-SHA2-128s"),V(32))};
+ auto p=policy("cascade","SLH-DSA-SHA2-128s",keys),t=context(str("wire-kat"),p);
+ check(hash(p)==hex("53e5745c68f8ba32434b102fc1efd2f2c54b7af318039b2a8e22ba74271c6feb"),"CAH1 commitment KAT");
+ check(t==hex("ae786159c9a69693dd4f6a349a66876bc50e7d2244d9861afabbb041451eb3fc00731e3a69e4f981732f423eb26310e4d17b18afafafc2e430d644884521a826")&&component(t,0).size()==91,"CAH1 context KAT");
+ check(advance(t,0,V(64))==hex("19a5588dae15bb03bf843b1364bcb04afebe231a11b9cd0e83ea381b4c372e7afcedf16ee1bfac02d0054a89fde00caa4f8690a41707a118bbb8eec34c8b710d"),"CAH1 transcript KAT");
+ auto w=pack_witness("cascade","SLH-DSA-SHA2-128s",keys,W{V(64),V(3309),V(7856)});Parsed x;
+ check(w.size()==13251&&unpack_witness(w,x)&&x.keys==keys,"CAH1 parser KAT");
+ std::cout<<"CAH1 structural/hash KAT PASS (dummy PQ keys/signatures; no crypto claim)\n";
+}
 W sign_hybrid(const V& tx,const V& pol,const Threshold& threshold,const PQ& b,const PQ& c){
  auto t=context(tx,pol);
  auto a=std::async(std::launch::async,[&]{return threshold.sign(component(t,0));});auto bb=std::async(std::launch::async,[&]{return b.sign(component(t,1));});auto cc=std::async(std::launch::async,[&]{return c.sign(component(t,2));});return {a.get(),bb.get(),cc.get()};
 }
 bool verify_hybrid(const std::string& mode,const std::string& variant,const V& tx,const W& keys,const W& sigs,const V& expected){
- if(mode!="joint-threshold-schnorr"||!allowed_slh(variant)||keys.size()!=3||sigs.size()!=3||expected.size()!=32||tx.size()>1048576)return false;
+ if((mode!="parallel"&&mode!="cascade")||!sig_lengths(variant,sigs)||keys.size()!=3||expected.size()!=32||tx.size()>MAX_TX)return false;
  if(keys[0].size()!=32||!valid_pq_pub("ML-DSA-65",keys[1])||!valid_pq_pub(variant,keys[2]))return false;
- auto pol=policy(mode,variant,keys);if(hash(pol)!=expected)return false;auto t=context(tx,pol);
- for(unsigned i=0;i<3;i++){auto m=component(t,i);bool ok=i==0?verify_schnorr(keys[i],msg32(m),sigs[i]):PQ::verify(i==1?"ML-DSA-65":variant.c_str(),keys[i],m,sigs[i]);if(!ok)return false;}return true;
+ auto pol=policy(mode,variant,keys);if(pol.size()!=POLICY_BYTES||hash(pol)!=expected)return false;auto t=context(tx,pol);
+ for(unsigned i=0;i<3;i++){auto m=component(t,i);bool ok=i==0?verify_schnorr(keys[i],msg32(m),sigs[i]):PQ::verify(i==1?"ML-DSA-65":variant.c_str(),keys[i],m,sigs[i]);if(!ok)return false;if(mode=="cascade"&&i<2)t=advance(t,i,sigs[i]);}return true;
 }
+bool verify_wire(const V& tx,const V& w,const V& expected){Parsed p;return unpack_witness(w,p)&&verify_hybrid(p.mode,p.variant,tx,p.keys,p.sigs,expected);}
+V read_blob(const std::filesystem::path& p,size_t max){
+ std::ifstream in(p,std::ios::binary|std::ios::ate);check(bool(in),"open fixture");auto size=in.tellg();check(size>=0&&static_cast<size_t>(size)<=max,"fixture length");
+ V v(static_cast<size_t>(size));in.seekg(0);if(!v.empty())in.read(reinterpret_cast<char*>(v.data()),v.size());check(bool(in)&&in.peek()==std::char_traits<char>::eof(),"fixture read");return v;
+}
+void write_blob(const std::filesystem::path& p,const V& v){std::ofstream out(p,std::ios::binary|std::ios::trunc);check(bool(out),"open export");out.write(reinterpret_cast<const char*>(v.data()),v.size());check(bool(out),"write fixture");}
+void export_fixture(const std::filesystem::path& p,const V& tx,const V& w,const V& expected){std::filesystem::create_directories(p);write_blob(p/"tx.bin",tx);write_blob(p/"witness.bin",w);write_blob(p/"commitment.bin",expected);}
+bool check_fixture(const std::filesystem::path& p){return verify_wire(read_blob(p/"tx.bin",MAX_TX),read_blob(p/"witness.bin",MAX_WITNESS),read_blob(p/"commitment.bin",32));}
 template<class F> double timed(F fn){auto a=std::chrono::steady_clock::now();fn();return std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-a).count();}
 double median(std::vector<double> v){std::sort(v.begin(),v.end());return v[v.size()/2];}
 int main(int argc,char** argv){try{
+ if(argc==3&&std::string(argv[1])=="--verify-dir"){check(check_fixture(argv[2]),"fixture rejected");std::cout<<"CAH1 fixture verification PASS\n";return 0;}
+ wire_kat();const std::string export_dir=argc>2?argv[2]:"";
  int count=argc>1?std::stoi(argv[1]):11;check(count>0&&count%2==1,"positive odd iteration count");std::cout<<OpenSSL_version(OPENSSL_VERSION)<<"\niterations="<<count<<"\n"<<std::fixed<<std::setprecision(3);
  check(verify_schnorr(hex("f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"),V(32),hex("e907831f80848d1069a5371b402410364bdf1c5f8307b0084c55f1ce2dca821525f66a4a85ea8b71e482a74f382d2ce5ebeee8fdb2172f477df4900d310536c0")),"BIP340 vector 0");
  Threshold th;PQ b("ML-DSA-65");V tx=str("synthetic prevout/amount/recipient A"),m=str("test message");
@@ -133,8 +190,8 @@ int main(int argc,char** argv){try{
  measure("Schnorr-2of3-local-session",[&]{return th.sign(m);},[&](const V& s){return verify_schnorr(th.pk,msg32(m),s);});
  measure("ML-DSA-65-local",[&]{return b.sign(m);},[&](const V& s){return PQ::verify("ML-DSA-65",b.pub,m,s);});
  for(const char* variant:{"SLH-DSA-SHA2-128f","SLH-DSA-SHA2-128s"}){PQ c(variant);measure(variant,[&]{return c.sign(m);},[&](const V& s){return PQ::verify(variant,c.pub,m,s);});
- {std::string mode="joint-threshold-schnorr";W keys{th.pk,b.pub,c.pub};auto pol=policy(mode,variant,keys),commit=hash(pol);W sigs;std::vector<double>x,y;
-  for(int i=0;i<count;i++){x.push_back(timed([&]{sigs=sign_hybrid(tx,pol,th,b,c);}));y.push_back(timed([&]{check(verify_hybrid(mode,variant,tx,keys,sigs,commit),"hybrid verify");}));}
+ {std::string mode="parallel";W keys{th.pk,b.pub,c.pub};auto pol=policy(mode,variant,keys),commit=hash(pol);W sigs;std::vector<double>x,y;
+  V witness;for(int i=0;i<count;i++){x.push_back(timed([&]{sigs=sign_hybrid(tx,pol,th,b,c);}));witness=pack_witness(mode,variant,keys,sigs);y.push_back(timed([&]{check(verify_wire(tx,witness,commit),"hybrid wire verify");}));}
   auto modified=sigs;modified[1][0]^=1;check(!verify_hybrid(mode,variant,tx,keys,modified,commit),"modified signature");modified=sigs;modified.pop_back();check(!verify_hybrid(mode,variant,tx,keys,modified,commit),"missing signature");modified=sigs;std::swap(modified[0],modified[1]);check(!verify_hybrid(mode,variant,tx,keys,modified,commit),"reordered signature");check(!verify_hybrid(mode,variant,join(tx,str("changed")),keys,sigs,commit),"modified transaction");check(!verify_hybrid(mode,variant,tx,keys,sigs,V(32)),"wrong policy");
   W mislabeled{keys[0],keys[1],keys[1]};auto bad=hash(policy(mode,variant,mislabeled));
   check(!verify_hybrid(mode,variant,tx,mislabeled,sigs,bad),"mislabeled key");
@@ -142,6 +199,13 @@ int main(int argc,char** argv){try{
   check(!verify_hybrid(mode,"ML-DSA-65",tx,mislabeled,sigs,hash(policy(mode,"ML-DSA-65",mislabeled))),"duplicate family");
   modified=sigs;modified.push_back(sigs[0]);check(!verify_hybrid(mode,variant,tx,keys,modified,commit),"extra signature");
   modified=sigs;modified[0].pop_back();check(!verify_hybrid(mode,variant,tx,keys,modified,commit),"signature length");
-  size_t size=0;for(const auto& s:sigs)size+=s.size();std::cout<<mode<<" "<<variant<<" sign="<<median(x)<<" ms verify="<<median(y)<<" ms signature_bytes="<<size<<" tamper tests PASS\n";
+  auto truncated=witness;truncated.pop_back();check(!verify_wire(tx,truncated,commit),"truncated witness");
+  auto extra=witness;extra.push_back(0);check(!verify_wire(tx,extra,commit),"extra byte");
+  auto wrong_mode=witness;wrong_mode[4]^=1;check(!verify_wire(tx,wrong_mode,commit),"mode substitution");
+  auto wrong_header=witness;wrong_header[0]^=1;check(!verify_wire(tx,wrong_header,commit),"wrong magic");
+  check(!verify_wire(join(tx,str("changed")),witness,commit),"wire modified context");
+  check(!verify_wire(tx,witness,V(32)),"wire wrong commitment");
+  if(!export_dir.empty())export_fixture(std::filesystem::path(export_dir)/(mode+"-"+std::string(variant).substr(std::string(variant).size()-4)),tx,witness,commit);
+  size_t size=0;for(const auto& s:sigs)size+=s.size();std::cout<<mode<<" "<<variant<<" sign="<<median(x)<<" ms verify="<<median(y)<<" ms signature_bytes="<<size<<" witness_bytes="<<witness.size()<<" tamper tests PASS\n";
  }}std::cout<<"No network, no threshold ML-DSA/SLH-DSA, no production-security claim.\n";
  }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;} }

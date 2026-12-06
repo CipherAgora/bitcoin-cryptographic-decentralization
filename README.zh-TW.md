@@ -1,6 +1,6 @@
 # 比特幣密碼學去中心化
 
-**簽章研究 v0.3：** [多演算法簽章](research/multi-algorithm-signatures/README.zh-TW.md) 與 [多演算法 MPC](research/multi-algorithm-mpc/README.zh-TW.md)，均含 Python/C++ 示例及驗證修正。尚未實作完整分散式抗量子 MPC。
+**簽章研究 v0.4：** [多演算法簽章](research/multi-algorithm-signatures/README.zh-TW.md) 與 [多演算法 MPC](research/multi-algorithm-mpc/README.zh-TW.md)，均含 Python/C++ 示例及驗證修正。共用 [CAH1 研究格式](research/HYBRID_WIRE.md)；尚未實作完整分散式抗量子 MPC。
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 

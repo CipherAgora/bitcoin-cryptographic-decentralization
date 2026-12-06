@@ -131,23 +131,90 @@ def verify_component(alg, pub, m, sig):
         return openssl('pkeyutl','-verify','-rawin','-pubin','-keyform','DER',
                        '-inkey',pubfile,'-in',msg,'-sigfile',sf,check=False).returncode == 0
 
-def policy_for(mode, public):
-    names = tuple(a for a, _ in public)
-    if len(set(names)) != len(names) or len(names) != 3 or names[:2] != ('BIP340','ML-DSA-65') or names[2] not in ('SLH-DSA-SHA2-128f','SLH-DSA-SHA2-128s'):
-        raise ValueError('unsupported or duplicated algorithms')
-    if mode not in ('cascade','parallel') or not all(valid_pub(a,p) for a,p in public):
-        raise ValueError('invalid mode or key type')
-    return enc(b'BTC-multi-signatures/v0.3', mode.encode(), *(enc(a.encode(),pk) for a,pk in public))
+# CAH1 research wire format (not a Bitcoin witness serialization).
+MAGIC=b'CAH1'
+MODES=('parallel','cascade')
+VARIANTS=('SLH-DSA-SHA2-128f','SLH-DSA-SHA2-128s')
+POLICY_BYTES=2022
+MAX_TX=1048576
+MAX_WITNESS=22483
 
-def base_context(mode, tx, public):
-    policy = policy_for(mode, public)
-    return enc(b'RESEARCH-ONLY-NOT-A-BTC-SIGHASH', tx, policy)
+def sig_len(alg):
+    return 64 if alg=='BIP340' else PROFILE[alg][2]
 
-def commitment(mode, public):
-    return hashlib.sha256(policy_for(mode, public)).digest()
+def policy_for(mode,public):
+    names=tuple(a for a,_ in public)
+    if len(names)!=3 or names[:2]!=('BIP340','ML-DSA-65') or names[2] not in VARIANTS:
+        raise ValueError('unsupported/duplicate family')
+    if mode not in MODES or not all(valid_pub(a,p) for a,p in public):
+        raise ValueError('invalid mode or actual key type')
+    raw=[public[0][1]]+[p[len(bytes.fromhex(PROFILE[a][0])):] for a,p in public[1:]]
+    return MAGIC+bytes([MODES.index(mode),VARIANTS.index(names[2])])+b''.join(raw)
 
-def message(i, alg, transcript):
-    return enc(b'BTC-hybrid-component/v1', i.to_bytes(4,'big'), alg.encode(), transcript)
+def commitment(mode,public):
+    return hashlib.sha256(policy_for(mode,public)).digest()
+
+def base_context(mode,tx,public):
+    if len(tx)>MAX_TX: raise ValueError('context too large')
+    return hashlib.sha512(enc(b'CAH1/context',policy_for(mode,public),tx)).digest()
+
+def message(i,alg,transcript):
+    # The slot's algorithm and key are fixed by the committed policy/profile.
+    return enc(b'CAH1/component',bytes([i]),transcript)
+
+def advance(transcript,i,sig):
+    return hashlib.sha512(enc(b'CAH1/step',transcript,bytes([i]),sig)).digest()
+
+def pack_witness(mode,public,sigs):
+    p=policy_for(mode,public)
+    if len(sigs)!=3 or any(len(s)!=sig_len(a) for (a,_),s in zip(public,sigs)):
+        raise ValueError('wrong signature lengths/count')
+    return p+b''.join(sigs)
+
+def unpack_witness(w):
+    if len(w)<POLICY_BYTES or len(w)>MAX_WITNESS or w[:4]!=MAGIC or w[4]>1 or w[5]>1:
+        raise ValueError('bad header/length')
+    mode=MODES[w[4]]
+    names=('BIP340','ML-DSA-65',VARIANTS[w[5]])
+    sizes=[sig_len(a) for a in names]
+    if len(w)!=POLICY_BYTES+sum(sizes): raise ValueError('wrong exact witness length')
+    pub=[(names[0],w[6:38]),(names[1],bytes.fromhex(PROFILE[names[1]][0])+w[38:1990]),(names[2],bytes.fromhex(PROFILE[names[2]][0])+w[1990:2022])]
+    sigs=[]; pos=POLICY_BYTES
+    for n in sizes:
+        sigs.append(w[pos:pos+n]); pos+=n
+    return mode,pub,sigs
+
+def verify_wire(tx,w,expected):
+    try:
+        mode,pub,sigs=unpack_witness(w)
+        return verify(mode,tx,pub,sigs,expected)
+    except (ValueError,OSError,subprocess.SubprocessError):
+        return False
+
+def wire_kat():
+    pub=[('BIP340',b32(G[0])),('ML-DSA-65',bytes.fromhex(PROFILE['ML-DSA-65'][0])+bytes(1952)),(VARIANTS[1],bytes.fromhex(PROFILE[VARIANTS[1]][0])+bytes(32))]
+    t=base_context('cascade',b'wire-kat',pub)
+    assert commitment('cascade',pub).hex()=='53e5745c68f8ba32434b102fc1efd2f2c54b7af318039b2a8e22ba74271c6feb'
+    assert t.hex()=='ae786159c9a69693dd4f6a349a66876bc50e7d2244d9861afabbb041451eb3fc00731e3a69e4f981732f423eb26310e4d17b18afafafc2e430d644884521a826'
+    assert len(message(0,'BIP340',t))==91
+    assert advance(t,0,bytes(64)).hex()=='19a5588dae15bb03bf843b1364bcb04afebe231a11b9cd0e83ea381b4c372e7afcedf16ee1bfac02d0054a89fde00caa4f8690a41707a118bbb8eec34c8b710d'
+    w=pack_witness('cascade',pub,[bytes(64),bytes(3309),bytes(7856)])
+    assert len(w)==13251 and unpack_witness(w)[1]==pub
+    print('CAH1 structural/hash KAT PASS (dummy PQ keys/signatures; no crypto claim)')
+
+def read_bounded(path,n):
+    with Path(path).open('rb') as f: b=f.read(n+1)
+    if len(b)>n: raise ValueError('file too large')
+    return b
+
+def export_fixture(path,tx,w,expected):
+    path=Path(path); path.mkdir(parents=True,exist_ok=True)
+    for name,data in [('tx.bin',tx),('witness.bin',w),('commitment.bin',expected)]:
+        (path/name).write_bytes(data)
+
+def check_fixture(path):
+    path=Path(path)
+    return verify_wire(read_bounded(path/'tx.bin',MAX_TX),read_bounded(path/'witness.bin',MAX_WITNESS),read_bounded(path/'commitment.bin',32))
 
 def cascaded_sign(tx, signers):
     public = [(s.alg,s.pub) for s in signers]
@@ -156,7 +223,7 @@ def cascaded_sign(tx, signers):
     for i,s in enumerate(signers):
         sig = s.sign(message(i,s.alg,transcript))
         out.append(sig)
-        transcript = enc(transcript, s.alg.encode(), s.pub, sig)
+        if i<2: transcript = advance(transcript,i,sig)
     return out
 
 def parallel_sign(tx, signers):
@@ -169,13 +236,14 @@ def parallel_sign(tx, signers):
         return [j.result() for j in jobs]
 
 def verify(mode, tx, public, signatures, expected_commitment):
-    if mode not in ('cascade','parallel') or len(public)!=3 or len(signatures)!=3 or len(expected_commitment)!=32 or len(tx)>1048576: return False
+    if mode not in MODES or len(public)!=3 or len(signatures)!=3 or len(expected_commitment)!=32 or len(tx)>MAX_TX: return False
     try:
         if commitment(mode,public) != expected_commitment: return False
+        if any(len(s)!=sig_len(a) for (a,_),s in zip(public,signatures)): return False
         transcript = base_context(mode,tx,public)
         for i,((alg,pub),sig) in enumerate(zip(public,signatures)):
             if not verify_component(alg,pub,message(i,alg,transcript),sig): return False
-            if mode == 'cascade': transcript = enc(transcript,alg.encode(),pub,sig)
+            if mode=='cascade' and i<2: transcript=advance(transcript,i,sig)
         return True
     except (ValueError, OSError, subprocess.SubprocessError):
         return False
@@ -184,7 +252,7 @@ def timed(fn):
     t = time.perf_counter(); result = fn()
     return result, (time.perf_counter()-t)*1000
 
-def run(variant, iterations):
+def run(variant, iterations, export_dir=None):
     with tempfile.TemporaryDirectory() as td:
         signers = [LocalSigner(a,td) for a in ('BIP340','ML-DSA-65','SLH-DSA-SHA2-'+variant)]
         pub = [(s.alg,s.pub) for s in signers]
@@ -195,7 +263,8 @@ def run(variant, iterations):
             sign_times=[]; verify_times=[]; c=commitment(mode,pub)
             for _ in range(iterations):
                 sigs, ms = timed(lambda:sign(tx,signers)); sign_times.append(ms)
-                valid, ms = timed(lambda:verify(mode,tx,pub,sigs,c)); verify_times.append(ms)
+                witness=pack_witness(mode,pub,sigs)
+                valid, ms = timed(lambda:verify_wire(tx,witness,c)); verify_times.append(ms)
                 assert valid
             altered=list(sigs); altered[1]=bytes([altered[1][0]^1])+altered[1][1:]
             assert not verify(mode,tx+b'changed',pub,sigs,c)
@@ -206,19 +275,32 @@ def run(variant, iterations):
             # Check actual key type, including a policy committed to a mislabeled key.
             assert not verify_component(pub[2][0],pub[1][1],b'test',signers[1].sign(b'test'))
             bad = [pub[0],pub[1],(pub[2][0],pub[1][1])]
-            badpol = enc(b'BTC-multi-signatures/v0.3',mode.encode(),*(enc(a.encode(),p) for a,p in bad))
-            assert not verify(mode,tx,bad,sigs,hashlib.sha256(badpol).digest())
+            assert not verify(mode,tx,bad,sigs,c)
             assert not verify(mode,tx,pub,sigs+[sigs[0]],c)
             assert not verify(mode,tx,pub,[sigs[0][:-1],*sigs[1:]],c)
             assert not verify('unknown',tx,pub,sigs,c)
-            print(f'{mode:7s} sign median={statistics.median(sign_times):.2f} ms; verify median={statistics.median(verify_times):.2f} ms; signatures={[len(s) for s in sigs]} bytes; total={sum(map(len,sigs))} bytes; tamper tests PASS')
+            assert not verify_wire(tx,witness[:-1],c)
+            assert not verify_wire(tx,witness+b'\x00',c)
+            assert not verify_wire(tx,b'FAIL'+witness[4:],c)
+            assert not verify_wire(tx,witness[:4]+bytes([1-witness[4]])+witness[5:],c)
+            assert not verify_wire(tx+b'changed',witness,c)
+            assert not verify_wire(tx,witness,b'\x00'*32)
+            if export_dir: export_fixture(Path(export_dir)/(mode+'-'+variant),tx,witness,c)
+            print(f'{mode:7s} sign median={statistics.median(sign_times):.2f} ms; verify median={statistics.median(verify_times):.2f} ms; signatures={[len(s) for s in sigs]} bytes; total={sum(map(len,sigs))} bytes; witness={len(witness)} bytes; tamper tests PASS')
         print('ordinary local parallel signing; no MPC')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--iterations',type=int,default=5)
     p.add_argument('--variant',choices=['128f','128s','both'],default='both')
+    p.add_argument('--export-dir')
+    p.add_argument('--verify-dir')
     args=p.parse_args()
+    if not __debug__: raise RuntimeError('demo tests require assertions; do not use python -O')
+    if args.verify_dir:
+        if not check_fixture(args.verify_dir): raise SystemExit('fixture rejected')
+        print('CAH1 fixture verification PASS'); raise SystemExit(0)
+    wire_kat()
     if args.iterations < 1: p.error('iterations must be positive')
     # BIP340 test vector 0 (public key, message and auxiliary randomness).
     pk = b32(mul(3)[0]); assert pk.hex() == 'f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9'
@@ -227,4 +309,4 @@ if __name__=='__main__':
     print('BIP340 test vector 0 PASS')
     print(openssl('version').stdout.decode().strip())
     for v in ('128f','128s') if args.variant=='both' else (args.variant,):
-        run(v,args.iterations)
+        run(v,args.iterations,args.export_dir)
