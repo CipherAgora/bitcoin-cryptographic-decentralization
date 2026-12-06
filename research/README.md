@@ -1,5 +1,11 @@
 # Reproducible research experiments (v0.11)
 
+## Signature research v0.3
+
+- [Ordinary multi-algorithm signatures](multi-algorithm-signatures/README.md)
+- [Multi-algorithm MPC](multi-algorithm-mpc/README.md)
+- [Historical combined study](cyclic-hybrid-signatures/README.md)
+
 The repository's executable research implementation is C++17, with a standard-library-only lifecycle target and an optional address target using OpenSSL libcrypto. See the [C++ build and test instructions](cpp/README.md), [lifecycle model](cpp/lifecycle.hpp), and [test/demo program](cpp/lifecycle.cpp).
 
 From the repository root (CMake 3.16+, a C++17 compiler and OpenSSL development headers for the default address target):

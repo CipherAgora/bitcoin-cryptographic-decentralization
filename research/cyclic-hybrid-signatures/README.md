@@ -1,5 +1,7 @@
 # Bitcoin Multi-Algorithm Signature Architecture
 
+> **v0.3 split:** [Ordinary multi-algorithm signatures](../multi-algorithm-signatures/README.md) and [multi-algorithm MPC](../multi-algorithm-mpc/README.md) now have separate research folders. This page is historical; legacy examples were hardened and old benchmark hashes/timings describe pre-fix code. Revised code has not been end-to-end rerun.
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Project overview](../../README.md)
 
 > **Security analysis (2026-12-06):** [Public verification and conditional security of single-pass cascaded signatures](SECURITY_ANALYSIS.md) — fresh-context unforgeability, comparison with parallel all-of, and limitations.

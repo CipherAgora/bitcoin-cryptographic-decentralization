@@ -1,5 +1,7 @@
 # Bitcoin Cryptographic Decentralization
 
+**Signature research v0.3:** [Multi-algorithm signatures](research/multi-algorithm-signatures/README.md) and [multi-algorithm MPC](research/multi-algorithm-mpc/README.md), each with Python/C++ demos and validation fixes. Full distributed PQ MPC is not implemented.
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  

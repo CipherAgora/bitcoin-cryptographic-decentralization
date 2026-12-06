@@ -1,5 +1,11 @@
 # Changelog
 
+## Signature research v0.3 — split and validation hardening
+
+- Separate ordinary parallel/cascaded signatures and MPC-assisted authorization into English/Simplified/Traditional Chinese folders, with independent Python and C++ demos.
+- Harden new and legacy verifiers: strict PQ DER OID/key length, exact parameter allowlist, signature lengths and negative tests. Add local Python 2-of-3 Schnorr arithmetic.
+- Preserve historical links and benchmark provenance; no new end-to-end test run, full PQ MPC, compact aggregation or production claims.
+
 ## v0.15 — Progressive Hourglass dual-rate gradient
 
 - Added English-authoritative, Simplified Chinese and Traditional Chinese research under `research/progressive-hourglass/` with threat-triggered block-height activation, fixed per-original-address entry rates and independent residual-pool freezing rates, and an optional final freeze height.

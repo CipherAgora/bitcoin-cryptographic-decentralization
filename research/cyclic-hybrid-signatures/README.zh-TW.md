@@ -1,5 +1,7 @@
 # 比特幣多演算法簽章架構
 
+> **v0.3 拆分：** [多演算法簽章](../multi-algorithm-signatures/README.zh-TW.md) 與 [多演算法 MPC](../multi-algorithm-mpc/README.zh-TW.md) 獨立維護。本頁為歷史版本；舊示例已修正，基準及雜湊對應修正前程式，修訂版未重跑。
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [專案概覽](../../README.zh-TW.md)
 
 > **安全性分析（2026-12-06）：** [單輪鏈式簽章的公開驗證與條件性安全](SECURITY_ANALYSIS.zh-TW.md)——新交易不可偽造性、與平行全數通過的比較及安全邊界。

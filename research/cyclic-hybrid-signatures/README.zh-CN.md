@@ -1,5 +1,7 @@
 # 比特币多算法签名架构
 
+> **v0.3 拆分：** [多算法签名](../multi-algorithm-signatures/README.zh-CN.md) 与 [多算法 MPC](../multi-algorithm-mpc/README.zh-CN.md) 独立维护。本页为历史版本；旧示例已修复，基准及哈希对应修复前代码，修订版未重跑。
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [项目概览](../../README.zh-CN.md)
 
 > **安全性分析（2026-12-06）：** [单轮链式签名的公开验证与条件性安全](SECURITY_ANALYSIS.zh-CN.md)——新交易不可伪造性、与并行全通过的比较及安全边界。

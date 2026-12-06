@@ -103,7 +103,23 @@ class LocalSigner:
             return openssl('pkeyutl', '-sign', '-rawin', '-inkey', self.secret,
                            '-in', msg).stdout
 
+# Canonical DER SPKI (fixed OID, absent parameters, exact raw key length).
+PROFILE = {
+    'ML-DSA-65': ('308207b2300b0609608648016503040312038207a100', 1952, 3309),
+    'SLH-DSA-SHA2-128s': ('3030300b0609608648016503040314032100', 32, 7856),
+    'SLH-DSA-SHA2-128f': ('3030300b0609608648016503040315032100', 32, 17088),
+}
+def valid_pub(alg, pub):
+    if alg == 'BIP340':
+        return len(pub)==32 and lift(int.from_bytes(pub,'big')) is not None
+    if alg not in PROFILE: return False
+    h,n,_ = PROFILE[alg]
+    h = bytes.fromhex(h)
+    return len(pub)==len(h)+n and pub.startswith(h)
+
 def verify_component(alg, pub, m, sig):
+    if not valid_pub(alg,pub): return False
+    if len(sig)!=(64 if alg=='BIP340' else PROFILE[alg][2]): return False
     if alg == 'BIP340':
         return schnorr_verify(pub, tagged(b'BTC-hybrid-demo/BIP340', m), sig)
     if alg not in ('ML-DSA-65','SLH-DSA-SHA2-128f','SLH-DSA-SHA2-128s'): return False
@@ -119,6 +135,8 @@ def policy_for(mode, public):
     names = tuple(a for a, _ in public)
     if len(set(names)) != len(names) or len(names) != 3 or names[:2] != ('BIP340','ML-DSA-65') or names[2] not in ('SLH-DSA-SHA2-128f','SLH-DSA-SHA2-128s'):
         raise ValueError('unsupported or duplicated algorithms')
+    if mode not in ('cascade','joint') or not all(valid_pub(a,p) for a,p in public):
+        raise ValueError('invalid mode or key type')
     return enc(b'BTC-hybrid-demo/v0.2', mode.encode(), *(enc(a.encode(),pk) for a,pk in public))
 
 def base_context(mode, tx, public):
@@ -151,7 +169,7 @@ def joint_sign(tx, signers):
         return [j.result() for j in jobs]
 
 def verify(mode, tx, public, signatures, expected_commitment):
-    if mode not in ('cascade','joint') or len(signatures) != len(public): return False
+    if mode not in ('cascade','joint') or len(public)!=3 or len(signatures)!=3 or len(expected_commitment)!=32 or len(tx)>1048576: return False
     try:
         if commitment(mode,public) != expected_commitment: return False
         transcript = base_context(mode,tx,public)
@@ -185,6 +203,14 @@ def run(variant, iterations):
             assert not verify(mode,tx,pub,sigs[:-1],c)
             assert not verify(mode,tx,pub,[sigs[1],sigs[0],sigs[2]],c)
             assert not verify(mode,tx,pub,sigs,b'\x00'*32)
+            # Check actual key type, including a policy committed to a mislabeled key.
+            assert not verify_component(pub[2][0],pub[1][1],b'test',signers[1].sign(b'test'))
+            bad = [pub[0],pub[1],(pub[2][0],pub[1][1])]
+            badpol = enc(b'BTC-hybrid-demo/v0.2',mode.encode(),*(enc(a.encode(),p) for a,p in bad))
+            assert not verify(mode,tx,bad,sigs,hashlib.sha256(badpol).digest())
+            assert not verify(mode,tx,pub,sigs+[sigs[0]],c)
+            assert not verify(mode,tx,pub,[sigs[0][:-1],*sigs[1:]],c)
+            assert not verify('unknown',tx,pub,sigs,c)
             print(f'{mode:7s} sign median={statistics.median(sign_times):.2f} ms; verify median={statistics.median(verify_times):.2f} ms; signatures={[len(s) for s in sigs]} bytes; total={sum(map(len,sigs))} bytes; tamper tests PASS')
         print('joint = local parallel stand-in, not an MPC benchmark')
 

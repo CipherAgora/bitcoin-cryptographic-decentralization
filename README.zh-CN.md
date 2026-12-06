@@ -1,5 +1,7 @@
 # 比特币密码学去中心化
 
+**签名研究 v0.3：** [多算法签名](research/multi-algorithm-signatures/README.zh-CN.md) 与 [多算法 MPC](research/multi-algorithm-mpc/README.zh-CN.md)，均含 Python/C++ 示例及验证修复。尚未实现完整分布式抗量子 MPC。
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **作者：** CipherAgora  

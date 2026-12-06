@@ -96,11 +96,21 @@ struct Threshold{
   auto sig=join(r.first,bytes(z.get()));check(verify_schnorr(pk,M,sig),"threshold self check");return sig;
  }
 };
+bool allowed_slh(const std::string& a){return a=="SLH-DSA-SHA2-128f"||a=="SLH-DSA-SHA2-128s";}
+size_t sig_size(const std::string& a){if(a=="BIP340")return 64;if(a=="ML-DSA-65")return 3309;if(a=="SLH-DSA-SHA2-128f")return 17088;if(a=="SLH-DSA-SHA2-128s")return 7856;return 0;}
+bool valid_pq_pub(const std::string& a,const V& p){
+ V h;size_t n;
+ if(a=="ML-DSA-65"){h=hex("308207b2300b0609608648016503040312038207a100");n=1952;}
+ else if(a=="SLH-DSA-SHA2-128f"){h=hex("3030300b0609608648016503040315032100");n=32;}
+ else if(a=="SLH-DSA-SHA2-128s"){h=hex("3030300b0609608648016503040314032100");n=32;}
+ else return false;
+ return p.size()==h.size()+n&&std::equal(h.begin(),h.end(),p.begin());
+}
 struct PQ{
  K key{nullptr,EVP_PKEY_free};V pub;
  PQ(const char* name){key.reset(EVP_PKEY_Q_keygen(nullptr,nullptr,name));check(bool(key),"PQ keygen: OpenSSL 3.5+ required");int n=i2d_PUBKEY(key.get(),nullptr);check(n>0,"DER length");pub.resize(n);auto p=pub.data();check(i2d_PUBKEY(key.get(),&p)==n,"DER key");}
  V sign(const V& m)const{MD c(EVP_MD_CTX_new(),EVP_MD_CTX_free);check(c&&EVP_DigestSignInit_ex(c.get(),nullptr,nullptr,nullptr,nullptr,key.get(),nullptr),"sign init");size_t n=0;check(EVP_DigestSign(c.get(),nullptr,&n,m.data(),m.size()),"sig size");V s(n);check(EVP_DigestSign(c.get(),s.data(),&n,m.data(),m.size()),"PQ sign");s.resize(n);return s;}
- static bool verify(const char* alg,const V& pub,const V& m,const V& s){auto p=pub.data();K k(d2i_PUBKEY(nullptr,&p,pub.size()),EVP_PKEY_free);MD c(EVP_MD_CTX_new(),EVP_MD_CTX_free);return k&&EVP_PKEY_is_a(k.get(),alg)&&p==pub.data()+pub.size()&&c&&EVP_DigestVerifyInit_ex(c.get(),nullptr,nullptr,nullptr,nullptr,k.get(),nullptr)&&EVP_DigestVerify(c.get(),s.data(),s.size(),m.data(),m.size())==1;}
+ static bool verify(const char* alg,const V& pub,const V& m,const V& s){if(!valid_pq_pub(alg,pub)||s.size()!=sig_size(alg))return false;auto p=pub.data();K k(d2i_PUBKEY(nullptr,&p,pub.size()),EVP_PKEY_free);MD c(EVP_MD_CTX_new(),EVP_MD_CTX_free);return k&&EVP_PKEY_is_a(k.get(),alg)&&p==pub.data()+pub.size()&&c&&EVP_DigestVerifyInit_ex(c.get(),nullptr,nullptr,nullptr,nullptr,k.get(),nullptr)&&EVP_DigestVerify(c.get(),s.data(),s.size(),m.data(),m.size())==1;}
 };
 using W=std::vector<V>;
 V policy(const std::string& mode,const std::string& variant,const W& keys){return enc({str("hybrid-demo/v1"),str(mode),str("BIP340"),keys[0],str("ML-DSA-65"),keys[1],str(variant),keys[2]});}
@@ -112,7 +122,8 @@ W sign_hybrid(bool cascade,const V& tx,const V& pol,const Single& single,const T
  auto a=std::async(std::launch::async,[&]{return threshold.sign(component(t,0));});auto bb=std::async(std::launch::async,[&]{return b.sign(component(t,1));});auto cc=std::async(std::launch::async,[&]{return c.sign(component(t,2));});return {a.get(),bb.get(),cc.get()};
 }
 bool verify_hybrid(const std::string& mode,const std::string& variant,const V& tx,const W& keys,const W& sigs,const V& expected){
- if((mode!="cascade"&&mode!="joint-threshold-schnorr")||keys.size()!=3||sigs.size()!=3)return false;
+ if((mode!="cascade"&&mode!="joint-threshold-schnorr")||!allowed_slh(variant)||keys.size()!=3||sigs.size()!=3||expected.size()!=32||tx.size()>1048576)return false;
+ if(keys[0].size()!=32||!valid_pq_pub("ML-DSA-65",keys[1])||!valid_pq_pub(variant,keys[2]))return false;
  auto pol=policy(mode,variant,keys);if(hash(pol)!=expected)return false;auto t=context(tx,pol);
  for(unsigned i=0;i<3;i++){auto m=component(t,i);bool ok=i==0?verify_schnorr(keys[i],msg32(m),sigs[i]):PQ::verify(i==1?"ML-DSA-65":variant.c_str(),keys[i],m,sigs[i]);if(!ok)return false;if(mode=="cascade")t=enc({t,sigs[i]});}return true;
 }
@@ -132,6 +143,12 @@ int main(int argc,char** argv){try{
  for(bool chain:{true,false}){std::string mode=chain?"cascade":"joint-threshold-schnorr";W keys{chain?a.pk:th.pk,b.pub,c.pub};auto pol=policy(mode,variant,keys),commit=hash(pol);W sigs;std::vector<double>x,y;
   for(int i=0;i<count;i++){x.push_back(timed([&]{sigs=sign_hybrid(chain,tx,pol,a,th,b,c);}));y.push_back(timed([&]{check(verify_hybrid(mode,variant,tx,keys,sigs,commit),"hybrid verify");}));}
   auto modified=sigs;modified[1][0]^=1;check(!verify_hybrid(mode,variant,tx,keys,modified,commit),"modified signature");modified=sigs;modified.pop_back();check(!verify_hybrid(mode,variant,tx,keys,modified,commit),"missing signature");modified=sigs;std::swap(modified[0],modified[1]);check(!verify_hybrid(mode,variant,tx,keys,modified,commit),"reordered signature");check(!verify_hybrid(mode,variant,join(tx,str("changed")),keys,sigs,commit),"modified transaction");check(!verify_hybrid(mode,variant,tx,keys,sigs,V(32)),"wrong policy");
+  W mislabeled{keys[0],keys[1],keys[1]};auto bad=hash(policy(mode,variant,mislabeled));
+  check(!verify_hybrid(mode,variant,tx,mislabeled,sigs,bad),"mislabeled key");
+  check(!PQ::verify(variant,b.pub,m,b.sign(m)),"algorithm mismatch");
+  check(!verify_hybrid(mode,"ML-DSA-65",tx,mislabeled,sigs,hash(policy(mode,"ML-DSA-65",mislabeled))),"duplicate family");
+  modified=sigs;modified.push_back(sigs[0]);check(!verify_hybrid(mode,variant,tx,keys,modified,commit),"extra signature");
+  modified=sigs;modified[0].pop_back();check(!verify_hybrid(mode,variant,tx,keys,modified,commit),"signature length");
   size_t size=0;for(const auto& s:sigs)size+=s.size();std::cout<<mode<<" "<<variant<<" sign="<<median(x)<<" ms verify="<<median(y)<<" ms signature_bytes="<<size<<" tamper tests PASS\n";
  }}std::cout<<"No network, no threshold ML-DSA/SLH-DSA, no production-security claim.\n";
  }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;} }
