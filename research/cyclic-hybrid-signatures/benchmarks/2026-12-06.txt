@@ -1,0 +1,45 @@
+Research-only local benchmark rerun — 2026-12-06
+CPU: Intel(R) Xeon(R) Platinum 8573C
+Python 3.13.5
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+Source file SHA-256 (local tested original):
+056a47b95babf1b27fc284485fcf3079b3b7be8807ebcb81162cbfa17a855300
+
+Command (from research/cyclic-hybrid-signatures):
+python3 examples/bitcoin_hybrid_signature_demo.py --iterations 5
+
+BIP340 test vector 0 PASS
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+
+SLH variant: 128f
+cascade sign median=90.86 ms; verify median=32.95 ms; signatures=[64, 3309, 17088] bytes; total=20461 bytes; tamper tests PASS
+joint   sign median=59.64 ms; verify median=33.44 ms; signatures=[64, 3309, 17088] bytes; total=20461 bytes; tamper tests PASS
+joint = local parallel stand-in, not an MPC benchmark
+
+SLH variant: 128s
+cascade sign median=443.70 ms; verify median=29.82 ms; signatures=[64, 3309, 7856] bytes; total=11229 bytes; tamper tests PASS
+joint   sign median=444.86 ms; verify median=37.41 ms; signatures=[64, 3309, 7856] bytes; total=11229 bytes; tamper tests PASS
+joint = local parallel stand-in, not an MPC benchmark
+
+Command:
+openssl speed -elapsed -seconds 2 -signature-algorithms ML-DSA-65 SLH-DSA-SHA2-128f SLH-DSA-SHA2-128s
+
+You have chosen to measure elapsed time instead of user CPU time.
+Doing ML-DSA-65 keygen ops for 2s: 9093 ML-DSA-65 signature keygen ops in 2.00s
+Doing ML-DSA-65 signs ops for 2s: 1852 ML-DSA-65 signature sign ops in 2.00s
+Doing ML-DSA-65 verify ops for 2s: 9910 ML-DSA-65 signature verify ops in 2.00s
+Doing SLH-DSA-SHA2-128s keygen ops for 2s: 39 SLH-DSA-SHA2-128s signature keygen ops in 2.03s
+Doing SLH-DSA-SHA2-128s signs ops for 2s: 6 SLH-DSA-SHA2-128s signature sign ops in 2.37s
+Doing SLH-DSA-SHA2-128s verify ops for 2s: 4887 SLH-DSA-SHA2-128s signature verify ops in 2.00s
+Doing SLH-DSA-SHA2-128f keygen ops for 2s: 2385 SLH-DSA-SHA2-128f signature keygen ops in 2.00s
+Doing SLH-DSA-SHA2-128f signs ops for 2s: 107 SLH-DSA-SHA2-128f signature sign ops in 2.00s
+Doing SLH-DSA-SHA2-128f verify ops for 2s: 1728 SLH-DSA-SHA2-128f signature verify ops in 2.00s
+version: 3.5.5
+                               keygen     signs    verify keygens/s    sign/s  verify/s
+                  ML-DSA-65 0.000220s 0.001080s 0.000202s    4546.5     926.0    4955.0
+          SLH-DSA-SHA2-128s 0.052051s 0.395000s 0.000409s      19.2       2.5    2443.5
+          SLH-DSA-SHA2-128f 0.000839s 0.018692s 0.001157s    1192.5      53.5     864.0
+
+These are short wall-clock measurements in one environment; do not interpret
+them as universal performance or production security. The parallel mode is
+not MPC. All signature totals exclude the rest of the transaction/witness.

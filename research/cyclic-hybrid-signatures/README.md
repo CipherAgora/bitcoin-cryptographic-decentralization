@@ -2,6 +2,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Project overview](../../README.md)
 
+> **Research update (2026-12-06):** [Feasibility, benchmarks and working prototype](FEASIBILITY.md) — measured local signatures, MPC research, and why PQSB signing can take seconds.
+
 **Version:** v0.2 — Independent research draft  
 **Status:** Concept for public review; not an official BIP, deployed consensus rule, formal security proof or production implementation. English is the authoritative edition.  
 **Revision:** Replaces the repeated-cycle construction in v0.1 with two distinct architectures. The historical directory path is retained for existing links.
