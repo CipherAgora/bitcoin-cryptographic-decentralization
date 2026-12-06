@@ -2,6 +2,8 @@
 
 [English](FEASIBILITY.md) · [简体中文](FEASIBILITY.zh-CN.md) · [繁體中文](FEASIBILITY.zh-TW.md) · [架構 v0.2](README.zh-TW.md)
 
+> **新增補充：** [C++ 原生及 MPC 相關測試、原始碼與重現說明](CPP_MPC_BENCHMARKS.zh-TW.md)。
+
 **研究紀錄：** 2026-12-06 · 以英文版為準  
 **狀態：** 獨立研究與鏈下概念驗證；非正式 BIP、正式環境錢包、安全性證明、已啟用共識規則或真實 MPC 實作。
 

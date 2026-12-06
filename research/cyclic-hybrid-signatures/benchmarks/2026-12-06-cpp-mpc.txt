@@ -1,0 +1,28 @@
+2026-12-06 - C++ local research prototype rerun
+CPU: Intel(R) Xeon(R) Platinum 8573C (5 visible CPUs)
+Compiler: g++ (Debian 14.2.0-19) 14.2.0
+Source SHA-256: 99bb451ea30c250232a579a66742814cb7c6e11acbb725e855c1a04846337e4a
+Build (run in research/cyclic-hybrid-signatures):
+g++ -std=c++17 -O3 -pthread examples/bitcoin_hybrid_signature_demo.cpp -o /tmp/hybrid-demo $(pkg-config --cflags --libs openssl)
+/tmp/hybrid-demo 11
+
+OpenSSL 3.5.5 27 Jan 2026
+iterations=11
+BIP340 vector 0, all 2-of-3 subsets, one-share rejection, threshold altered-message: PASS
+Schnorr-local sign=0.391 ms verify=0.793 ms bytes=64
+Schnorr-2of3-local-session sign=5.235 ms verify=0.760 ms bytes=64
+ML-DSA-65-local sign=0.635 ms verify=0.200 ms bytes=3309
+SLH-DSA-SHA2-128f sign=17.626 ms verify=1.079 ms bytes=17088
+cascade SLH-DSA-SHA2-128f sign=18.935 ms verify=2.154 ms signature_bytes=20461 tamper tests PASS
+joint-threshold-schnorr SLH-DSA-SHA2-128f sign=22.743 ms verify=2.198 ms signature_bytes=20461 tamper tests PASS
+SLH-DSA-SHA2-128s sign=365.322 ms verify=0.471 ms bytes=7856
+cascade SLH-DSA-SHA2-128s sign=367.655 ms verify=1.682 ms signature_bytes=11229 tamper tests PASS
+joint-threshold-schnorr SLH-DSA-SHA2-128s sign=388.450 ms verify=1.626 ms signature_bytes=11229 tamper tests PASS
+No network, no threshold ML-DSA/SLH-DSA, no production-security claim.
+
+Medians across 11 iterations, key generation excluded. Schnorr threshold
+includes local commitment generation, partial checks and final self-check.
+The joint mode uses 2-of-3 Schnorr share arithmetic in a single process
+and local complete ML-DSA and SLH-DSA keys. No communication or full MPC
+was measured. All signature-byte sums exclude public keys and framing.
+Upstream ML-DSA execution blocked by DNS/network restrictions.

@@ -2,6 +2,8 @@
 
 [English](FEASIBILITY.md) · [简体中文](FEASIBILITY.zh-CN.md) · [繁體中文](FEASIBILITY.zh-TW.md) · [Architecture v0.2](README.md)
 
+> **New supplement:** [Native C++ and MPC-oriented benchmarks, source and reproduction instructions](CPP_MPC_BENCHMARKS.md).
+
 **Research note:** 2026-12-06 · English authoritative edition  
 **Status:** Independent research and off-chain proof of concept; not a BIP, production wallet, formal security proof, activated consensus change or real MPC implementation.
 
