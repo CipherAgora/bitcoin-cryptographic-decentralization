@@ -2,6 +2,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [项目概览](../../README.zh-CN.md)
 
+> **安全性分析（2026-12-06）：** [单轮链式签名的公开验证与条件性安全](SECURITY_ANALYSIS.zh-CN.md)——新交易不可伪造性、与并行全通过的比较及安全边界。
+
 > **研究更新（2026-12-06）：** [可行性、性能测试与可运行原型](FEASIBILITY.zh-CN.md)——本地签名实测、MPC 研究及 PQSB 耗时原因。
 
 **版本：** v0.2 — 独立研究草案  

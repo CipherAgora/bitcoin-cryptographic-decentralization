@@ -2,6 +2,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Project overview](../../README.md)
 
+> **Security analysis (2026-12-06):** [Public verification and conditional security of single-pass cascaded signatures](SECURITY_ANALYSIS.md) — fresh-context unforgeability, comparison with parallel all-of, and limitations.
+
 > **Research update (2026-12-06):** [Feasibility, benchmarks and working prototype](FEASIBILITY.md) — measured local signatures, MPC research, and why PQSB signing can take seconds.
 
 **Version:** v0.2 — Independent research draft  
