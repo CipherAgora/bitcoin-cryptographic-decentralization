@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.15 — Progressive Hourglass dual-rate gradient
+
+- Added English-authoritative, Simplified Chinese and Traditional Chinese research under `research/progressive-hourglass/` with threat-triggered block-height activation, fixed per-original-address entry rates and independent residual-pool freezing rates, and an optional final freeze height.
+- Checked the integer-satoshi illustrative table for conservation. The global cap applies only to throttled outflow, not free funds. No penalty freeze, confiscation, mandatory sunset, consensus implementation or security proof.
+- Linked all root READMEs; preserved the separate cyclic hybrid signature research and all other existing files.
+
 ## v0.14 — Bitcoin Cash cryptographic agility case study
 
 - Added synchronized English, Simplified Chinese and Traditional Chinese case studies of BCH's reported SPHINCS+ mainnet script experiment, CHIP-2026-06 generic signature registry and CHIP-2026-12 commitment-based migration draft, with dated source links and evidence limitations.

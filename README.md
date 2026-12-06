@@ -3,7 +3,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 **Author:** CipherAgora  
-**Version:** v0.14 — Independent research draft  
+**Version:** v0.15 — Independent research draft  
 **Status:** Independent concept proposal for public review; not an official BIP, implementation, or deployment plan. English is the authoritative edition; Chinese editions are maintained in parallel.
 
 > Bitcoin should outlive any individual cryptographic algorithm.
@@ -16,6 +16,8 @@ These are the author's guiding convictions, not claims of inevitable victory or 
 **Our broader purpose:** Bitcoin is the focus of this research, not the predetermined endpoint of decentralized money. The principles of cryptographic diversity, freedom of choice and continuous evolution extend beyond any individual currency. Read [Beyond Bitcoin: Cryptography Must Also Be Decentralized](docs/beyond-bitcoin.md).
 
 **Cross-chain engineering evidence (December 2026).** Bitcoin Cash provides a useful independent example: an experimental SPHINCS+ script spend under existing rules, a proposed generic native signature registry, and a proposed commitment-based legacy migration mechanism. These are distinct stages, not evidence that BCH is already fully quantum-resistant. [BCH case study](docs/bch-case-study.md).
+
+**Optional cryptographic-threat contingency.** A height-based gradient moves a small percentage of each original address's baseline into an Hourglass pool and freezes an independently configured percentage of its remaining throttled balance. Free funds remain unrestricted by the special cap; a terminal freeze is optional. [Progressive Hourglass research](research/progressive-hourglass/README.md).
 
 **Core Principles**
 
