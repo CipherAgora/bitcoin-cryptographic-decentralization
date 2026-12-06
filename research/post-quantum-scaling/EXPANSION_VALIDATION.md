@@ -1,5 +1,9 @@
 # v0.8 expansion scenario validation
 
+[English](EXPANSION_VALIDATION.md) · [简体中文](EXPANSION_VALIDATION.zh-CN.md) · [繁體中文](EXPANSION_VALIDATION.zh-TW.md)
+
+**Language policy:** English is the authoritative edition. The Chinese editions are companion translations; exact technical identifiers and original test output are preserved.
+
 Local deterministic run: Python 3, standard library. Command: python3 expansion_scenarios.py. Exact source SHA-256: f9f688a4227cf66f1f3aa9aec0e1937b6eaf0562e495675483429fc7f7e081d6.
 
 | MWU | 10% PQ | 50% PQ | 100% PQ | 100% dual PQ | Max TB/year | Raw transfer at 10 / 100 / 1000 Mbps (s) |

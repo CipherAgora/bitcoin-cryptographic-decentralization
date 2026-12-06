@@ -1,5 +1,9 @@
 # v0.6 Local validation: share refresh and public commitment journal
 
+[English](LONG_TERM_KEY_SECURITY_VALIDATION.md) · [简体中文](LONG_TERM_KEY_SECURITY_VALIDATION.zh-CN.md) · [繁體中文](LONG_TERM_KEY_SECURITY_VALIDATION.zh-TW.md)
+
+**Language policy:** English is the authoritative edition. The Chinese editions are companion translations; exact technical identifiers and original test output are preserved.
+
 **2026-12-06.** Python 3.13.5; g++ 14.2.0; OpenSSL CLI 3.5.5, development library pkg-config 3.5.7. Newly authored files ran locally; GitHub DNS unavailable for a full repository checkout. These are standalone models, not integrated threshold signing or distributed security tests.
 
 Run from the MPC directory:

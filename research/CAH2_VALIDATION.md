@@ -1,5 +1,9 @@
 # CAH2 local validation — v0.5
 
+[English](CAH2_VALIDATION.md) · [简体中文](CAH2_VALIDATION.zh-CN.md) · [繁體中文](CAH2_VALIDATION.zh-TW.md)
+
+**Language policy:** English is the authoritative edition. The Chinese editions are companion translations; exact technical identifiers and original test output are preserved.
+
 Environment: local Python, OpenSSL 3.5.5 CLI (pkg-config 3.5.7 development library), g++ 14.2.0, C++17 -O2. GitHub DNS unavailable in the execution container. The shared codec, C++ fixture generator/verifier, Python test driver and local gate modules were authored and exercised locally; the exact source SHA-256 digests below were verified before publishing. No original repository checkout was executed.
 
 Command: python3 shared/test_cah2.py (run against the locally authored shared files before upload).

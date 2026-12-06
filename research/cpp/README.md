@@ -1,5 +1,9 @@
 # C++17 lifecycle and monetary accounting experiment (v0.11)
 
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
+
+**Language policy:** English is the authoritative edition. The Chinese editions are companion translations; exact technical identifiers and original test output are preserved.
+
 The standalone C++17 lifecycle model uses only the standard library; the optional address experiment uses OpenSSL libcrypto. It illustrates cryptographic decentralization: independent signature and mining namespaces, multiple active schemes, repeated admission and retirement, and explicit authorization and supply accounting. It is **not** a Bitcoin Core patch, cryptographic implementation, testnet node, or deployable consensus module. No real signature is checked and no actual mining is performed.
 
 ## Build and run

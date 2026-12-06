@@ -1,5 +1,13 @@
 # Changelog
 
+[English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md) · [繁體中文](CHANGELOG.zh-TW.md)
+
+**Language policy:** English is the authoritative edition. The Chinese editions are section-aligned reading guides; consult this English source for exact detail.
+
+## Documentation synchronization — English-first language coverage
+
+- Audited all 32 Markdown topic groups on the previous main tree; 9 lacked both Chinese companions. Added 18 Simplified/Traditional editions and reciprocal navigation for those 9 groups. Engineering and historical changelog companions are explicitly labeled section-aligned guides, not line-by-line translations. Code, original test records, hashes and existing research claims are not changed or newly validated. Established the English-first policy in all root READMEs. File-pair coverage is not a proof of translation accuracy.
+
 ## Research v0.8 — capacity evolution for the AI and post-quantum era
 
 - Added English/Simplified/Traditional evidence-based advocacy for ongoing meaningful base-layer expansion, historical Nakamoto sources, dated modern hardware and network comparisons, PQ settlement and migration risks, decentralization safeguards and staged consensus research (4–128 MWU simulations; no activation).

@@ -1,5 +1,7 @@
 # 比特币密码学去中心化
 
+**文档语言政策 — 英文为核心。** [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)。无语言后缀的 Markdown 为权威英文版，`.zh-CN.md` / `.zh-TW.md` 为简体/繁体配套版本。新研究与实质修订须同次更新三语；协议字节、参数、源码标识、命令、哈希、引用和测试状态一致；原始代码与日志共享。导读明确标注，不冒充逐句全译；差异以英文原文为准并修正中文。[研究索引](research/README.zh-CN.md) · [工程研究](docs/engineering.zh-CN.md) · [更新日志](CHANGELOG.zh-CN.md)。
+
 **研究 v0.8 — Bitcoin 必须演化：** [AI 与抗量子时代的区块容量](research/post-quantum-scaling/CAPACITY_EVOLUTION.zh-CN.md) 主张持续推进有意义的链上扩容，保持独立验证；[七种下一代矿机与验证架构](research/post-quantum-scaling/MINER_ARCHITECTURES.zh-CN.md)。容量模型已测试，硬件与共识尚未实现。
 
 **研究 v0.7：** [下一代矿机与抗量子扩容](research/post-quantum-scaling/README.zh-CN.md)、[紧凑签名](research/multi-algorithm-signatures/COMPACT_SIGNATURES.zh-CN.md)、[普通签名 nonce 安全](research/multi-algorithm-signatures/NONCE_SECURITY.zh-CN.md) 和 [MPC 长期密钥及链上兼容](research/multi-algorithm-mpc/CUSTODY_AND_COMPATIBILITY.zh-CN.md)。容量计算已测试；候选算法、硬件与共识仍为研究。

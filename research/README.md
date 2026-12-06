@@ -1,5 +1,9 @@
 # Reproducible research experiments (v0.11)
 
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
+
+**Language policy:** English is the authoritative edition. The Chinese editions are companion translations; exact technical identifiers and original test output are preserved.
+
 ## Capacity evolution and hardware research v0.8
 
 - [Bitcoin must evolve: AI/PQ capacity thesis](post-quantum-scaling/CAPACITY_EVOLUTION.md) ([简体中文](post-quantum-scaling/CAPACITY_EVOLUTION.zh-CN.md), [繁體中文](post-quantum-scaling/CAPACITY_EVOLUTION.zh-TW.md)).

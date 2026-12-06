@@ -1,5 +1,9 @@
 # CAH1 local independent validation record
 
+[English](CAH1_VALIDATION.md) · [简体中文](CAH1_VALIDATION.zh-CN.md) · [繁體中文](CAH1_VALIDATION.zh-TW.md)
+
+**Language policy:** English is the authoritative edition. The Chinese editions are companion translations; exact technical identifiers and original test output are preserved.
+
 **Scope:** independent local reconstruction of the CAH1 encoding, signing and verification logic, not a clone/build of the revised repository files, not a benchmark or audit. GitHub DNS was unavailable in the local execution environment. Python and C++ harnesses used the same published format and real OpenSSL 3.5.5 ML-DSA/SLH-DSA operations; C++ was compiled with C++17 -O3. Python used independent educational curve arithmetic. Trusted-dealer Schnorr 2-of-3 only; PQ signatures used complete local keys. No private keys or live funds were used beyond ephemeral test keys.
 
 ## Results

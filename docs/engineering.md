@@ -1,5 +1,9 @@
 # Engineering study: Bitcoin Core and cryptographic pluralism
 
+[English](engineering.md) · [简体中文](engineering.zh-CN.md) · [繁體中文](engineering.zh-TW.md)
+
+**Language policy:** English is the authoritative edition. The Chinese editions are section-aligned reading guides; consult this English source for exact detail.
+
 **CipherAgora · v0.11 · Research, not a consensus specification**  
 [Main proposal](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
 

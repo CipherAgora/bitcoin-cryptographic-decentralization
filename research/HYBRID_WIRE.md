@@ -1,5 +1,9 @@
 # CAH1: shared hybrid authorization research wire profile (v0.4)
 
+[English](HYBRID_WIRE.md) · [简体中文](HYBRID_WIRE.zh-CN.md) · [繁體中文](HYBRID_WIRE.zh-TW.md)
+
+**Language policy:** English is the authoritative edition. The Chinese editions are companion translations; exact technical identifiers and original test output are preserved.
+
 **Research-only format; not a BIP, consensus witness program, security proof or production wallet.** Independent signatures and threshold-generated signatures must have the same on-chain authorization semantics. No MPC flag is committed: custody topology is not a cryptographic algorithm, and public verification cannot prove how a key was controlled.
 
 ## Compact canonical format
