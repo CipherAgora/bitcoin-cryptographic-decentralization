@@ -1,5 +1,13 @@
 # Changelog
 
+## MPC security research v0.6 — long-term leakage resilience
+
+- Executed additional Python/C++ post-refresh BIP-340 tests: 30 real signatures and 30 altered-message rejections, Python 60 nonce records and 8-way duplicate reservation/consumption races, two real old/new three-family CAH2 witnesses with both cross-policy substitutions rejected. Fixed worker-local SQLite connection. Verified seven local source hashes against staged/uploaded content; upstream ML-DSA DNS blocker, no full PQ MPC or real chain migration.
+
+- Added English/Simplified/Traditional research on independent families, repeated-signing failure containment, durable nonce state, proactive refresh limits, PQ threshold feasibility and authorized key rotation. No CAH2 wire change.
+- Added and locally ran standalone Python/C++ 2-of-3 refresh arithmetic models (each: 15 public key checks, 15 mixed-epoch rejects, 5 tamper rejects) and Python crash-persistent public commitment journal model. Demonstrated local persistence rollback limitation; simple share refresh is not a proactive security proof.
+- Documented staged integration, adversarial testing and external research, without claiming new distributed or PQ threshold signing, distributed post-refresh security, full checkout tests or a new performance benchmark.
+
 ## Signature research v0.5 — CAH2 agile registry and session discipline
 
 - Added version-separated CAH2 shared Python/C++ core with ordered two/three-family choices, all-PQ ordinary policies, strict bounds, early commitment rejection and explicit algorithm IDs. CAH1 preserved.

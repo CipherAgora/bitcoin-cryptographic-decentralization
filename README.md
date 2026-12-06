@@ -1,5 +1,7 @@
 # Bitcoin Cryptographic Decentralization
 
+**MPC security research v0.6:** [Long-term key security](research/multi-algorithm-mpc/LONG_TERM_KEY_SECURITY.md) extends the MPC design with independent keys, durable one-use state, share-refresh feasibility and authorized rotation. Local models only; not a proactive or PQ MPC implementation.
+
 **Signature research v0.5:** [CAH2](research/CAH2_SPEC.md) extends the separate ordinary-signature and MPC research with a bounded two/three-family registry, including an all-PQ ordinary profile, real cross-language PQ tests and local MPC session discipline. CAH1 is preserved; no automatic downgrade or deployed consensus claim.
 
 **Signature research v0.4:** [Multi-algorithm signatures](research/multi-algorithm-signatures/README.md) and [multi-algorithm MPC](research/multi-algorithm-mpc/README.md), each with Python/C++ demos and validation fixes. Shared [CAH1 research wire profile](research/HYBRID_WIRE.md); full distributed PQ MPC is not implemented.

@@ -1,5 +1,9 @@
 # 多演算法 MPC：異構門限聯合授權
 
+**新增實測：** Python/C++ 共 30 份刷新後真實 Schnorr 簽章、30 次錯誤訊息拒絕，Python 60 條 nonce 紀錄、8 路競爭各單一成功；兩份獨立三演算法 CAH2 策略憑證驗證通過並拒絕交叉承諾。PQ 仍非門限。[測試紀錄](LONG_TERM_KEY_SECURITY_VALIDATION.md)。
+
+**v0.6 — MPC 長期金鑰安全：** [方案與可行性研究](LONG_TERM_KEY_SECURITY.zh-TW.md) · [本機測試](LONG_TERM_KEY_SECURITY_VALIDATION.md)。獨立金鑰、一次性會話、持久化 nonce、分片刷新及合法金鑰輪換；Python/C++ 刷新數學及 Python 日誌模型本機通過，未完成真正主動安全或分散式抗量子門限。
+
 **v0.5 CAH2：** [可選擇演算法與有界驗證](../CAH2_SPEC.zh-TW.md) · [本機測試](../CAH2_VALIDATION.md) · [Python](examples/cah2_demo.py) · [C++](examples/cah2_demo.cpp)。保留 CAH1；資金鎖定前承諾兩種或三種不同家族。真實雙 PQ 簽章共用核心的跨語言測試通過，儲存庫轉接程式整套執行尚未核實。MPC 會話與 PQ 門限限制詳見規範。
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [普通簽章研究](../multi-algorithm-signatures/README.zh-TW.md)

@@ -1,5 +1,10 @@
 # Reproducible research experiments (v0.11)
 
+## MPC security research v0.6
+
+- [Long-term leakage resilience](multi-algorithm-mpc/LONG_TERM_KEY_SECURITY.md) ([简体中文](multi-algorithm-mpc/LONG_TERM_KEY_SECURITY.zh-CN.md), [繁體中文](multi-algorithm-mpc/LONG_TERM_KEY_SECURITY.zh-TW.md))
+- [Local refresh and durable journal validation](multi-algorithm-mpc/LONG_TERM_KEY_SECURITY_VALIDATION.md). Includes 30 successful real local post-refresh BIP-340 signatures, durable journal races and real three-family policy isolation tests (PQ full keys). Not full proactive or PQ MPC.
+
 ## Signature research v0.5
 
 - [CAH2 agile algorithm registry and bounded verifier](CAH2_SPEC.md) ([简体中文](CAH2_SPEC.zh-CN.md), [繁體中文](CAH2_SPEC.zh-TW.md))

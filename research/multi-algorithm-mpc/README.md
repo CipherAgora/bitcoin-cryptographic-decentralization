@@ -1,5 +1,9 @@
 # Multi-Algorithm MPC — Heterogeneous Threshold Authorization
 
+**Additional executed tests:** Python and C++ each generated and verified 15 real post-refresh BIP-340 signatures; each rejected 15 changed messages. Python consumed 60 nonce records before partial responses, and exactly one of eight competing reservations/consumptions succeeded in each test. Two real three-family CAH2 witnesses under independent old/new policies verified and both cross-policy commitment substitutions were rejected. PQ backends remain full-key. C++ durable journal, actual distributed proactive security, upstream ML-DSA threshold execution and real UTXO migration are not demonstrated.
+
+**v0.6 — Long-term MPC key security:** [research and feasibility](LONG_TERM_KEY_SECURITY.md) · [local validation](LONG_TERM_KEY_SECURITY_VALIDATION.md). Independent keys, one-use sessions, crash-persistent public nonce journal, share-refresh arithmetic, proactive security limitations and authorized key migration. Python/C++ refresh models and Python journal tested locally; no new distributed/PQ threshold backend or security proof.
+
 **v0.5 CAH2:** [Algorithm-choice and bounded-verification specification](../CAH2_SPEC.md) · [Local validation](../CAH2_VALIDATION.md) · [Python adapter](examples/cah2_demo.py) · [C++ adapter](examples/cah2_demo.cpp). CAH1 is retained. New profiles commit two or three distinct families before funding, including ordinary all-PQ policies. The shared codec and real two-PQ-family cross-language harness passed local tests; full repository adapter execution remains unverified. MPC-specific session discipline and PQ threshold limitations are documented in the spec.
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Ordinary signatures](../multi-algorithm-signatures/README.md)

@@ -1,5 +1,7 @@
 # 比特币密码学去中心化
 
+**MPC 安全研究 v0.6：** [长期签名泄露防护](research/multi-algorithm-mpc/LONG_TERM_KEY_SECURITY.zh-CN.md) 补充独立密钥、一次性持久化状态、分片刷新及合法轮换的可行性。已测试本地模型，尚非完整主动安全或抗量子 MPC。
+
 **签名研究 v0.5：** [CAH2](research/CAH2_SPEC.zh-CN.md) 支持预先承诺两种或三种不同数学家族（含普通全抗量子组合）、有界验证、真实双 PQ 跨语言测试和 MPC 本地会话防重复。保留 CAH1，不自动降级，不宣称已实现主网共识。
 
 **签名研究 v0.4：** [多算法签名](research/multi-algorithm-signatures/README.zh-CN.md) 与 [多算法 MPC](research/multi-algorithm-mpc/README.zh-CN.md)，均含 Python/C++ 示例及验证修复。共享 [CAH1 研究格式](research/HYBRID_WIRE.md)；尚未实现完整分布式抗量子 MPC。
