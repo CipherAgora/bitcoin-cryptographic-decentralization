@@ -2,6 +2,8 @@
 
 [English authoritative specification](CAH2_SPEC.md) · [繁體中文](CAH2_SPEC.zh-TW.md)
 
+**语言范围：** 本页为简体中文浓缩导读，并非逐段完整译本。精确编码、安全前提及测试限制以[完整英文规范](CAH2_SPEC.md)为准。
+
 **v0.5 独立研究格式，不是 Bitcoin 共识或已审计协议。** 保留 CAH1，新增 CAH2。用户可在资金锁定前选择两种或三种独立数学家族、参数和顺序，旧策略不能被自动降级。
 
 | ID | 算法 | 家族 |

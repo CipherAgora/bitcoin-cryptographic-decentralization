@@ -50,11 +50,17 @@ else:
     accept only if the declared threshold is met
 ```
 
-固定域分离承诺、规范编码、唯一排序 ID、长度与工作边界；独立家族按数学家族计数；未知激活策略 ID 拒绝，不能自动降级或保留弱 EC key path。签名绑定交易版本、输入 outpoint、金额、脚本、所有输出、sequence、locktime、网络域和策略，禁止时钟/浮点/外部服务。2-of-2 需击败两独立家族，但任一丢失阻止花费；2-of-3 容忍一个丢失、两家族失陷可伪造。仅理想模型。Schnorr/ECDSA 同 secp256k1。
+固定域分离承诺、规范编码、唯一排序 ID、长度与工作边界；独立家族按数学家族计数；本研究拟议封装的未知激活策略 ID 拒绝，不能自动降级或保留弱 EC key path。签名绑定交易版本、输入 outpoint、金额、脚本、所有输出、sequence、locktime、网络域和策略，禁止时钟/浮点/外部服务。2-of-2 需击败两独立家族，但任一丢失阻止花费；2-of-3 容忍一个丢失、两家族失陷可伪造。仅理想模型。Schnorr/ECDSA 同 secp256k1。
 
 ### S2. 为何额外 CHECKSIG 不足
 
 520 B 栈项无法单项承载 ML-DSA-44 1312 B 公钥与 2420 B 签名；两项见证 3739 WU（字段 3732 B + 7 B 前缀），非真实交易容量。需新有界处理或分块/承诺格式，不能仅修改 relay。FIPS 204/205 是标准非自动可用实现。评估低端验证、恶意区块成本、内存、传播、磁盘、费用与迁移。共识成本不能由运行时基准或远程 API 决定。
+
+### S2a. 成本核算与服务边界
+
+应对齐安全服务：TLS 建立密钥与保护传输记录，应用层签名授权转账，两者不同。同用 ML-DSA-44 时，银行与拟议 Bitcoin 格式的裸签名均为 2,420 B；复用连接能摊销握手，不能消除另行要求的逐笔签名。参见 [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)、[TLS 1.3](https://www.rfc-editor.org/rfc/rfc9846.html) 与[交易授权指南](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html)。
+
+估算须固定工作负载、输入及签名数、编码、保留方式与区块权重规则，区分新增量和总量、单节点和全网复制量。签名大小倍数不等于节点总成本倍数。若[区块权重上限](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki)固定且已成为约束，更高的单笔交易权重会减少可容纳数量，不能同时假定吞吐量不变和链数据无限扩张。验证、带宽、存储、钱包适配与迁移须分别测量。长期硬件进步可能抵消部分成本，但不能据此承诺美元预算、固定倍数或独立验证门槛不变；低端设备与受限网络仍须评估。参见[银行与 Bitcoin 抗量子成本研究](../research/post-quantum-costs-and-trust/README.zh-CN.md)，其中也区分密码学安全、所有权、去中心化与货币价值。
 
 ### S3. 候选修改位置
 
@@ -62,7 +68,7 @@ interpreter/verifier：激活门控与规范解析；sigcache：算法/参数/�
 
 ### S4. 统一地址格式
 
-[地址架构](address-architecture.zh-CN.md)：探索 bc1、BIP 173/350、版本化承诺；区分网络标识与内部算法，key_io/bech32/solver/descriptor/PSBT 为候选位置。地址语法不等于策略已激活；未知拒绝。C++ bcdemo、Bech32m、SHA-256 为非 Bitcoin 演示；原记录六组地址、九组生命周期测试通过，不代表实际签名或主网。
+[地址架构](address-architecture.zh-CN.md)：探索 bc1、BIP 173/350、版本化承诺；区分网络标识与内部算法，key_io/bech32/solver/descriptor/PSBT 为候选位置。地址语法不等于策略已激活；拟议活跃封装内未知算法拒绝，区别于 Bitcoin 既有预留升级机制。C++ bcdemo、Bech32m、SHA-256 为非 Bitcoin 演示；原记录六组地址、九组生命周期测试通过，不代表实际签名或主网。
 
 ## 3. M 路线：迁移、退役与恢复
 
@@ -93,7 +99,7 @@ interpreter/verifier：激活门控与规范解析；sigcache：算法/参数/�
 
 [生命周期实验](../research/cpp/README.zh-CN.md) 仅假设调度、ID、门限、迁移、永久/暂时限制与高度发行；无实际签名、PoW、动态难度、链选择、序列化、UTXO、激活信号或 Core。区分签名退役造成条件存量缩减与 PoW 退役可能影响时间窗口发行流量；不得推导自动销毁或减半规则改变。演练 A→A+B→A+B+C→继续共存或独立批准退役 A；无安全证据不激活/退役。
 
-[敏捷架构](agility.zh-CN.md)：活跃表由采纳规则和候选链决定，不是动态外部插件；ID 不可变，历史语义保留，未知拒绝；新接受旧拒绝 ID 是放宽规则，需预留独立升级点。BIP 9 信号不等于矿工单独授权。精确编码、资源、有效集合、重组、缓存、降级和迁移需形式化；替换 PoW 通常硬分叉。
+[敏捷架构](agility.zh-CN.md)：活跃表由采纳规则和候选链决定，不是动态外部插件；ID 不可变，历史语义保留；拟议活跃策略封装的未知算法须拒绝，区别于既有预留升级机制；新接受旧拒绝 ID 是放宽规则，需预留独立升级点。BIP 9 信号不等于矿工单独授权。精确编码、资源、有效集合、重组、缓存、降级和迁移需形式化；替换 PoW 通常硬分叉。
 
 ### A0. C++ 与未来 Core 集成
 

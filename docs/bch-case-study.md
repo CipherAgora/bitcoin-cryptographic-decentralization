@@ -4,22 +4,23 @@
 
 [English](bch-case-study.md) · [简体中文](bch-case-study.zh-CN.md) · [繁體中文](bch-case-study.zh-TW.md) · [Main proposal](../README.md)
 
-## 1. Evidence and maturity (December 6, 2026)
+## 1. Evidence and maturity (December 8, 2026)
 
 | Mechanism | Observed or proposed capability | Maturity |
 |---|---|---|
 | Existing BCH signature validation | ECDSA and Schnorr on secp256k1 | Existing mainnet rules; one mathematical family |
-| SPHINCS+ P2SH32 vault | On December 4, mainnet_pat reported creating and spending a 1,243-byte hash-based signature contract under existing script rules. Secondary reporting gives about 9.3 KB for the transaction and 10,500 satoshis in fees. [2,4,6] | Reported mainnet experiment, not native PQ activation |
-| CHIP-2026-06 | Consensus-defined signature dispatch, standalone and hybrid signatures, P2PKH reuse [1,5] | Draft and prototype; hybrid testnet reported, not native mainnet activation |
-| CHIP-2026-12 | Advance commitments and a challenge-based recovery path for older funds [3] | Draft; proposed future consensus rules |
+| SPHINCS+ P2SH32 vault | On December 4, mainnet_pat reported creating and spending a 1,243-byte contract under existing script rules. This is a reported contract size, not the signature size or total transaction size. [2] | Developer-reported mainnet experiment, not native PQ activation |
+| Script-level hybrid variants | On December 5–6, bitcoincashautist posted Schnorr + SPHINCS+ variants and mainnet transaction links; the thread describes continuing contract and key-derivation work. [2] | Experimental script designs; no independent audit established here |
+| CHIP-2026-06 | Consensus-defined signature dispatch, standalone and hybrid signatures, P2PKH reuse. [1] | Draft with a linked prototype branch; native mainnet activation is not established by these sources |
+| CHIP-2026-12 | Advance commitments and a challenge-based recovery path for older funds. [3] | Draft; proposed future consensus rules |
 
-We reviewed public developer reports and indexed proposal text, not a locally replayed transaction, full verifier implementation or independent audit. Explorer transaction IDs and latest wallet/audit coverage were not independently verified; the direct vault thread and December testnet post were not fully accessible. The testnet report is secondary. No confirmed activation date or production wallet readiness is asserted. The reported script spend needs no new consensus rule; CHIP-2026-06 and the recovery rules do. Do not treat experimental contracts as custody recommendations.
+This update rechecks the primary developer discussions. We have not independently replayed the linked transactions, audited the verifier implementations, pinned a complete current specification, or established production wallet coverage. Earlier secondary transaction-size and fee reports are not used as verified benchmarks. No confirmed activation date or production readiness is asserted. Reported script-level mainnet experiments do not demonstrate activation of the separate native-dispatch or recovery proposals. Experimental contracts are not custody recommendations.
 
 ## 2. Generic signature dispatch and address interoperability
 
 CHIP-2026-06 prioritizes an extensible verification interface over a permanent selection of a PQ algorithm. The first byte of an encoded public key identifies a consensus-approved scheme. A node dispatches deterministically to the relevant verifier. The draft considers secp256k1, hash-based SLH-DSA (SPHINCS+ lineage) and lattice-based Falcon/FN-DSA; it favors initially evaluating SPHINCS+ and hybrid authorization. Compound authorization requires both component signatures to verify. Ordinary P2PKH output syntax and the HASH160 commitment can be reused. [1]
 
-Our interpretation: common address syntax does not mean the same address for different keys, or automatic old-wallet compatibility. A new algorithm's identifier, exact parameters, canonical encoding, transaction binding, verification resource limits and activation must be consensus-defined. The shared commitment and digest functions remain common dependencies. A 160-bit address commitment merits its own post-quantum security assessment. Native dispatch is not unrestricted runtime installation of new cryptographic code.
+Our interpretation: common address syntax does not mean the same address for different keys, or automatic old-wallet compatibility. A new algorithm's identifier, exact parameters, canonical encoding, transaction binding, verification resource limits and activation must be consensus-defined. The shared commitment and digest functions remain common dependencies. A 160-bit address commitment merits its own post-quantum security assessment. Native dispatch is not unrestricted runtime installation of new cryptographic code. Family names such as SPHINCS+ or Falcon do not by themselves establish conformance to an exact standardized parameter set or encoding.
 
 ## 3. Prepare migration before a crisis
 
@@ -44,9 +45,6 @@ For Bitcoin, study a consensus-activated verifier registry or versioned witness/
 
 ## Sources
 
-1. [CHIP-2026-06: Post-Quantum and Hybrid Signatures — draft specification](https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs), with [developer discussion](https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864) and [BCHN prototype branch](https://gitlab.com/mainnet-pat/bitcoin-cash-node/-/tree/generic_sig).
-2. [December 4, 2026: developer's SPHINCS+ mainnet vault report](https://bitcoincashresearch.org/t/postquantum-vault-based-on-sphincs-possible-right-now/2735).
-3. [CHIP-2026-12: Quantum-Resistant Bitcoin Cash — draft v0.2](https://gitlab.com/0353F40E/pqcm), with [developer discussion](https://bitcoincashresearch.org/t/chip-2026-12-quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/2732).
-4. [December 5, 2026: transaction size and fee report (secondary)](https://www.gate.com/news/detail/bch-developer-completes-quantum-resistant-signature-spending-on-mainnet-26097077).
-5. [December 4, 2026: hybrid signature testnet report (secondary)](https://coinmarketcal.com/event/post-quantum-testnet-launch-55797805-1).
-6. [December 5, 2026: CertiK migration changelog (secondary)](https://www.certik.com/post-quantum/changelog).
+1. [CHIP-2026-06: Post-Quantum and Hybrid Signatures — developer discussion](https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864), with links to the [draft repository](https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs) and [BCHN prototype branch](https://gitlab.com/mainnet-pat/bitcoin-cash-node/-/tree/generic_sig).
+2. [December 4–6, 2026: developer reports of SPHINCS+ and hybrid script-level mainnet experiments](https://bitcoincashresearch.org/t/postquantum-vault-based-on-sphincs-possible-right-now/2735).
+3. [CHIP-2026-12: Quantum-Resistant Bitcoin Cash — developer discussion](https://bitcoincashresearch.org/t/chip-2026-12-quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/2732), with the linked [draft repository](https://gitlab.com/0353F40E/pqcm).

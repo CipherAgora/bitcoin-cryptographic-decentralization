@@ -4,6 +4,15 @@
 
 **Language policy:** English is the authoritative edition. The Chinese editions are section-aligned reading guides; consult this English source for exact detail.
 
+## 2026-12-08 — Post-quantum costs, banking and independent validation
+
+- Added a full English research synthesis with full Simplified and Traditional Chinese companions under `research/post-quantum-costs-and-trust/`. Covers bank login/transaction authorization/storage, TLS/KEM/AEAD/signature distinctions, public-key exposure, Lightning, node and miner roles, hardware affordability, migration and monetary principles.
+- Recomputed the explicit 153,700,000-transaction scenario: 508.5933 GB of ML-DSA-65 signatures per copy, 498.7565 GB net over 64-byte signatures. These are scenario inputs, not a verified annual count. At target cadence the unchanged 4 MWU rule gives a loose 210.24 GB/year serialized-block envelope, so the fixed-volume demand is not an unchanged-capacity forecast. Corrected decimal PB versus binary TiB.
+- Withdrew unsupported 1.5-times hardware, general 7% verification, precise effective-node/ownership and per-transfer TLS-tag claims as evidence. Added ECDSA candidate public-key recovery and current hardware-API qualifications. Same-scheme bank transaction signatures retain the same raw byte cost.
+- Reviewed all 96 pre-existing Markdown files across 32 trilingual groups for the discussion's technical claims, language alignment, evidence labels and navigation. Updated relevant older engineering/address/agility, scaling, compact-signature, MPC/nonce and historical benchmark documentation. Existing Chinese condensed guides are now explicitly labeled where needed; they are not advertised as full translations. Unchanged historical tests were not rerun.
+- Preserved the dated subjective market forecast, adding a review notice rather than changing its probabilities or prices. Clarified that a legacy-spending freeze may impair legitimate holders even without reassigning coins; optional retirement remains optional.
+- Added a standard-library arithmetic model and default JSON output. Eleven arithmetic/input/reproduction checks passed locally. These checks are not cryptographic benchmarks, production bank audits, a full implementation security audit or a Bitcoin consensus deployment. Existing implementation files and raw historical benchmark logs were preserved.
+
 ## Documentation synchronization — English-first language coverage
 
 - Audited all 32 Markdown topic groups on the previous main tree; 9 lacked both Chinese companions. Added 18 Simplified/Traditional editions and reciprocal navigation for those 9 groups. Engineering and historical changelog companions are explicitly labeled section-aligned guides, not line-by-line translations. Code, original test records, hashes and existing research claims are not changed or newly validated. Established the English-first policy in all root READMEs. File-pair coverage is not a proof of translation accuracy.

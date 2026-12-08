@@ -2,7 +2,9 @@
 
 [English](CUSTODY_AND_COMPATIBILITY.md) · [简体中文](CUSTODY_AND_COMPATIBILITY.zh-CN.md) · [繁體中文](CUSTODY_AND_COMPATIBILITY.zh-TW.md)
 
-**v0.7 research clarification.** No new signing implementation, BIP or consensus activation. Preserve user choice; routine refresh and rotation are optional, not mandatory in the proposed custody policy.
+**Language scope:** English is the complete authoritative edition. The Chinese companions are condensed reading guides; consult this edition for the full technical detail, security conditions and test limitations.
+
+**v0.7 research clarification.** CAH2 remains an unactivated research format. This revision changes neither that format nor the signing code, and introduces no BIP or consensus activation. Preserve user choice; routine refresh and rotation are optional, not mandatory in the proposed custody policy.
 
 ## 1. Distinguish three architectures
 

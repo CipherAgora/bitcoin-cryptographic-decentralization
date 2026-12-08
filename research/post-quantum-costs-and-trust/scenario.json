@@ -1,0 +1,54 @@
+{
+  "status": "Illustrative arithmetic only; not observed network totals or a benchmark",
+  "units": "Decimal GB=10^9 B, TB=10^12 B, PB=10^15 B; TiB=2^40 B",
+  "inputs": {
+    "transactions": 153700000,
+    "signatures_per_transaction": 1,
+    "archival_copies": 22400,
+    "baseline_signature_bytes": 64,
+    "pq_signature_bytes": 3309,
+    "pq_public_key_bytes": 1952,
+    "days": 365,
+    "target_blocks_per_day": 144,
+    "block_weight_limit_wu": 4000000,
+    "assumed_average_watts": "20",
+    "assumed_usd_per_kwh": "0.15",
+    "assumed_usd_per_tb": "50"
+  },
+  "signature_only": {
+    "count": 153700000,
+    "size_ratio": "51.703125",
+    "net_bytes_per_signature": 3245,
+    "baseline_bytes_per_copy": 9836800000,
+    "pq_bytes_per_copy": 508593300000,
+    "net_bytes_per_copy": 498756500000,
+    "baseline_decimal_gb": "9.8368",
+    "pq_decimal_gb": "508.5933",
+    "net_decimal_gb": "498.7565",
+    "pq_bytes_all_copies": 11392489920000000,
+    "net_bytes_all_copies": 11172145600000000,
+    "pq_all_copies_decimal_tb": "11392.48992",
+    "pq_all_copies_decimal_pb": "11.39248992",
+    "net_all_copies_decimal_tb": "11172.1456",
+    "net_all_copies_decimal_pb": "11.1721456"
+  },
+  "target_cadence_capacity": {
+    "blocks": 52560,
+    "weight_budget_wu": 210240000000,
+    "loose_raw_block_envelope_decimal_gb": "210.24",
+    "signature_only_per_block_ceiling": 1208,
+    "signature_only_period_ceiling": 63492480,
+    "signature_only_demand_to_budget_ratio": "2.41910816",
+    "signature_count_fits_signature_only_ceiling": false,
+    "limits": "Assumes one WU per signature byte, omits all other bytes, and does not implement a valid transaction. Target cadence is not an absolute calendar-year block count."
+  },
+  "unit_conversion": {
+    "11_39_pb_decimal_tb": "11390",
+    "11_39_pb_tib": "10359.14"
+  },
+  "assumed_prices_only": {
+    "electricity_usd_for_period": "26.28",
+    "net_raw_capacity_usd_per_copy": "24.94",
+    "limits": "Not market quotes or hardware forecasts. Excludes replication, drive granularity, indexes, wear, bandwidth and labor. Fixed volume may require a different capacity design."
+  }
+}

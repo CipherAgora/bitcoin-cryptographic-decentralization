@@ -4,6 +4,10 @@
 
 **Language policy:** English is the authoritative edition. The Chinese editions are companion translations; exact technical identifiers and original test output are preserved.
 
+## Post-quantum costs and trust — 2026-12-08
+
+[Banking, Bitcoin, Lightning and independent nodes](post-quantum-costs-and-trust/README.md) ([简体中文](post-quantum-costs-and-trust/README.zh-CN.md), [繁體中文](post-quantum-costs-and-trust/README.zh-TW.md)); [arithmetic model](post-quantum-costs-and-trust/cost_model.py) and [explicit scenario output](post-quantum-costs-and-trust/scenario.json). Distinguishes gross from net signature bytes, fixed-volume demand from block capacity, and hardware assumptions from benchmarks. Includes corrections to preliminary discussion; no node-cost multiplier or mainnet deployment is claimed.
+
 ## Capacity evolution and hardware research v0.8
 
 - [Bitcoin must evolve: AI/PQ capacity thesis](post-quantum-scaling/CAPACITY_EVOLUTION.md) ([简体中文](post-quantum-scaling/CAPACITY_EVOLUTION.zh-CN.md), [繁體中文](post-quantum-scaling/CAPACITY_EVOLUTION.zh-TW.md)).

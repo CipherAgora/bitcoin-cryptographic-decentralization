@@ -4,9 +4,9 @@
 
 **Language policy:** English is the authoritative edition. The Chinese editions are companion translations; exact technical identifiers and original test output are preserved.
 
-Local deterministic run: Python 3, standard library. Command: python3 expansion_scenarios.py. Exact source SHA-256: f9f688a4227cf66f1f3aa9aec0e1937b6eaf0562e495675483429fc7f7e081d6.
+Historical v0.8 record: a local deterministic Python 3 standard-library run, command python3 expansion_scenarios.py. Recorded source SHA-256: f9f688a4227cf66f1f3aa9aec0e1937b6eaf0562e495675483429fc7f7e081d6. The 2026-12-08 documentation review preserves the output below and does not claim a new run or hardware benchmark.
 
-| MWU | 10% PQ | 50% PQ | 100% PQ | 100% dual PQ | Max TB/year | Raw transfer at 10 / 100 / 1000 Mbps (s) |
+| MWU | 10% PQ | 50% PQ | 100% PQ | 100% dual PQ | Target-cadence TB/year envelope | Raw transfer at 10 / 100 / 1000 Mbps (s) |
 |---:|---:|---:|---:|---:|---:|---:|
 |4|2060|554|289|291|0.210|3.200 / 0.320 / 0.032|
 |8|4130|1108|579|583|0.420|6.400 / 0.640 / 0.064|
@@ -25,4 +25,6 @@ Probability of another block in 2/5/10/30 s (%): 0.333 0.83 1.653 4.877
 13 deterministic scenario assertions passed
 ```
 
-The test validates capacity arithmetic, integer transaction-mix boundaries, annual byte ceiling, ideal link model and assumed parallel service costs. It does not measure actual propagation, stale blocks, hardware, UTXO performance, consensus compatibility, fees or independent node affordability. No new signature code, PoW algorithm, firmware, silicon or network upgrade was implemented. See [assumptions and proposed tests](CAPACITY_EVOLUTION.md).
+The historical test concerns capacity arithmetic, integer transaction-mix boundaries, a target-cadence byte envelope, the ideal link model and assumed parallel service costs. It does not measure actual propagation, stale blocks, hardware, UTXO performance, consensus compatibility, fees or independent node affordability. No new signature code, PoW algorithm, firmware, silicon or network upgrade was implemented. See [assumptions and proposed tests](CAPACITY_EVOLUTION.md).
+
+**Interpretation clarification — 2026-12-08:** the annual column assumes exactly 52,560 blocks, not a hard calendar-year limit; it excludes database/undo/chainstate, relay duplicates, stale blocks and backups. The CPU inputs are assumptions, not a speed measurement, and the results do not imply a price multiplier. Fixed-volume annual signature demand must fit the same capacity model or explicitly assume different rules/workload. For corrected cost comparisons, see [cost and trust analysis](../post-quantum-costs-and-trust/README.md).

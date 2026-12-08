@@ -6,6 +6,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [MPC 研究](../multi-algorithm-mpc/README.zh-CN.md)
 
+**语言范围：** 本页为简体中文浓缩导读，并非逐段完整译本。完整技术细节、安全前提及测试限制以[英文版](README.md)为准。
+
 **v0.4 独立研究草案，英文为主，非正式 BIP 或主网实现。**
 
 一个 UTXO 承诺完整授权策略，包括网络、版本、算法 ID、参数、公钥、顺序及全部通过规则。示例：Schnorr/secp256k1、ML-DSA-65、SLH-DSA-128f/128s，各自独立密钥，每种算法只签一次。

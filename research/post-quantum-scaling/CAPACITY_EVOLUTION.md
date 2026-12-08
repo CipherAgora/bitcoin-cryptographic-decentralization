@@ -4,6 +4,8 @@
 
 **Research position v0.8 — 2026-12-06. English authoritative. Independent proposal for discussion, not a BIP, activated rule, measured network capacity or investment forecast.**
 
+**Review — 2026-12-08:** historical scenario outputs are preserved. The [cost and trust analysis](../post-quantum-costs-and-trust/README.md) separates resource demand, protocol capacity, node affordability and economic incentives; no new hardware or cryptographic benchmark is claimed here.
+
 > Bitcoin should outlive any cryptographic algorithm and any generation of computing hardware. Capacity must evolve with the capabilities of its users, not remain permanently anchored to the hardware of its birth.
 
 ## 1. The case for continued expansion
@@ -29,6 +31,8 @@ These are dated illustrative product and market observations, not globally repre
 
 The access gap still matters. ITU Facts and Figures 2026 estimates 6.3 billion Internet users, 76% of humanity, with about 2 billion offline and large income-group gaps. OECD gigabit subscription data does not establish symmetric gigabit upload for every user. Use low-cost hardware and realistic low-bandwidth peers as explicit evaluation targets. Never base globally enforceable capacity on the fastest mining farm or AI cluster.
 
+Long-run improvements may offset some additional PQ work, even when short-run AI demand for hardware is excluded. They do not establish an unchanged future node budget or a fixed cost multiplier. Price per GB, random I/O, signature verification, upload capacity, electricity and maintenance can move differently, while historical retention and workload can grow. Measure these separately for archival nodes, pruned nodes and mining gateways. Non-mining full nodes have no automatic block-reward income; affordability cannot be inferred from mining revenue. Capacity expansion is therefore a testable proposal, not a consequence that follows automatically from newer hardware.
+
 ## 3. Why PQ migration makes capacity a security question
 
 Under the previous CAH2 research model, a complete small three-family witness occupies 13,254 bytes, plus transaction framing and non-witness data. A simplified one-input/two-output transaction weighs 13,808 WU, versus 616 WU for the one-input Schnorr reference with its already-committed public key. The ratio is about 22.4; a large change in authorization footprint is not a reason to weaken the user-selected mandatory families.
@@ -37,11 +41,11 @@ If capacity is fixed while users adopt heavier authorization, transaction slots 
 
 Layer 2, batching, compact signatures, and native layer-1 expansion are complementary. L2 requires settlement, channel opening/closing or emergency exits; it cannot by itself prove that the base layer always has sufficient capacity during a correlated migration. Smaller PQ algorithms may reduce required expansion. Do not make urgent migration dependent on an as-yet-uninvented compression technique.
 
-## 4. Expanded scenario model (executed)
+## 4. Expanded scenario model (historical v0.8 run)
 
 MWU = million weight units. Use the prior BIP-141 reference model: legacy 616 WU, three-family small 13,808 WU, dual-PQ 13,711 WU. Reserve 4,000 WU per block for illustrative overhead; this is a modeling choice, not the measured or required coinbase cost. Fraction p denotes the share of transactions (not bytes, inputs, adoption among wallets or observed traffic) using the heavier three-family profile. To count N transactions, round p*N up to an integer; all remaining transactions have the simplified legacy weight. Count is the largest integer satisfying the weight budget. Dual PQ column assumes all use the dual-PQ profile. No sigop or PQ work budget, variable scripts, multiple inputs, data availability, fee competition or network policy is modeled.
 
-| MWU | 10% PQ | 50% PQ | 100% PQ | 100% dual PQ | Max TB/year | Raw transfer at 10 / 100 / 1000 Mbps (s) |
+| MWU | 10% PQ | 50% PQ | 100% PQ | 100% dual PQ | Target-cadence TB/year envelope | Raw transfer at 10 / 100 / 1000 Mbps (s) |
 |---:|---:|---:|---:|---:|---:|---:|
 |4|2060|554|289|291|0.210|3.200 / 0.320 / 0.032|
 |8|4130|1108|579|583|0.420|6.400 / 0.640 / 0.064|
@@ -56,13 +60,13 @@ MWU = million weight units. Use the prior BIP-141 reference model: legacy 616 WU
 
 The 3000-transaction planning target with 100% three-family usage requires 41,428,000 WU including this reserve (10.357x 4 MWU). A 48 MWU scenario yields 3475, or 5.79 TPS at target cadence. At fixed weight, replacing all these credentials with hypothetical 779-byte-or-smaller credentials would be another way to approach the prior target; the new reserve reduces the exact ceiling to 778 bytes (floor((4,000,000-4,000)/3,000)-554). No such full multi-family compression is established.
 
-The storage column is a loose full-utilization upper ceiling: total serialized block bytes are no greater than weight in WU, multiplied by 52,560 blocks per year, decimal TB. Actual size depends on mix, utilization, framing and cadence. Pruned nodes need not retain all historical blocks, but still validate downloaded history and maintain chainstate; archival capacity and data availability must be maintained by diverse operators. Existing UTXOs, database write amplification, snapshots and redundancy are additional costs.
+The storage column is a loose raw-data envelope for exactly 52,560 blocks (the 365-day target-cadence model), in decimal TB: serialized block bytes cannot exceed weight in WU. It is not a hard calendar-year upper bound because actual block counts fluctuate. At fixed block count, base-data weighting and incomplete utilization reduce attainable bytes. Relay duplication, stale blocks, chainstate, database indexes/undo data, write amplification and backups are outside the column. Pruned nodes need not retain all historical blocks, but pruning does not by itself remove historical download/validation and chainstate work; diverse archival providers remain necessary. A separate N × signature-size annual demand model must also satisfy this capacity constraint or explicitly assume changed rules, encoding, workload or block count.
 
 The raw link column is ideal one-hop transmission of a block as large in bytes as the WU limit; actual block sizes may be smaller. It excludes RTT, multi-hop relay, congestion, protocol overhead and parallelism. At 48 MWU it is 38.4 seconds at 10 Mbps, 3.84 at 100 Mbps, and 0.384 at 1 Gbps. BIP-152 compact relay can avoid resending transactions peers already possess, but low overlap or missing data requires recovery. Pre-relayed transaction data still consumes bandwidth. Use both upload and download tests.
 
 At assumed global Poisson block arrival with 600-second mean, P(at least one other block in delay d) = 1 - exp(-d/600). For d=2,5,10,30 seconds it is 0.333%, 0.830%, 1.653%, 4.877%. This is an illustrative competing-block opportunity, not an observed stale rate or a formula for a miner's loss. Actual stale risk depends on hashpower distribution, propagation topology and behavior. In a separate CPU model, 3000 transactions at assumed 0.5/2/5 ms aggregate CPU service per transaction, four workers and 75% efficiency imply 0.5/2/5 seconds of signature-related work. Those input timings are hypothetical, not measured CAH2 or hardware benchmark numbers; chainstate, dependencies and validation overhead are excluded. Amdahl's law means a faster crypto kernel cannot eliminate serial I/O or relay bottlenecks.
 
-Reproduce: python3 expansion_scenarios.py (stdlib only, Python 3). Local execution passed all 13 assertions. SHA-256 of tested/uploaded source: f9f688a4227cf66f1f3aa9aec0e1937b6eaf0562e495675483429fc7f7e081d6. No physical miner, network simulation with real peers, or actual Bitcoin/PQ consensus execution is claimed.
+Historical v0.8 record: python3 expansion_scenarios.py (stdlib only, Python 3) passed 13 arithmetic assertions; recorded source SHA-256: f9f688a4227cf66f1f3aa9aec0e1937b6eaf0562e495675483429fc7f7e081d6. This 2026-12-08 documentation review does not claim to reproduce that run. Neither the historical record nor this review measures a physical miner, a network with real peers, or actual Bitcoin/PQ consensus execution.
 
 ## 5. Proposed expansion path
 

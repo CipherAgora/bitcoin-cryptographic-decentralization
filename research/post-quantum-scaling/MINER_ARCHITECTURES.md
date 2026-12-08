@@ -4,6 +4,10 @@
 
 **v0.8 research designs, not manufactured devices or measured performance.** Build a family of open, optional products that allow mining, validation and cryptographic evolution to progress independently. An ASIC performing PoW need not verify every transaction itself; a full node must enforce all rules. Keep the existing SHA-256d engine compatible when PoW is unchanged.
 
+**2026-12-08 cost and role clarification:** a non-mining full node validates the chain for its operator and the applications using it; it is not merely an archival backup. Archival/pruned retention and mining/non-mining activity are separate dimensions. Ordinary validation has no automatic protocol reward. A pool can supply work to many ASIC operators who do not each run an independent full node, and one operator can run several nodes. Reachable endpoints, independent validators, pool brands, template producers and ASIC devices therefore cannot be counted interchangeably. The [Bitcoin mining guide](https://developer.bitcoin.org/devguide/mining.html) describes the pool/node/ASIC division; the [cost and trust analysis](../post-quantum-costs-and-trust/README.md) explains the comparison boundaries.
+
+Report hardware acquisition, amortization, storage growth/retention, synchronization, bandwidth, electricity and maintenance separately for a home node and a mining gateway. Mining income is not available to every node. Cheaper future hardware may offset some extra demand, but neither a 1.5× budget nor unchanged long-run cost follows from these conceptual designs. Signature bytes, signature verification time and SHA-256d hashes per second are different quantities. These designs do not estimate present node ownership or prove that institutions dominate validation.
+
 ## 1. Modular common architecture
 
 ```mermaid
@@ -27,7 +31,7 @@ This is a conceptual flow, not a substitute for validating full transactions. Va
 
 ## 2. Design A — Retrofit mining gateway (priority)
 
-Keep current hashboards, controllers and power infrastructure. Add a standard CPU server or small appliance hosting a full node, memory/SSD, high-speed peer relay and optional verification cards. Use authenticated job interfaces, including Stratum V2 Job Declaration with supporting pools where feasible, to distribute validated templates to existing devices. Avoid replacing expensive SHA-256 ASICs solely because signature algorithms change. Test gateway failure, network isolation, unsupported pools, verified-template fallback, reorgs, queue bounds and stale work.
+Reuse current hashboards and power infrastructure when the PoW/header format remains compatible; update gateway/controller software as required by activated rules and interfaces. Add a standard CPU server or small appliance hosting a full node, memory/SSD, high-speed peer relay and optional verification cards. Use authenticated job interfaces, including Stratum V2 Job Declaration with supporting pools where feasible, to distribute validated templates to existing devices. Avoid replacing expensive SHA-256 ASICs solely because signature algorithms change. Test gateway failure, network isolation, unsupported pools, verified-template fallback, reorgs, queue bounds and stale work.
 
 ## 3. Design B — Home/community miner-node
 

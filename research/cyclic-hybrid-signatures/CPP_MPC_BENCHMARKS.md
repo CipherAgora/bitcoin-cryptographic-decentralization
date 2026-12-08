@@ -4,9 +4,11 @@
 
 **2026-12-06 | Research-only | English authoritative.** This supplement preserves the two v0.2 architectures. Neither is deployed Bitcoin consensus. The C++ code is a demonstration, not a production wallet or a full distributed MPC system.
 
+> **Historical measurement scope:** These results and recorded hashes describe the version tested on 2026-12-06. The [historical architecture page](README.md) records subsequent hardening of the linked examples; these timings have not been remeasured for those revisions. They are local cryptographic measurements, not measurements of a phone, a complete TLS connection, a Bitcoin node or network MPC, and do not establish a hardware-cost multiplier. The 2026-12-08 documentation review preserves the original records and adds no new benchmark results.
+
 ## 1. Native C++ measurements
 
-Intel Xeon Platinum 8573C (5 visible CPUs), g++ 14.2.0, C++17 -O3, OpenSSL runtime 3.5.5. Eleven iterations per configuration; median wall-clock milliseconds, excluding ephemeral key generation. See [source](examples/bitcoin_hybrid_signature_demo.cpp) and [recorded output](benchmarks/2026-12-06-cpp-mpc.txt). This rerun supersedes the earlier C++ discussion values for this published implementation; timing varies between runs.
+Intel Xeon Platinum 8573C (5 visible CPUs), g++ 14.2.0, C++17 -O3, OpenSSL runtime 3.5.5. Eleven iterations per configuration; median wall-clock milliseconds, excluding ephemeral key generation. See [source](examples/bitcoin_hybrid_signature_demo.cpp) and [recorded output](benchmarks/2026-12-06-cpp-mpc.txt). This historical run superseded the earlier C++ discussion values for the version tested then; timing varies between runs.
 
 | Component | Sign (ms) | Verify (ms) | Signature bytes |
 | --- | ---: | ---: | ---: |

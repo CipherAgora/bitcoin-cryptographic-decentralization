@@ -45,9 +45,9 @@ A manifest may be documented in a repository, but the effective rule table must 
 
 ## 4. The extensibility trap: how new algorithms actually become valid
 
-A deterministic verifier for an already active format must reject unknown scheme identifiers and malformed proofs. Changing such an existing rejection to acceptance is a relaxation relative to nodes enforcing that format; an algorithm ID alone does **not** make it a soft fork.
+In this study's proposed policy envelope, an activated verifier must reject unknown scheme identifiers and malformed proofs. This is a design requirement for that envelope, not a claim that every existing Bitcoin format rejects every unknown type. Changing such an existing rejection to acceptance is a relaxation relative to nodes enforcing that format; an algorithm ID alone does **not** make it a soft fork.
 
-Bitcoin's existing upgrade hooks are relevant: [BIP 141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki) provides witness versions; [BIP 342](https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki) includes upgradeable key/leaf/opcode mechanisms (see also BIP 341). Older nodes may treat reserved forms as valid without enforcing the future conditions. New nodes can introduce restrictive rules for a correctly reserved form by soft fork, if the complete change preserves old validity. Reserved forms are not safe authorization before activation; wallet and relay policy must prevent accidental funding. Unknown IDs inside an already activated format remain fail-closed. Reserve future upgrade space at the *outer* format level rather than weakening active validation. Exact version assignments, resource limits and activation proposals require separate review, including interactions with BIP 360 and other proposals.
+Bitcoin's existing upgrade hooks are relevant: [BIP 141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki) provides witness versions; [BIP 342](https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki) includes upgradeable key/leaf/opcode mechanisms (see also BIP 341). Older nodes may treat reserved forms as valid without enforcing the future conditions. New nodes can introduce restrictive rules for a correctly reserved form by soft fork, if the complete change preserves old validity. Reserved forms are not safe authorization before activation; wallet and relay policy must prevent accidental funding. Unknown scheme IDs inside the proposed activated policy envelope remain fail-closed. Reserve future upgrade space at the *outer* format level rather than weakening active validation. Exact version assignments, resource limits and activation proposals require separate review, including interactions with BIP 360 and other proposals.
 
 Two approaches should be compared: (A) independent consensus-defined witness versions or reserved leaf/opcode upgrades for new schemes; (B) a carefully specified extensible envelope with separate future-version slots, activated only by a restrictive deployment. Neither lets a sender install an arbitrary verifier. Version capacity, costs, fallback risks and compatibility must be evaluated before selecting a design.
 
@@ -66,7 +66,7 @@ The first practical prototype should target a dedicated new output/leaf format w
 
 ### Common address encoding, independent authorization
 
-The [address architecture study](address-architecture.md) separates the network prefix and format version from scheme identifiers and the committed authorization policy. Multiple active schemes may share a visible address format while different policies have distinct commitments. No parser change alone authorizes a new scheme. An activated format must fail closed on unknown identifiers; use separately reviewed deployment mechanisms for extensions. A syntactically valid commitment is not a proof that its hidden policy is active or safe. Wallets need a supported descriptor or authenticated policy information before making such assertions.
+The [address architecture study](address-architecture.md) separates the network prefix and format version from scheme identifiers and the committed authorization policy. Multiple active schemes may share a visible address format while different policies have distinct commitments. No parser change alone authorizes a new scheme. The proposed activated policy envelope must fail closed on unknown scheme identifiers; use separately reviewed deployment mechanisms for extensions. A syntactically valid commitment is not a proof that its hidden policy is active or safe. Wallets need a supported descriptor or authenticated policy information before making such assertions.
 
 ## 6. PoW track: extensibility requires a new security model
 
@@ -82,7 +82,7 @@ Separate block identity, Merkle/transaction commitments and PoW verification. Ch
 
 ### Rapid switching and interoperability requirements
 
-The [algorithm-choice study](algorithm-choice.md) treats freedom among active algorithms as an explicit design objective, separate from changing consensus. Use common interfaces and canonical, versioned, domain-separated encodings; provide capability discovery, explicit user selection, and migration checks in wallets. Alternative verifiers must already be active and independently reviewed for rapid use; never negotiate away a required signature or silently fall back to a weaker scheme. New algorithms must follow reviewed deployment rules; unknown IDs in an active format remain invalid. For mining, require independently validated work rules, compatible equipment, a viable remaining security budget, and deterministic cumulative work. One node must verify all consensus-valid mechanisms, not reject valid transactions or blocks merely because its operator prefers another active algorithm.
+The [algorithm-choice study](algorithm-choice.md) treats freedom among active algorithms as an explicit design objective, separate from changing consensus. Use common interfaces and canonical, versioned, domain-separated encodings; provide capability discovery, explicit user selection, and migration checks in wallets. Alternative verifiers must already be active and independently reviewed for rapid use; never negotiate away a required signature or silently fall back to a weaker scheme. New algorithms must follow reviewed deployment rules; unknown scheme IDs in the proposed active policy envelope remain invalid. For mining, require independently validated work rules, compatible equipment, a viable remaining security budget, and deterministic cumulative work. One node must verify all consensus-valid mechanisms, not reject valid transactions or blocks merely because its operator prefers another active algorithm.
 
 ## 7. Deterministic lifecycle and activation boundaries
 
@@ -108,12 +108,12 @@ rules = consensus_rules_for(candidate_parent, candidate_height)
 verify_block_using(rules, block)
 for each spent output:
     resolve its committed policy and applicable rules
-    reject unknown IDs in active formats, bad encodings and disallowed paths
+    reject unknown IDs in the proposed active policy envelope, bad encodings and disallowed paths
     verify all explicitly required signatures under bounded verifiers
 apply the existing subsidy schedule
 ```
 
-Unactivated reserved forms follow existing consensus semantics, not the above active-format rejection rule; they must not be used for real funds. The pseudocode omits full historical validation, UTXO handling, activation algorithms, cache, PoW and chain selection. It is not consensus code.
+Unactivated reserved forms follow existing consensus semantics, not the above proposed-envelope rejection rule; they must not be used for real funds. The pseudocode omits full historical validation, UTXO handling, activation algorithms, cache, PoW and chain selection. It is not consensus code.
 
 ### Replacement and coexistence drills (illustrative research requirements)
 

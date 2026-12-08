@@ -4,6 +4,10 @@
 
 **语言说明：** 英文原版为权威技术版本。
 
+## 后量子成本与信任 — 2026-12-08
+
+[银行、Bitcoin、闪电网络与独立节点](post-quantum-costs-and-trust/README.zh-CN.md)（[English](post-quantum-costs-and-trust/README.md)、[繁體中文](post-quantum-costs-and-trust/README.zh-TW.md)）；[算术模型](post-quantum-costs-and-trust/cost_model.py) 和 [明确情景输出](post-quantum-costs-and-trust/scenario.json)。区分签名总量与净增、固定笔数需求与区块容量、硬件假设与基准实测。包含初步讨论的纠正，不声称节点成本倍数或主网部署。
+
 ## v0.8 容量演化与硬件
 
 [Bitcoin 必须演化](post-quantum-scaling/CAPACITY_EVOLUTION.zh-CN.md) · [七种矿机与验证架构](post-quantum-scaling/MINER_ARCHITECTURES.zh-CN.md) · [测试记录](post-quantum-scaling/EXPANSION_VALIDATION.zh-CN.md)。原记录 13 项场景断言通过，无硬件或共识基准。

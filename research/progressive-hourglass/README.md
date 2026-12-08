@@ -72,7 +72,7 @@ Oversized transactions are invalid in full, not partially executed. Excess stays
 
 ## 6. Ownership and open research
 
-Frozen means unavailable through the threatened legacy authorization path, not burned, confiscated or distributed to miners. Possession of a compromised key is not proof of rightful ownership. No bounty for stealing funds; recovery is not guaranteed. Independently authenticated pre-compromise recovery commitments are a separate research option.
+Frozen means unavailable through the threatened legacy authorization path; this proposal does not reassign the coins or award them to miners. A restriction can nevertheless prevent a legitimate holder from spending and can become effectively permanent if no safe recovery path exists. It therefore has a substantive ownership impact; describing it as a freeze does not settle the legal, ethical or consensus question. See [the migration and cost analysis](../post-quantum-costs-and-trust/README.md). Possession of a compromised key is not proof of rightful ownership. No bounty for stealing funds; recovery is not guaranteed. Independently authenticated pre-compromise recovery commitments are a separate research option.
 
 An early practical break can still expose free funds to theft. The cap may cause fee competition and congestion: C=1 BTC/block allows at most 144 BTC of throttled outflow per 144 blocks network-wide. Assess migration capacity, fairness, dormant holders and less restrictive alternatives. Any pause, change of rates or final freeze must be consensus-adopted, not discretionary.
 

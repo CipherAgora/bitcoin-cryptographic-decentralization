@@ -7,6 +7,8 @@
 **Research note:** 2026-12-06 · English authoritative edition  
 **Status:** Independent research and off-chain proof of concept; not a BIP, production wallet, formal security proof, activated consensus change or real MPC implementation.
 
+> **Historical measurement scope:** The local results below describe the version tested on 2026-12-06. The [historical architecture page](README.md) records subsequent hardening of the linked examples; these timings have not been remeasured for those revisions. Signature byte counts and local operation timings are different quantities; neither alone establishes the cost of a banking service, a Bitcoin node or a post-quantum migration. The 2026-12-08 documentation review preserves the original records and adds no new benchmark results. See the [banking/BTC cost and trust study](../post-quantum-costs-and-trust/README.md) for system-level comparisons.
+
 ## 1. Findings
 
 Both architectures in v0.2 are plausible research directions. Each selected algorithm produces exactly one final component signature per successful input authorization. No repeated A → B → C → A cycle is needed. Multiple cryptographic families protect one committed policy; every mandatory family must verify. Bitcoin authorization is signing, not encryption of coins.

@@ -2,7 +2,9 @@
 
 [English](CUSTODY_AND_COMPATIBILITY.md) · [简体中文](CUSTODY_AND_COMPATIBILITY.zh-CN.md) · [繁體中文](CUSTODY_AND_COMPATIBILITY.zh-TW.md)
 
-v0.7，研究設計澄清，不改變 CAH2 共識或程式。
+**語言範圍：** 本頁為繁體中文濃縮導讀，並非逐段完整譯本。完整技術細節、安全前提及測試限制以[英文版](CUSTODY_AND_COMPATIBILITY.md)為準。
+
+v0.7，研究設計澄清。CAH2 仍是未啟用的研究格式；本次未修改該格式或簽章程式，未提出正式 BIP 或啟用任何共識規則。保留使用者選擇，刷新與輪換是可選策略，並非強制定期執行。
 
 ## 三種授權架構
 

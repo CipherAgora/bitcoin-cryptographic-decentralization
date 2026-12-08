@@ -4,22 +4,23 @@
 
 [English](bch-case-study.md) · [简体中文](bch-case-study.zh-CN.md) · [繁體中文](bch-case-study.zh-TW.md) · [主文档](../README.zh-TW.md)
 
-## 一、證據與成熟度（截至 2026 年 12 月 6 日）
+## 一、證據與成熟度（截至 2026 年 12 月 8 日）
 
 | 機制 | 已報告或擬議能力 | 成熟度 |
 |---|---|---|
 | BCH 既有簽章驗證 | secp256k1 的 ECDSA 與 Schnorr | 主網既有規則，仍屬同一數學體系 |
-| SPHINCS+ P2SH32 金庫 | 12 月 4 日，mainnet_pat 報告在既有腳本規則下建立並花費 1,243 位元組的雜湊簽章合約；二手報導交易約 9.3 KB、手續費 10,500 聰。[2,4,6] | 已報告主網實驗，非原生抗量子簽章啟用 |
-| CHIP-2026-06 | 共識定義的簽章分派、獨立與混合簽章、重用 P2PKH。[1,5] | 草案與原型，已有混合簽章測試網報導，非原生主網啟用 |
+| SPHINCS+ P2SH32 金庫 | 12 月 4 日，mainnet_pat 報告在既有腳本規則下建立並花費 1,243 位元組的合約。這是報告的合約大小，不是簽章大小或交易總大小。[2] | 開發者報告的主網實驗，非原生抗量子簽章啟用 |
+| 腳本層混合變體 | 12 月 5–6 日，bitcoincashautist 發布 Schnorr + SPHINCS+ 變體及主網交易連結；討論仍涉及合約與金鑰派生的後續工作。[2] | 實驗性腳本設計，本研究未確認獨立稽核 |
+| CHIP-2026-06 | 共識定義的簽章分派、獨立與混合簽章、重用 P2PKH。[1] | 草案及其連結的原型分支；這些來源未證明原生主網啟用 |
 | CHIP-2026-12 | 提前承諾與面向舊資產的挑戰式復原路徑。[3] | 草案，擬議未來共識規則 |
 
-本研究核對了公開開發者報告及可檢索的提案文字，未自行重放交易、複驗完整驗證器或執行獨立安全稽核。區塊瀏覽器交易 ID、最新錢包與稽核涵蓋情況未獲獨立核實；主網實驗討論串及 12 月測試網貼文無法完整開啟，測試網資訊來自二手報導。不宣稱已確定啟用日期或正式錢包就緒。腳本實驗無需新增共識規則，但原生 CHIP-2026-06 和復原規則需要共識升級。實驗性合約不構成資金託管建議。
+本次更新重新核對了開發者的一手討論。未獨立重放連結中的交易、稽核驗證器實作、固定一份完整的目前規範版本或確認正式錢包涵蓋情況。早先二手報導的交易大小和手續費不作為已驗證的效能基準。不宣稱已確定啟用日期或正式就緒。腳本層主網實驗報告不證明獨立的原生分派或復原提案已經啟用。實驗性合約不構成資金託管建議。
 
 ## 二、通用簽章分派與地址互操作
 
 CHIP-2026-06 的重點是可擴展驗證介面，而非永久選定某種抗量子演算法。編碼公鑰首位元組標識獲共識核准的演算法，節點確定性地呼叫對應驗證器。草案考慮 secp256k1、基於雜湊的 SLH-DSA（SPHINCS+ 系列）及基於格的 Falcon/FN-DSA，傾向優先評估 SPHINCS+ 與混合授權。組合授權要求兩個組成簽章均通過驗證，可以重用普通 P2PKH 輸出語法及 HASH160 承諾。[1]
 
-本研究的理解：統一地址格式不意味著不同公鑰使用同一個地址，也不意味著舊錢包自動相容。新演算法標識、準確參數、規範編碼、交易綁定、驗證資源限制與啟用規則均須由共識定義。共享承諾與摘要函式仍屬共同依賴；160 位元地址承諾需要獨立的抗量子安全評估。原生分派不是任意動態安裝密碼學驗證程式碼。
+本研究的理解：統一地址格式不意味著不同公鑰使用同一個地址，也不意味著舊錢包自動相容。新演算法標識、準確參數、規範編碼、交易綁定、驗證資源限制與啟用規則均須由共識定義。共享承諾與摘要函式仍屬共同依賴；160 位元地址承諾需要獨立的抗量子安全評估。原生分派不是任意動態安裝密碼學驗證程式碼。SPHINCS+ 或 Falcon 等家族名稱本身不能證明符合某個準確的標準參數集或編碼。
 
 ## 三、危機之前準備遷移
 
@@ -44,9 +45,6 @@ BCH 兩項提案涉及簽章與資產遷移，不涉及多種挖礦演算法。�
 
 ## 參考資料
 
-1. [CHIP-2026-06: Post-Quantum and Hybrid Signatures — draft specification](https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs), with [developer discussion](https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864) and [BCHN prototype branch](https://gitlab.com/mainnet-pat/bitcoin-cash-node/-/tree/generic_sig).
-2. [December 4, 2026: developer's SPHINCS+ mainnet vault report](https://bitcoincashresearch.org/t/postquantum-vault-based-on-sphincs-possible-right-now/2735).
-3. [CHIP-2026-12: Quantum-Resistant Bitcoin Cash — draft v0.2](https://gitlab.com/0353F40E/pqcm), with [developer discussion](https://bitcoincashresearch.org/t/chip-2026-12-quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/2732).
-4. [December 5, 2026: transaction size and fee report (secondary)](https://www.gate.com/news/detail/bch-developer-completes-quantum-resistant-signature-spending-on-mainnet-26097077).
-5. [December 4, 2026: hybrid signature testnet report (secondary)](https://coinmarketcal.com/event/post-quantum-testnet-launch-55797805-1).
-6. [December 5, 2026: CertiK migration changelog (secondary)](https://www.certik.com/post-quantum/changelog).
+1. [CHIP-2026-06: Post-Quantum and Hybrid Signatures — developer discussion](https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864), with links to the [draft repository](https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs) and [BCHN prototype branch](https://gitlab.com/mainnet-pat/bitcoin-cash-node/-/tree/generic_sig).
+2. [December 4–6, 2026: developer reports of SPHINCS+ and hybrid script-level mainnet experiments](https://bitcoincashresearch.org/t/postquantum-vault-based-on-sphincs-possible-right-now/2735).
+3. [CHIP-2026-12: Quantum-Resistant Bitcoin Cash — developer discussion](https://bitcoincashresearch.org/t/chip-2026-12-quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/2732), with the linked [draft repository](https://gitlab.com/0353F40E/pqcm).

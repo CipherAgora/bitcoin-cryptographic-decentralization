@@ -10,6 +10,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Ordinary signatures](../multi-algorithm-signatures/README.md)
 
+**Language scope:** English is the complete authoritative edition. The Chinese companions are condensed reading guides; consult this edition for the full technical detail, security conditions and test limitations.
+
 **v0.4 — Independent research only; English authoritative. Not a BIP, production wallet or deployed Bitcoin consensus.**
 
 ## v0.4 optimization — shared on-chain verification

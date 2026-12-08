@@ -6,6 +6,8 @@
 **Status:** Archived AI-assisted scenario forecast, v1.0; English is the reference edition.  
 **Scope:** Potential AI-assisted classical cryptanalysis, quantum threats, cryptographic migration, and conditional market recovery.
 
+> **Review note, 2026-12-08:** The dated probabilities, dates and price scenarios below remain an uncalibrated historical forecast. This review does not renew them or establish a practical cryptographic break. For corrected protocol-cost accounting and the limits of security-to-value inferences, see [Post-quantum costs and trust](../post-quantum-costs-and-trust/README.md).
+
 > Bitcoin should outlive any individual cryptographic algorithm.
 
 This is a dated, subjective forecast for subsequent comparison, not an official Bitcoin roadmap, a verified attack disclosure, or investment advice. The probabilities are judgmental, not derived from a calibrated statistical model. They should change when independently reproducible evidence becomes available.

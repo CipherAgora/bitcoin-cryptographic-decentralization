@@ -1,5 +1,9 @@
 # CAH2 — Algorithm agility and bounded all-of authorization (v0.5)
 
+[English](CAH2_SPEC.md) · [简体中文](CAH2_SPEC.zh-CN.md) · [繁體中文](CAH2_SPEC.zh-TW.md)
+
+**Language scope:** English is the complete authoritative specification. The Chinese editions are condensed reading guides; use this edition for exact encoding, security conditions and test limitations.
+
 > v0.6 off-chain custody extension: [long-term key security](multi-algorithm-mpc/LONG_TERM_KEY_SECURITY.md). No CAH2 wire changes.
 
 **Independent research format. Not Bitcoin consensus, a BIP, an audit or a production wallet.** CAH1 remains available and is not silently reinterpreted. CAH2 allows users to commit to two or three different signature families, including a policy with no elliptic-curve signature. This is an experimental closed registry, not a mechanism for activating unreviewed algorithms.

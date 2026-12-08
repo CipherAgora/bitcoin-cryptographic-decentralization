@@ -4,11 +4,15 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
+**Review — 2026-12-08:** the models below remain hypothetical capacity calculations. See the [cost and trust analysis](../post-quantum-costs-and-trust/README.md) for signature totals versus net increases, node roles, and limits on hardware-cost forecasts.
+
 **Research v0.7 — 2026-12-06. Exploration, not a BIP, a deployed upgrade, a hardware specification, or a throughput forecast.** The objective is to preserve independent verification and user choice while addressing larger multi-family signatures. No consensus rule or CAH2 encoding is changed by this document.
 
 ## 1. Separate authorization, mining and validation
 
 Bitcoin SHA-256d proof-of-work miners search block-header hashes. The full node/pool controller validates transactions and constructs templates; peers independently verify blocks, maintain UTXOs and relay data. A faster mining ASIC does not directly increase transaction validation capacity or the consensus weight limit. Existing SHA-256d ASICs can continue working with updated templates if proof-of-work rules remain unchanged. New validation accelerators may be separate optional coprocessors or integrated into mining gateways; no forced replacement of all miners, no required new mining algorithm. See the project's distinct mining-algorithm research for PoW agility.
+
+Non-mining full nodes also enforce consensus; they are not merely backups. Archival and pruned operation describe retention, not whether a node mines. Ordinary validation earns no protocol reward, whereas mining rewards and fees support the successful block producer and its pool participants. A mining operation's revenue therefore cannot be used as the affordability budget for an unrelated home node. Publicly reachable endpoints, independent operators, archival replicas, pools and ASICs are different populations; this model estimates none of their actual counts. See the [Bitcoin mining guide](https://developer.bitcoin.org/devguide/mining.html).
 
 ## 2. Reproducible capacity model
 
@@ -32,9 +36,11 @@ CAH2 values are from the existing codec; hypothetical Falcon rows assume a 666-b
 
 For 3,000 homogeneous small three-family transactions: 41,424,000 WU (~10.356× today's limit) before block overhead. At 4M WU, the optimistic payload budget for 3,000 transactions in this model is 779 bytes. A 750-byte payload permits 3,067 transactions, 1,000 bytes permits 2,574. These are research targets, not achieved compact signatures. Capacity depends on the mix of inputs and activated rules; do not assume all users migrate to the same policy.
 
-A witness-dominated 40M WU block has at most about 40 MB of serialized block data. With 52,560 blocks/year at target cadence and full utilization, the loose annual ceiling is ~2.10 TB (decimal), versus ~0.21 TB at 4M WU; real serialized size may be lower. Pruning reduces retained historical data but not the bandwidth and verification needed to initially validate, and does not remove UTXO growth. Do not confuse weight units with bytes for arbitrary mixes.
+A witness-dominated 40M WU block has at most about 40 MB of serialized block data. Assuming 52,560 blocks in 365 days at the target cadence, the loose raw-data envelope is 2.1024 TB (decimal), versus 0.21024 TB (210.24 GB) at 4M WU. This is not a hard calendar-year cap: actual block counts fluctuate, and base-data weight reduces attainable serialized bytes for a fixed block count. It excludes relay duplicates, stale blocks, database indexes, undo files and backups. A fixed-volume calculation N × signature bytes is a capacity-demand scenario; if it exceeds the envelope, unchanged throughput and an unchanged weight limit cannot both be assumed. Pruning reduces retained history, but does not by itself eliminate historical download/validation or chainstate costs. See [Bitcoin Core's pruning description](https://bitcoincore.org/en/releases/0.11.0/#block-file-pruning).
 
-Reproduce: `python3 capacity.py`. All 9 framing/capacity assertions passed locally; calculator SHA-256: `7848e4777384246cc8c08ed4db6042116beb0fdf24c8401f466502c779854683`. Only arithmetic was tested; no real Bitcoin block, PQ consensus validation, network or hardware benchmark was performed.
+Larger signature bytes do not imply the same multiplier for verification time, electricity, equipment prices or transaction fees. Faster and cheaper hardware may offset some resource growth, but neither unchanged future costs nor a 1.5× node-cost multiplier is established here. Specify the protocol, workload, retention period, local bandwidth/electricity prices and measured implementation before estimating total cost. The 64-byte reference is a signature-only baseline, not the authorization footprint of every current Bitcoin transaction.
+
+Historical v0.7 verification record: `python3 capacity.py` passed 9 framing/capacity assertions locally; recorded calculator SHA-256: `7848e4777384246cc8c08ed4db6042116beb0fdf24c8401f466502c779854683`. The 2026-12-08 documentation review does not claim to reproduce that run. Only arithmetic was tested in that record; no real Bitcoin block, PQ consensus validation, network or hardware benchmark was performed.
 
 ## 3. Optional modular acceleration architecture
 

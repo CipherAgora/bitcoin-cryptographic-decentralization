@@ -2,6 +2,8 @@
 
 **文件語言政策 — 英文為核心。** [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)。無語言後綴的 Markdown 為權威英文版，`.zh-CN.md` / `.zh-TW.md` 為簡體/繁體配套版本。新研究與實質修訂須同次更新三語；協定位元組、參數、原始碼識別碼、指令、雜湊、引用與測試狀態一致；原始程式與日誌共用。導讀明確標示，不冒充逐句全譯；差異以英文原文為準並修正中文。[研究索引](research/README.zh-TW.md) · [工程研究](docs/engineering.zh-TW.md) · [更新日誌](CHANGELOG.zh-TW.md)。
 
+**2026-12-08 研究更新：** [後量子成本與信任](research/post-quantum-costs-and-trust/README.zh-TW.md) 綜合比較銀行認證、TLS、Bitcoin、閃電網路與獨立節點；區分標準參數與假設成本，修正初步儲存及容量估算，說明演算法安全之外還需安全遷移與持續獨立驗證。附可重算模型，英文為主，簡體與繁體均為完整配套譯文。
+
 **研究 v0.8 — Bitcoin 必須演化：** [AI 與抗量子時代的區塊容量](research/post-quantum-scaling/CAPACITY_EVOLUTION.zh-TW.md) 主張持續推進有意義的鏈上擴容，保持獨立驗證；[七種下一代礦機與驗證架構](research/post-quantum-scaling/MINER_ARCHITECTURES.zh-TW.md)。容量模型已測試，硬體與共識尚未實作。
 
 **研究 v0.7：** [下一代礦機與抗量子擴容](research/post-quantum-scaling/README.zh-TW.md)、[緊湊簽章](research/multi-algorithm-signatures/COMPACT_SIGNATURES.zh-TW.md)、[一般簽章 nonce 安全](research/multi-algorithm-signatures/NONCE_SECURITY.zh-TW.md) 及 [MPC 長期金鑰與鏈上相容](research/multi-algorithm-mpc/CUSTODY_AND_COMPATIBILITY.zh-TW.md)。容量計算已測試；候選演算法、硬體與共識仍為研究。
